@@ -84,10 +84,7 @@ function App() {
                 <a href="#projects" className="round-link" aria-label="Перейти к проектам"><ArrowDownRight size={22} /></a>
               </div>
             </div>
-            <div className="hero-art-direction" aria-hidden="true">
-              <div className="hero-art-frame"><div className="hero-art-disc" /><div className="hero-art-line hero-art-line--one" /><div className="hero-art-line hero-art-line--two" /><span className="hero-art-coordinate">55°45' N<br />37°37' E</span><span className="hero-art-caption">SPACE / FORM / HUMAN</span></div>
-              <span className="hero-art-index">T—D / 001</span>
-            </div>
+            
           </div>
           <div className="hero-bottom">
             <span>ЧАСТНЫЕ И ОБЩЕСТВЕННЫЕ ИНТЕРЬЕРЫ</span>
