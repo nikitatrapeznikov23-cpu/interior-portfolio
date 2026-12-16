@@ -30,7 +30,20 @@ function App() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    const revealItems = document.querySelectorAll('.motion-reveal')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.16, rootMargin: '0px 0px -35px 0px' })
+    revealItems.forEach((item) => observer.observe(item))
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer.disconnect()
+    }
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
@@ -62,7 +75,7 @@ function App() {
           </div>
           <div className="hero-title-wrap">
             <p className="eyebrow">НИКИТА ТРАПЕЗНИКОВ · 2026</p>
-            <h1>Пространство<br />начинается <em>не</em><br />со стиля.</h1>
+            <h1 className="motion-reveal motion-heading">Пространство<br />начинается <em>не</em><br />со стиля.</h1>
             <div className="hero-aside">
               <span className="aside-index">01 / 04</span>
               <p>Сначала — человек, его привычки и сценарии жизни. Потом — форма, материал и свет.</p>
@@ -84,7 +97,7 @@ function App() {
         <section className="intro section-pad" id="approach">
           <div className="section-kicker"><span>01</span><span>ПРИНЦИП РАБОТЫ</span></div>
           <div className="intro-content">
-            <h2>Не подгоняю человека<br />под интерьер. <em>Наоборот.</em></h2>
+            <h2 className="motion-reveal motion-heading">Не подгоняю человека<br />под интерьер. <em>Наоборот.</em></h2>
             <div className="intro-copy">
               <p>Мне интересны пространства, в которых отражается характер человека, а не актуальная подборка трендов. Поэтому каждый проект начинается с вопросов: как вы живёте, что для вас важно, какие привычки должны найти своё место?</p>
               <p>Планировка, хранение, свет, материалы и детали складываются в единую систему — индивидуальную и функциональную.</p>
@@ -117,14 +130,14 @@ function App() {
 
         <section className="statement">
           <div className="statement-index">A NOTE ON DESIGN / 001</div>
-          <p>«Хороший интерьер<br />не должен доказывать,<br /><em>что он дизайнерский.</em>»</p>
+          <p className="motion-reveal motion-heading">«Хороший интерьер<br />не должен доказывать,<br /><em>что он дизайнерский.</em>»</p>
           <span className="statement-author">НИКИТА ТРАПЕЗНИКОВ</span>
         </section>
 
         <section className="about section-pad" id="about">
           <div className="section-kicker"><span>03</span><span>О ДИЗАЙНЕРЕ</span></div>
           <div className="about-content">
-            <h2>Дизайн — это<br /><em>система решений,</em><br />а не декорация.</h2>
+            <h2 className="motion-reveal motion-heading">Дизайн — это<br /><em>система решений,</em><br />а не декорация.</h2>
             <div className="about-copy">
               <p>Я — независимый дизайнер интерьера. Работаю с частными и общественными пространствами в Москве и других городах России.</p>
               <p>В проекте для меня одинаково важны логика планировки, повседневный комфорт, визуальная цельность и точность реализации. Я не закрепляю за собой один стиль: архитектура места и человек задают направление.</p>
@@ -145,7 +158,7 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="section-kicker"><span>05</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
-            <h2>Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
+            <h2 className="motion-reveal motion-heading">Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
               <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Выберите удобный способ связи или напишите на почту — обсудим вашу задачу.</p>
               <a className="contact-button" href="mailto:trapeznikovdesign@mail.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
