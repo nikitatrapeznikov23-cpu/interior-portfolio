@@ -49,3 +49,12 @@ body{background:#fff;color:var(--ink)}
  .nav{background:#fff}
  .footer .brand-mark{background:#fff}
 }
+
+
+.contact-bottom{gap:36px;flex-wrap:wrap}
+.contact-links{display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));gap:15px 28px;min-width:min(100%,430px);margin-left:auto}
+.contact-links a{display:flex;flex-direction:column;gap:5px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.contact-links a span{font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.contact-links a:hover,.contact-links a:hover span{color:var(--accent)}
+@media(max-width:800px){.contact-links{width:100%;margin-left:0;grid-template-columns:1fr 1fr;gap:18px 20px}.contact-bottom{gap:28px}}
+@media(max-width:430px){.contact-links{grid-template-columns:1fr}}
