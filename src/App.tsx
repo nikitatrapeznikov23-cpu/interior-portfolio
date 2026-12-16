@@ -72,26 +72,26 @@ function App() {
         <section className="hero">
           <div className="hero-topline">
             <span>INDEPENDENT INTERIOR DESIGNER</span>
-            <span>55°45' N / 37°37' E</span>
+            <span>МОСКВА / РОССИЯ / WORLDWIDE</span>
           </div>
-          <div className="hero-title-wrap">
-            <p className="eyebrow">НИКИТА ТРАПЕЗНИКОВ · 2026</p>
-            <h1 className="motion-reveal motion-heading">Пространство<br />начинается <em>не</em><br />со стиля.</h1>
-            <div className="hero-aside">
-              <span className="aside-index">01 / 04</span>
-              <p>Сначала — человек, его привычки и сценарии жизни. Потом — форма, материал и свет.</p>
-              <a href="#projects" className="round-link" aria-label="Перейти к проектам"><ArrowDownRight size={22} /></a>
+          <div className="hero-composition">
+            <div className="hero-title-wrap">
+              <p className="eyebrow"><span className="eyebrow-mark" /> НИКИТА ТРАПЕЗНИКОВ · INTERIOR ARCHITECTURE</p>
+              <h1 className="motion-reveal motion-heading">Пространство<br />начинается <em>не</em><br />со стиля<span className="hero-period">.</span></h1>
+              <div className="hero-lowerline">
+                <span>01 — 2026</span>
+                <p>Проектирую интерьеры, в которых форма следует за человеком, а не за очередной тенденцией.</p>
+                <a href="#projects" className="round-link" aria-label="Перейти к проектам"><ArrowDownRight size={22} /></a>
+              </div>
+            </div>
+            <div className="hero-art-direction" aria-hidden="true">
+              <div className="hero-art-frame"><div className="hero-art-disc" /><div className="hero-art-line hero-art-line--one" /><div className="hero-art-line hero-art-line--two" /><span className="hero-art-coordinate">55°45' N<br />37°37' E</span><span className="hero-art-caption">SPACE / FORM / HUMAN</span></div>
+              <span className="hero-art-index">T—D / 001</span>
             </div>
           </div>
           <div className="hero-bottom">
             <span>ЧАСТНЫЕ И ОБЩЕСТВЕННЫЕ ИНТЕРЬЕРЫ</span>
-            <span>МОСКВА · РОССИЯ · REMOTE</span>
-          </div>
-          <div className="hero-graphic" aria-hidden="true">
-            <div className="graphic-ring graphic-ring--one" />
-            <div className="graphic-ring graphic-ring--two" />
-            <div className="graphic-cross">×</div>
-            <div className="graphic-label">FORM FOLLOWS<br />THE PERSON</div>
+            <span>КОНЦЕПЦИЯ · ПРОЕКТИРОВАНИЕ · РЕАЛИЗАЦИЯ</span>
           </div>
         </section>
 
@@ -131,13 +131,15 @@ function App() {
           </div>
           <article className="project-card project-card--featured">
             <a className="project-visual project-visual--meeting" href="#contact" aria-label="Обсудить проект переговорной Ведомости">
-              <div className="visual-grid" />
-              <div className="visual-ceiling" />
-              <div className="visual-wall" />
-              <div className="visual-table" />
-              <div className="visual-chairs"><i /><i /><i /><i /><i /><i /></div>
-              <span className="visual-stamp">PROJECT<br />01—2025</span>
-              <span className="visual-caption">CONCEPT / INTERIOR</span>
+              <div className="case-cover-grid" />
+              <div className="case-cover-panel case-cover-panel--dark" />
+              <div className="case-cover-panel case-cover-panel--warm" />
+              <div className="case-cover-ring" />
+              <div className="case-cover-rule" />
+              <span className="case-cover-index">01<br />/ 03</span>
+              <span className="case-cover-title">ВЕДОМОСТИ</span>
+              <span className="case-cover-subtitle">MEETING ROOM / MOSCOW</span>
+              <span className="case-cover-tag">DESIGN PROJECT<br />2025</span>
             </a>
             <div className="project-meta">
               <div><span className="project-number">01 / MOSCOW</span><h3>Переговорная<br />«Ведомости»</h3></div>
