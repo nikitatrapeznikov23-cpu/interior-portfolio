@@ -40,7 +40,7 @@ function App() {
       <header className={scrolled ? 'header header--scrolled' : 'header'}>
         <a className="brand" href="#top" onClick={closeMenu} aria-label="На главную">
           <span className="brand-mark">Т<span>.</span></span>
-          <span className="brand-caption">ТРАПЕЗНИКОВ<br />ДИЗАЙН</span>
+          <span className="brand-caption">TRAPEZNIKOV<br />DESIGN</span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -147,7 +147,7 @@ function App() {
           <div className="contact-content">
             <h2>Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
-              <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Контактные ссылки добавим после подтверждения адреса или мессенджера.</p>
+              <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Выберите удобный способ связи или напишите на почту — обсудим вашу задачу.</p>
               <a className="contact-button" href="mailto:trapeznikovdesign@mail.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
               <div className="contact-links" aria-label="Другие способы связи">
                 <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Telegram <span>@Nickwqe</span></a>
@@ -161,7 +161,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <a className="brand" href="#top"><span className="brand-mark">Т<span>.</span></span><span className="brand-caption">ТРАПЕЗНИКОВ<br />ДИЗАЙН</span></a>
+        <a className="brand" href="#top"><span className="brand-mark">Т<span>.</span></span><span className="brand-caption">TRAPEZNIKOV<br />DESIGN</span></a>
         <span>© 2026 НИКИТА ТРАПЕЗНИКОВ</span>
         <a href="#top">НАВЕРХ ↑</a>
       </footer>
