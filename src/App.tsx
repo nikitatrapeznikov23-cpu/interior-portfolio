@@ -51,7 +51,7 @@ function App() {
           <a href="#about" onClick={closeMenu}>Обо мне</a>
           <a href="#contact" onClick={closeMenu}>Контакты</a>
         </nav>
-        <a className="header-contact" href="mailto:hello@nikitatrapeznikov.ru">Обсудить проект <ArrowUpRight size={14} /></a>
+        <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
       </header>
 
       <main id="top">
@@ -147,8 +147,8 @@ function App() {
           <div className="contact-content">
             <h2>Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
-              <p>Расскажите о задаче — обсудим возможности, сроки и формат работы.</p>
-              <a className="contact-button" href="mailto:hello@nikitatrapeznikov.ru">Написать письмо <ArrowUpRight size={18} /></a>
+              <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Контактные ссылки добавим после подтверждения адреса или мессенджера.</p>
+              <a className="contact-button" href="mailto:hello@nikitatrapeznikov.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
             </div>
           </div>
         </section>
