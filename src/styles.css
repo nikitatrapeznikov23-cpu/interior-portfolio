@@ -417,3 +417,19 @@ a.service-row:focus-visible,
  .case-cover-tag{font-size:7px;padding:8px 9px}
 }
 @media(prefers-reduced-motion:reduce){.hero-title-wrap,.hero-art-frame{animation:none!important}}
+
+/* Photographic interludes: architecture as atmosphere, not decoration */
+.hero{
+ background-image:linear-gradient(90deg,rgba(8,9,9,.91) 0%,rgba(8,9,9,.78) 43%,rgba(8,9,9,.48) 100%),linear-gradient(0deg,rgba(8,9,9,.52),rgba(8,9,9,.16)),url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=85");
+ background-size:cover;background-position:center 52%;background-attachment:fixed;
+}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,rgba(0,0,0,.22),transparent 62%);pointer-events:none}
+.statement{position:relative;isolation:isolate;background-color:#111;background-image:linear-gradient(90deg,rgba(9,10,10,.88),rgba(9,10,10,.62)),linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.12)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85");background-size:cover;background-position:center 48%;background-attachment:fixed}
+.statement:after{content:"";position:absolute;z-index:-1;inset:0;background:rgba(0,0,0,.12);backdrop-filter:blur(1.5px);pointer-events:none}
+.hero .hero-topline,.hero .hero-bottom,.hero .hero-composition,.statement .statement-index,.statement p,.statement .statement-author{position:relative;z-index:1}
+@media(max-width:800px){
+ .hero,.statement{background-attachment:scroll}
+ .hero{background-image:linear-gradient(90deg,rgba(8,9,9,.88),rgba(8,9,9,.58)),linear-gradient(0deg,rgba(8,9,9,.48),rgba(8,9,9,.2)),url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80");background-position:58% center}
+ .statement{background-image:linear-gradient(90deg,rgba(9,10,10,.88),rgba(9,10,10,.64)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80");background-position:58% center}
+}
+@media(prefers-reduced-motion:reduce){.hero,.statement{background-attachment:scroll}}
