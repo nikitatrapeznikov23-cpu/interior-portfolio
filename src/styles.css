@@ -58,3 +58,72 @@ body{background:#fff;color:var(--ink)}
 .contact-links a:hover,.contact-links a:hover span{color:var(--accent)}
 @media(max-width:800px){.contact-links{width:100%;margin-left:0;grid-template-columns:1fr 1fr;gap:18px 20px}.contact-bottom{gap:28px}}
 @media(max-width:430px){.contact-links{grid-template-columns:1fr}}
+
+
+/* Editorial motion: restrained reveals, soft word emphasis and interactive details */
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .95s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.motion-heading em {
+  display: inline-block;
+  transform: translate3d(0, .12em, 0);
+  opacity: .35;
+  transition: transform 1s cubic-bezier(.16,1,.3,1) .18s, opacity .8s ease .18s;
+}
+.motion-heading.is-visible em {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.hero .motion-heading {
+  transition-duration: 1.15s;
+}
+.hero .motion-heading em {
+  color: var(--accent);
+}
+.section-kicker span:last-child,
+.hero-topline span,
+.hero-bottom span {
+  transition: color .35s ease;
+}
+.project-visual .visual-stamp {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), background .35s ease;
+}
+.project-visual:hover .visual-stamp {
+  transform: translateY(-7px) rotate(-2deg);
+  background: #fff;
+}
+.service-row {
+  transition: padding-left .35s ease, background .35s ease;
+}
+.service-row:hover {
+  padding-left: 12px;
+}
+.service-row svg {
+  transition: transform .35s ease, color .35s ease;
+}
+.service-row:hover svg {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+.contact-links a {
+  transition: color .25s ease, padding-left .25s ease;
+}
+.contact-links a:hover {
+  padding-left: 6px;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal, .motion-heading em, .service-row, .service-row svg,
+  .project-visual .visual-stamp, .contact-links a {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
