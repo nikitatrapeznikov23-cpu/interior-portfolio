@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Menu, X, Instagram, Send, MessageCircle, Mail } from 'lucide-react'
 
 const projects = [
   {
@@ -64,7 +64,7 @@ function App() {
           <a href="#about" onClick={closeMenu}>Обо мне</a>
           <a href="#contact" onClick={closeMenu}>Контакты</a>
         </nav>
-        <a className="header-contact" href="mailto:trapeznikovdesign@mail.ru">Обсудить проект <ArrowUpRight size={14} /></a>
+        <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
       </header>
 
       <main id="top">
@@ -149,9 +149,9 @@ function App() {
         <section className="services section-pad">
           <div className="section-kicker"><span>04</span><span>ЧТО Я ДЕЛАЮ</span></div>
           <div className="service-list">
-            <div className="service-row"><span>01</span><h3>Дизайн-проект</h3><p>От планировочного решения до рабочей документации, визуализаций и ведомостей.</p><ArrowUpRight size={18} /></div>
-            <div className="service-row"><span>02</span><h3>Комплектация</h3><p>Подбор и организация поставок мебели, света, отделочных материалов и оборудования.</p><ArrowUpRight size={18} /></div>
-            <div className="service-row"><span>03</span><h3>Сопровождение</h3><p>Авторское участие в реализации, контроль соответствия проекту и работа с подрядчиками.</p><ArrowUpRight size={18} /></div>
+            <a className="service-row" href="#contact" aria-label="Обсудить дизайн-проект"><span>01</span><h3>Дизайн-проект</h3><p>От планировочного решения до рабочей документации, визуализаций и ведомостей.</p><ArrowUpRight size={18} /></a>
+            <a className="service-row" href="#contact" aria-label="Обсудить комплектацию"><span>02</span><h3>Комплектация</h3><p>Подбор и организация поставок мебели, света, отделочных материалов и оборудования.</p><ArrowUpRight size={18} /></a>
+            <a className="service-row" href="#contact" aria-label="Обсудить авторское сопровождение"><span>03</span><h3>Авторское сопровождение</h3><p>Авторское участие в реализации, контроль соответствия проекту и работа с подрядчиками.</p><ArrowUpRight size={18} /></a>
           </div>
         </section>
 
@@ -161,12 +161,12 @@ function App() {
             <h2 className="motion-reveal motion-heading">Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
               <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Выберите удобный способ связи или напишите на почту — обсудим вашу задачу.</p>
-              <a className="contact-button" href="mailto:trapeznikovdesign@mail.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
+              <a className="contact-button" href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Написать в Telegram <Send size={17} /></a>
               <div className="contact-links" aria-label="Другие способы связи">
-                <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Telegram <span>@Nickwqe</span></a>
-                <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer">WhatsApp <span>+7 924 603-26-50</span></a>
-                <a href="https://www.instagram.com/n_trapeznikof/" target="_blank" rel="noreferrer">Instagram <span>@n_trapeznikof</span></a>
-                <a href="mailto:trapeznikovdesign@mail.ru">E-mail <span>trapeznikovdesign@mail.ru</span></a>
+                <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={19} /><span>Telegram</span></a>
+                <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19} /><span>WhatsApp</span></a>
+                <a href="https://www.instagram.com/n_trapeznikof/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19} /><span>Instagram</span></a>
+                <a href="mailto:trapeznikovdesign@mail.ru" aria-label="Электронная почта"><Mail size={19} /><span>E-mail</span></a>
               </div>
             </div>
           </div>
