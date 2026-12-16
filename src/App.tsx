@@ -106,6 +106,24 @@ function App() {
           </div>
         </section>
 
+        <section className="visual-editorial section-pad" aria-label="Визуальная среда и материалы">
+          <div className="visual-editorial-heading">
+            <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · МАТЕРИАЛ · СВЕТ</span></div>
+            <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
+          </div>
+          <div className="visual-editorial-grid">
+            <figure className="editorial-photo editorial-photo--large">
+              <img src="https://images.unsplash.com/photo-1774516534097-76eb46de7229?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=2200" alt="Архитектурный интерьер с бетонными поверхностями, деревом и естественным светом" loading="lazy" />
+              <figcaption><span>01 / SPACE</span><span>АРХИТЕКТУРНЫЙ ОБРАЗ</span></figcaption>
+            </figure>
+            <figure className="editorial-photo editorial-photo--small">
+              <img src="https://images.unsplash.com/photo-1766225727183-ecdb3e065fd0?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1400" alt="Сочетание дерева, бетона и естественного света в архитектуре" loading="lazy" />
+              <figcaption><span>02 / MATERIAL</span><span>ФАКТУРА И СВЕТ</span></figcaption>
+            </figure>
+          </div>
+          <p className="visual-editorial-note">Визуальные референсы из Unsplash. Это не авторские проекты и не объекты из портфолио.</p>
+        </section>
+
         <section className="projects section-pad" id="projects">
           <div className="section-heading">
             <div className="section-kicker"><span>02</span><span>ИЗБРАННЫЕ ПРОЕКТЫ</span></div>
