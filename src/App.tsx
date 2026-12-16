@@ -39,8 +39,8 @@ function App() {
     <div className="site-shell">
       <header className={scrolled ? 'header header--scrolled' : 'header'}>
         <a className="brand" href="#top" onClick={closeMenu} aria-label="На главную">
-          <span className="brand-mark">NT<span>.</span></span>
-          <span className="brand-caption">INTERIOR DESIGN<br />MOSCOW · RUSSIA</span>
+          <span className="brand-mark">Т<span>.</span></span>
+          <span className="brand-caption">ТРАПЕЗНИКОВ<br />ДИЗАЙН</span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -155,7 +155,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <a className="brand" href="#top"><span className="brand-mark">NT<span>.</span></span><span className="brand-caption">INTERIOR DESIGN<br />MOSCOW · RUSSIA</span></a>
+        <a className="brand" href="#top"><span className="brand-mark">Т<span>.</span></span><span className="brand-caption">ТРАПЕЗНИКОВ<br />ДИЗАЙН</span></a>
         <span>© 2026 НИКИТА ТРАПЕЗНИКОВ</span>
         <a href="#top">НАВЕРХ ↑</a>
       </footer>
