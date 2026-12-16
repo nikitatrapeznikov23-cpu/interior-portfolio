@@ -51,7 +51,7 @@ function App() {
           <a href="#about" onClick={closeMenu}>Обо мне</a>
           <a href="#contact" onClick={closeMenu}>Контакты</a>
         </nav>
-        <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
+        <a className="header-contact" href="mailto:trapeznikovdesign@mail.ru">Обсудить проект <ArrowUpRight size={14} /></a>
       </header>
 
       <main id="top">
@@ -148,7 +148,13 @@ function App() {
             <h2>Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
               <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Контактные ссылки добавим после подтверждения адреса или мессенджера.</p>
-              <a className="contact-button" href="#contact">Обсудить задачу <ArrowUpRight size={18} /></a>
+              <a className="contact-button" href="mailto:trapeznikovdesign@mail.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
+              <div className="contact-links" aria-label="Другие способы связи">
+                <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Telegram <span>@Nickwqe</span></a>
+                <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer">WhatsApp <span>+7 924 603-26-50</span></a>
+                <a href="https://www.instagram.com/n_trapeznikof/" target="_blank" rel="noreferrer">Instagram <span>@n_trapeznikof</span></a>
+                <a href="mailto:trapeznikovdesign@mail.ru">E-mail <span>trapeznikovdesign@mail.ru</span></a>
+              </div>
             </div>
           </div>
         </section>
