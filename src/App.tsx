@@ -148,7 +148,7 @@ function App() {
             <h2>Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
               <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Контактные ссылки добавим после подтверждения адреса или мессенджера.</p>
-              <a className="contact-button" href="mailto:hello@nikitatrapeznikov.ru">Обсудить задачу <ArrowUpRight size={18} /></a>
+              <a className="contact-button" href="#contact">Обсудить задачу <ArrowUpRight size={18} /></a>
             </div>
           </div>
         </section>
