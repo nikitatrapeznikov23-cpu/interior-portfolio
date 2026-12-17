@@ -27,7 +27,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
-  const [activeProject, setActiveProject] = useState<number | null>(0)
+  const [activeProject, setActiveProject] = useState<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
