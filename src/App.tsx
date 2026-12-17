@@ -58,6 +58,7 @@ function App() {
   const [activeProject, setActiveProject] = useState<number | null>(null)
   const [openGallery, setOpenGallery] = useState<string | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   useEffect(() => {
@@ -365,9 +366,96 @@ function App() {
           <div className="section-kicker"><span>06</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
             <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся.</em></h2>
-            <div className="contact-bottom">
-              <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Выберите удобный способ связи или напишите на почту — обсудим вашу задачу.</p>
-              <a className="contact-button" href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Написать в Telegram <Send size={17} /></a>
+            <div className="contact-intro">
+              <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
+              <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
+            </div>
+            <form className="project-form" onSubmit={async (event) => {
+              event.preventDefault()
+              if (formStatus === 'sending') return
+              setFormStatus('sending')
+              const form = event.currentTarget
+              try {
+                const response = await fetch('https://formsubmit.co/ajax/trapeznikovdesign@mail.ru', {
+                  method: 'POST',
+                  headers: { Accept: 'application/json' },
+                  body: new FormData(form),
+                })
+                const result = await response.json()
+                if (!response.ok || !(result.success === true || result.success === 'true')) {
+                  throw new Error(result.message || 'Не удалось отправить заявку')
+                }
+                setFormStatus('success')
+                form.reset()
+              } catch {
+                setFormStatus('error')
+              }
+            }}>
+              <input type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_url" value="https://interior-portfolio.nikitatrapeznikov23.workers.dev/" />
+              <div className="form-honey" aria-hidden="true">
+                <label>Не заполняйте это поле<input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
+              </div>
+              <div className="form-grid">
+                <label className="form-field">
+                  <span>ТИП ОБЪЕКТА <i>*</i></span>
+                  <select name="object_type" required defaultValue="">
+                    <option value="" disabled>Выберите тип объекта</option>
+                    <option>Квартира</option>
+                    <option>Загородный дом</option>
+                    <option>Офис</option>
+                    <option>Ресторан / кафе</option>
+                    <option>Бутик / магазин</option>
+                    <option>Другое</option>
+                  </select>
+                </label>
+                <label className="form-field">
+                  <span>ГОРОД <i>*</i></span>
+                  <input type="text" name="city" placeholder="Например, Москва" autoComplete="address-level2" required />
+                </label>
+                <label className="form-field">
+                  <span>ПЛОЩАДЬ, М²</span>
+                  <input type="number" name="area" placeholder="Если известна" min="1" max="100000" />
+                </label>
+                <label className="form-field">
+                  <span>ФОРМАТ РАБОТЫ</span>
+                  <select name="service" defaultValue="Пока не определился">
+                    <option>Дизайн-проект</option>
+                    <option>Комплектация</option>
+                    <option>Авторское сопровождение</option>
+                    <option>Комплексная работа</option>
+                    <option>Пока не определился</option>
+                  </select>
+                </label>
+                <label className="form-field">
+                  <span>ВАШЕ ИМЯ <i>*</i></span>
+                  <input type="text" name="name" placeholder="Как к вам обращаться" autoComplete="name" required />
+                </label>
+                <label className="form-field">
+                  <span>КОНТАКТ ДЛЯ СВЯЗИ <i>*</i></span>
+                  <input type="text" name="contact" placeholder="Телефон, @Telegram или e-mail" autoComplete="off" required />
+                </label>
+                <label className="form-field form-field--wide">
+                  <span>НЕСКОЛЬКО СЛОВ О ЗАДАЧЕ</span>
+                  <textarea name="message" rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
+                </label>
+              </div>
+              <div className="form-submit-row">
+                <label className="form-consent">
+                  <input type="checkbox" name="consent" value="Согласен на обработку данных для ответа на обращение" required />
+                  <span>Согласен на обработку указанных данных для ответа на обращение.</span>
+                </label>
+                <button className="contact-button form-submit" type="submit" disabled={formStatus === 'sending'}>
+                  {formStatus === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <Send size={16} />
+                </button>
+              </div>
+              <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
+                {formStatus === 'success' ? 'Заявка отправлена. Спасибо — я свяжусь с вами.' : formStatus === 'error' ? 'Не получилось отправить заявку. Попробуйте ещё раз или напишите напрямую.' : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+              </p>
+            </form>
+            <div className="contact-alternatives">
+              <span>ИЛИ СВЯЖИТЕСЬ НАПРЯМУЮ</span>
               <div className="contact-links" aria-label="Другие способы связи">
                 <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={19} /><span>Telegram</span></a>
                 <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19} /><span>WhatsApp</span></a>
