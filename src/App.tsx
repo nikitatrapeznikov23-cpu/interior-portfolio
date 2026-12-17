@@ -56,9 +56,8 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(null)
-  const [selectedCase, setSelectedCase] = useState<string | null>(null)
   const [openGallery, setOpenGallery] = useState<string | null>(null)
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
+  const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
   const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   useEffect(() => {
@@ -86,6 +85,8 @@ function App() {
     document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLightbox(null)
+      if (event.key === 'ArrowRight') setLightbox(current => current ? { ...current, index: (current.index + 1) % current.images.length } : current)
+      if (event.key === 'ArrowLeft') setLightbox(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : current)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
@@ -189,33 +190,42 @@ function App() {
             </div>
             {activeProject !== null && <div className="case-list" key={activeProject}>
               <div className="case-list-heading"><span>КАТЕГОРИЯ / {galleryProjects[activeProject].type}</span><span>03 ДЕМО-КОНЦЕПЦИИ</span></div>
-              {portfolioCases.filter(item => item.category === activeProject).map((item, index) => (
-                <article className={selectedCase === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
-                  <button className="case-summary" onClick={() => { setSelectedCase(selectedCase === item.id ? null : item.id); setOpenGallery(null) }} aria-expanded={selectedCase === item.id}>
-                    <span className="case-cover"><img src={`https://images.unsplash.com/photo-${item.cover}?auto=format&fit=crop&w=1100&q=85`} alt={item.title + ' — демонстрационное изображение'} loading="lazy" /></span>
-                    <span className="case-main"><span className="case-index">0{index + 1} / DEMO CONCEPT</span><strong>{item.title}</strong><span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span></span>
-                    <span className="case-open-icon">{selectedCase === item.id ? '−' : '+'}</span>
-                  </button>
-                  <div className="case-expanded"><div className="case-expanded-inner">
-                    <div className="case-description"><div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div><div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div><div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div></div>
-                    <button className="case-gallery-toggle" onClick={() => setOpenGallery(openGallery === item.id ? null : item.id)} aria-expanded={openGallery === item.id}>
-                      <span>{openGallery === item.id ? 'Скрыть галерею' : 'Открыть галерею'}</span><span className="case-gallery-toggle-icon">{openGallery === item.id ? '−' : '+'}</span>
-                    </button>
-                    <div className={openGallery === item.id ? 'case-gallery-disclosure is-open' : 'case-gallery-disclosure'} aria-hidden={openGallery !== item.id}>
-                      <div className="case-gallery-content">
-                        <div className="case-gallery-head"><span>ГАЛЕРЕЯ ПРОЕКТА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
-                        <div className="case-gallery-wrap">
-                          <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-520,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
-                          <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
-                            {item.gallery.map((photo, photoIndex) => { const src = `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1800&q=90`; const alt = item.title + ' — визуальный референс ' + (photoIndex + 1); return <figure className="case-gallery-image" key={photoIndex}><button className="case-gallery-image-button" onClick={() => setLightbox({src,alt})} aria-label="Открыть фотографию на весь экран"><img src={src} alt={alt} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></button></figure> }) }
-                          </div>
-                          <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:520,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
+              {portfolioCases.filter(item => item.category === activeProject).map((item, index) => {
+                const galleryImages = item.gallery.map((photo, photoIndex) => ({
+                  src: `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=2000&q=92`,
+                  alt: item.title + ' — визуальный референс ' + (photoIndex + 1),
+                }))
+                return <article className={openGallery === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
+                  <div className="case-summary">
+                    <span className="case-cover"><img src={`https://images.unsplash.com/photo-${item.cover}?auto=format&fit=crop&w=1400&q=88`} alt={item.title + ' — демонстрационное изображение'} loading="lazy" /></span>
+                    <div className="case-main">
+                      <span className="case-index">0{index + 1} / DEMO CONCEPT</span>
+                      <strong>{item.title}</strong>
+                      <span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span>
+                      <div className="case-description">
+                        <div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div>
+                        <div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div>
+                        <div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div>
+                      </div>
+                      <button className="case-gallery-toggle" onClick={() => setOpenGallery(openGallery === item.id ? null : item.id)} aria-expanded={openGallery === item.id}>
+                        <span>{openGallery === item.id ? 'Скрыть галерею' : 'Открыть галерею'}</span><span className="case-gallery-toggle-icon">{openGallery === item.id ? '−' : '+'}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div className={openGallery === item.id ? 'case-gallery-disclosure is-open' : 'case-gallery-disclosure'} aria-hidden={openGallery !== item.id}>
+                    <div className="case-gallery-content">
+                      <div className="case-gallery-head"><span>ГАЛЕРЕЯ ПРОЕКТА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
+                      <div className="case-gallery-wrap">
+                        <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-520,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
+                        <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
+                          {galleryImages.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><button className="case-gallery-image-button" onClick={() => setLightbox({images:galleryImages,index:photoIndex})} aria-label="Открыть фотографию на весь экран"><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></button></figure>)}
                         </div>
+                        <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:520,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
                       </div>
                     </div>
-                  </div></div>
+                  </div>
                 </article>
-              ))}
+              })}
             </div>}
           </div>
           <p className="project-demo-note">Все карточки, названия, площади, локации и описания ниже — демонстрационные концепции. Изображения взяты как временные визуальные референсы и не являются фотографиями твоих реализованных объектов.</p>
@@ -310,9 +320,12 @@ function App() {
           </div>
         </section>
       </main>
-      {lightbox && <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" onClick={() => setLightbox(null)}>
+      {lightbox && <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр галереи" onClick={() => setLightbox(null)}>
         <button className="portfolio-lightbox-close" onClick={() => setLightbox(null)} aria-label="Закрыть просмотр">×</button>
-        <img src={lightbox.src} alt={lightbox.alt} onClick={event => event.stopPropagation()} />
+        <button className="portfolio-lightbox-nav portfolio-lightbox-prev" onClick={event => { event.stopPropagation(); setLightbox(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : current) }} aria-label="Предыдущая фотография">‹</button>
+        <img key={lightbox.index} src={lightbox.images[lightbox.index].src} alt={lightbox.images[lightbox.index].alt} onClick={event => event.stopPropagation()} />
+        <button className="portfolio-lightbox-nav portfolio-lightbox-next" onClick={event => { event.stopPropagation(); setLightbox(current => current ? { ...current, index: (current.index + 1) % current.images.length } : current) }} aria-label="Следующая фотография">›</button>
+        <span className="portfolio-lightbox-counter">{String(lightbox.index + 1).padStart(2,'0')} / {String(lightbox.images.length).padStart(2,'0')}</span>
       </div>}
 
       <footer className="footer">
