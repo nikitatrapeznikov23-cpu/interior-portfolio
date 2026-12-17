@@ -1400,3 +1400,5 @@ main#top{position:relative}
  .portfolio-filter,.portfolio-filter::before,.portfolio-filter-icon{transition:none!important}
  .portfolio-filter:hover,.portfolio-filter--active{transform:none}
 }
+
+.portfolio-empty{margin:28px 0 8px;padding:24px 0;border-top:1px solid #e3e3df;color:#888;font-size:12px;line-height:1.7}
