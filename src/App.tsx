@@ -71,7 +71,7 @@ function App() {
 
       <main id="top">
         <section className="hero">
-          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/preview/mixkit-luxury-hotel-room-panning-shot-4196-large.mp4" type="video/mp4" /></video>
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4196/4196-720.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
             <span>INDEPENDENT INTERIOR DESIGNER</span>
             <span>МОСКВА / РОССИЯ / WORLDWIDE</span>
