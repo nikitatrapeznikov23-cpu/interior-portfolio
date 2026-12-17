@@ -120,7 +120,7 @@ function App() {
       </header>
 
       <main id="top">
-        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /></div>
+        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /><span className="ornament ornament-diamond" /><span className="ornament ornament-dot" /><span className="ornament ornament-triangle ornament-triangle-large" /><span className="ornament ornament-cross ornament-cross-large" /><span className="ornament ornament-ring ornament-ring-mid" /><span className="ornament ornament-line ornament-line-short" /></div>
         <section className="hero">
           <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/38675643/pictures/preview-0.jpg" aria-hidden="true"><source src="https://videos.pexels.com/video-files/38675643/16428573_3840_2160_30fps.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
