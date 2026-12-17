@@ -27,6 +27,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
+  const [activeProject, setActiveProject] = useState<number | null>(0)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -70,6 +71,7 @@ function App() {
 
       <main id="top">
         <section className="hero">
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/preview/mixkit-luxury-hotel-room-panning-shot-4196-large.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
             <span>INDEPENDENT INTERIOR DESIGNER</span>
             <span>МОСКВА / РОССИЯ / WORLDWIDE</span>
@@ -124,26 +126,31 @@ function App() {
         <section className="projects section-pad" id="projects">
           <div className="section-heading">
             <div className="section-kicker"><span>02</span><span>ИЗБРАННЫЕ ПРОЕКТЫ</span></div>
-            <p>Каждый интерьер — отдельная задача.<br />Единого визуального рецепта нет.</p>
+            <p>Пять разных пространств.<br />Пять разных сценариев жизни.</p>
           </div>
-          <article className="project-card project-card--featured">
-            <a className="project-visual project-visual--meeting" href="#contact" aria-label="Обсудить проект переговорной Ведомости">
-              <div className="case-cover-grid" />
-              <div className="case-cover-panel case-cover-panel--dark" />
-              <div className="case-cover-panel case-cover-panel--warm" />
-              <div className="case-cover-ring" />
-              <div className="case-cover-rule" />
-              <span className="case-cover-index">01<br />/ 03</span>
-              <span className="case-cover-title">ВЕДОМОСТИ</span>
-              <span className="case-cover-subtitle">MEETING ROOM / MOSCOW</span>
-              <span className="case-cover-tag">DESIGN PROJECT<br />2025</span>
-            </a>
-            <div className="project-meta">
-              <div><span className="project-number">01 / MOSCOW</span><h3>Переговорная<br />«Ведомости»</h3></div>
-              <div className="project-description"><span>ОБЩЕСТВЕННОЕ ПРОСТРАНСТВО · ДИЗАЙН-ПРОЕКТ</span><p>Деловая среда с человеческим масштабом. Сдержанная палитра, выразительная фактура и материалы, которые сохраняют баланс между статусом и теплом.</p><a href="#contact" className="text-link">Запросить детали <ArrowUpRight size={15} /></a></div>
-            </div>
-          </article>
-          <div className="projects-footnote"><span>02 / 02</span><span>ОСТАЛЬНЫЕ ПРОЕКТЫ ДОБАВЛЯЮТСЯ</span></div>
+          <div className="project-strip" aria-label="Демонстрационная галерея проектов">
+            {[["Квартира","PRIVATE INTERIOR","Частное пространство","1600210492486-724fe5c67fb0","Интерьер квартиры начинается с повседневных сценариев: как устроено утро, где собирается семья, что должно быть под рукой и где человеку нужно личное пространство. Планировка, хранение, свет и материалы объединяются в спокойную и цельную систему.","ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ"],["Загородный дом","COUNTRY HOUSE","Дом за городом","1600607687939-ce8a6c25118c","Дом работает иначе, чем городская квартира: здесь важны связь с участком, виды из окон, приватность и переходы между общими и личными зонами. Архитектура интерьера поддерживает ритм жизни за городом.","АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ"],["Офис","WORKSPACE","Рабочая среда","1497366754035-f200968a6e72","Рабочее пространство должно помогать сосредоточиться, общаться и принимать решения. Важны акустика, свет, логика маршрутов, места для командной работы и возможность уединиться.","СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА"],["Ресторан","HOSPITALITY","Гостеприимство и атмосфера","1414235077428-338989a2e8c0","Ресторан — это не только зал и мебель. Это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями. Интерьер формирует характер места и поддерживает работу команды.","ПОТОКИ · АТМОСФЕРА · СЕРВИС"],["Бутик","RETAIL SPACE","Магазин одежды","1441986300917-64674bd600d8","В магазине одежда должна оставаться главным содержанием пространства. Маршрут, свет, примерочные, выкладка и материалы помогают раскрыть коллекцию и сделать взаимодействие с брендом естественным.","МАРШРУТ · ВЫКЛАДКА · СВЕТ"]].map((project, index) => (
+              <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project[0]} onClick={() => setActiveProject(activeProject === index ? null : index)} aria-expanded={activeProject === index} aria-controls="project-detail-panel">
+                <img src={`https://images.unsplash.com/photo-${project[3]}?auto=format&fit=crop&w=1100&q=85`} alt={project[0] + ' — временный визуальный референс'} loading="lazy" />
+                <span className="project-tile-shade" />
+                <span className="project-tile-number">0{index + 1}</span>
+                <span className="project-tile-title">{project[0]}</span>
+                <span className="project-tile-kind">{project[1]}</span>
+                <span className="project-tile-plus">{activeProject === index ? '−' : '+'}</span>
+              </button>
+            ))}
+          </div>
+          <div id="project-detail-panel" className={activeProject !== null ? 'project-detail project-detail--open' : 'project-detail'} aria-live="polite">
+            {activeProject !== null && (() => {
+              const project = [["Квартира","PRIVATE INTERIOR","Частное пространство","1600210492486-724fe5c67fb0","Интерьер квартиры начинается с повседневных сценариев: как устроено утро, где собирается семья, что должно быть под рукой и где человеку нужно личное пространство. Планировка, хранение, свет и материалы объединяются в спокойную и цельную систему.","ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ"],["Загородный дом","COUNTRY HOUSE","Дом за городом","1600607687939-ce8a6c25118c","Дом работает иначе, чем городская квартира: здесь важны связь с участком, виды из окон, приватность и переходы между общими и личными зонами. Архитектура интерьера поддерживает ритм жизни за городом.","АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ"],["Офис","WORKSPACE","Рабочая среда","1497366754035-f200968a6e72","Рабочее пространство должно помогать сосредоточиться, общаться и принимать решения. Важны акустика, свет, логика маршрутов, места для командной работы и возможность уединиться.","СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА"],["Ресторан","HOSPITALITY","Гостеприимство и атмосфера","1414235077428-338989a2e8c0","Ресторан — это не только зал и мебель. Это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями. Интерьер формирует характер места и поддерживает работу команды.","ПОТОКИ · АТМОСФЕРА · СЕРВИС"],["Бутик","RETAIL SPACE","Магазин одежды","1441986300917-64674bd600d8","В магазине одежда должна оставаться главным содержанием пространства. Маршрут, свет, примерочные, выкладка и материалы помогают раскрыть коллекцию и сделать взаимодействие с брендом естественным.","МАРШРУТ · ВЫКЛАДКА · СВЕТ"]][activeProject]
+              return <div className="project-detail-inner">
+                <div><span className="project-detail-kind">{project[1]} / 0{activeProject + 1}</span><h3>{project[0]}</h3><span className="project-detail-place">{project[2]}</span></div>
+                <div className="project-detail-copy"><p>{project[4]}</p><span>{project[5]}</span></div>
+              </div>
+            })()}
+          </div>
+          <p className="project-demo-note">Демонстрация будущей структуры портфолио. Фотографии — временные визуальные референсы, не авторские проекты и не реализованные объекты. Позже здесь появятся реальные фотографии и визуализации с отдельными галереями.</p>
+          <div className="projects-footnote"><span>01—05 / PORTFOLIO STRUCTURE</span><span>НАЖМИТЕ НА КАРТОЧКУ, ЧТОБЫ ОТКРЫТЬ ОПИСАНИЕ</span></div>
         </section>
 
         <section className="statement">
