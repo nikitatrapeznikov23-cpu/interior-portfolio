@@ -159,7 +159,7 @@ function App() {
             </video>
             <div className="visual-film-shade" />
             <div className="visual-film-copy">
-              <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · ПРОСТРАНСТВО · СВЕТ</span></div>
+              <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · МАТЕРИАЛ · СВЕТ</span></div>
               <h2>Архитектура.<br /><em>Пространство и свет.</em></h2>
               <div className="visual-film-description">
                 <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
