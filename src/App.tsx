@@ -152,22 +152,22 @@ function App() {
           </div>
         </section>
 
-        <section className="visual-editorial section-pad" aria-label="Визуальная среда и материалы">
-          <div className="visual-editorial-heading">
-            <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · МАТЕРИАЛ · СВЕТ</span></div>
-            <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
+        <section className="visual-film" aria-label="Архитектура, пространство и свет">
+          <div className="visual-film-media">
+            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/6889671/pictures/preview-0.jpg">
+              <source src="https://videos.pexels.com/video-files/6889671/6889671-hd_1920_1080_25fps.mp4" type="video/mp4" />
+            </video>
+            <div className="visual-film-shade" />
+            <div className="visual-film-copy">
+              <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · ПРОСТРАНСТВО · СВЕТ</span></div>
+              <h2>Архитектура.<br /><em>Пространство и свет.</em></h2>
+              <div className="visual-film-description">
+                <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
+                <p>Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
+              </div>
+            </div>
+            <div className="visual-film-index"><span>DESIGN PROCESS</span><span>01 / 02</span></div>
           </div>
-          <div className="visual-editorial-grid">
-            <figure className="editorial-photo editorial-photo--large">
-              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85" alt="Архитектурный интерьер с бетонными поверхностями, деревом и естественным светом" loading="lazy" />
-              <figcaption><span>01 / SPACE</span><span>АРХИТЕКТУРНЫЙ ОБРАЗ</span></figcaption>
-            </figure>
-            <figure className="editorial-photo editorial-photo--small">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Сочетание дерева, бетона и естественного света в архитектуре" loading="lazy" />
-              <figcaption><span>02 / MATERIAL</span><span>ФАКТУРА И СВЕТ</span></figcaption>
-            </figure>
-          </div>
-          <p className="visual-editorial-note">Визуальные референсы из Unsplash. Это не авторские проекты и не объекты из портфолио.</p>
         </section>
 
         <section className="projects section-pad" id="projects">
