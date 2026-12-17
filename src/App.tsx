@@ -23,11 +23,20 @@ const projects = [
   },
 ]
 
+
+const galleryProjects = [
+  { title: 'Квартира', type: 'PRIVATE INTERIOR', place: 'Частное пространство', image: '1600210492486-724fe5c67fb0', description: 'Интерьер квартиры начинается с повседневных сценариев: как устроено утро, где собирается семья, что должно быть под рукой и где человеку нужно личное пространство.', keywords: 'ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ' },
+  { title: 'Загородный дом', type: 'COUNTRY HOUSE', place: 'Дом за городом', image: '1600607687939-ce8a6c25118c', description: 'Здесь важны связь с участком, виды из окон, приватность и переходы между общими и личными зонами. Архитектура интерьера поддерживает ритм жизни за городом.', keywords: 'АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ' },
+  { title: 'Офис', type: 'WORKSPACE', place: 'Рабочая среда', image: '1497366754035-f200968a6e72', description: 'Рабочее пространство должно помогать сосредоточиться, общаться и принимать решения. Важны акустика, свет, маршруты и возможность уединиться.', keywords: 'СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА' },
+  { title: 'Ресторан', type: 'HOSPITALITY', place: 'Гостеприимство и атмосфера', image: '1414235077428-338989a2e8c0', description: 'Ресторан — это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями. Интерьер формирует характер места и поддерживает работу команды.', keywords: 'ПОТОКИ · АТМОСФЕРА · СЕРВИС' },
+  { title: 'Бутик', type: 'RETAIL SPACE', place: 'Магазин одежды', image: '1441986300917-64674bd600d8', description: 'В магазине одежда должна оставаться главным содержанием пространства. Маршрут, свет, примерочные и выкладка помогают раскрыть коллекцию.', keywords: 'МАРШРУТ · ВЫКЛАДКА · СВЕТ' },
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
-  const [activeProject, setActiveProject] = useState<number | null>(null)
+  const [activeProject, setActiveProject] = useState<number | null>(0)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -128,29 +137,39 @@ function App() {
             <div className="section-kicker"><span>02</span><span>ИЗБРАННЫЕ ПРОЕКТЫ</span></div>
             <p>Пять разных пространств.<br />Пять разных сценариев жизни.</p>
           </div>
-          <div className="project-strip" aria-label="Демонстрационная галерея проектов">
-            {[["Квартира","PRIVATE INTERIOR","Частное пространство","1600210492486-724fe5c67fb0","Интерьер квартиры начинается с повседневных сценариев: как устроено утро, где собирается семья, что должно быть под рукой и где человеку нужно личное пространство. Планировка, хранение, свет и материалы объединяются в спокойную и цельную систему.","ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ"],["Загородный дом","COUNTRY HOUSE","Дом за городом","1600607687939-ce8a6c25118c","Дом работает иначе, чем городская квартира: здесь важны связь с участком, виды из окон, приватность и переходы между общими и личными зонами. Архитектура интерьера поддерживает ритм жизни за городом.","АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ"],["Офис","WORKSPACE","Рабочая среда","1497366754035-f200968a6e72","Рабочее пространство должно помогать сосредоточиться, общаться и принимать решения. Важны акустика, свет, логика маршрутов, места для командной работы и возможность уединиться.","СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА"],["Ресторан","HOSPITALITY","Гостеприимство и атмосфера","1414235077428-338989a2e8c0","Ресторан — это не только зал и мебель. Это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями. Интерьер формирует характер места и поддерживает работу команды.","ПОТОКИ · АТМОСФЕРА · СЕРВИС"],["Бутик","RETAIL SPACE","Магазин одежды","1441986300917-64674bd600d8","В магазине одежда должна оставаться главным содержанием пространства. Маршрут, свет, примерочные, выкладка и материалы помогают раскрыть коллекцию и сделать взаимодействие с брендом естественным.","МАРШРУТ · ВЫКЛАДКА · СВЕТ"]].map((project, index) => (
-              <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project[0]} onClick={() => setActiveProject(activeProject === index ? null : index)} aria-expanded={activeProject === index} aria-controls="project-detail-panel">
-                <img src={`https://images.unsplash.com/photo-${project[3]}?auto=format&fit=crop&w=1100&q=85`} alt={project[0] + ' — временный визуальный референс'} loading="lazy" />
-                <span className="project-tile-shade" />
-                <span className="project-tile-number">0{index + 1}</span>
-                <span className="project-tile-title">{project[0]}</span>
-                <span className="project-tile-kind">{project[1]}</span>
-                <span className="project-tile-plus">{activeProject === index ? '−' : '+'}</span>
-              </button>
-            ))}
+          <div className="project-stage" style={{ backgroundImage: `url(https://images.unsplash.com/photo-${galleryProjects[activeProject ?? 0].image}?auto=format&fit=crop&w=1800&q=85)` }}>
+            <div className="project-stage-backdrop" />
+            <div className="project-strip" aria-label="Интерактивная галерея проектов">
+              {galleryProjects.map((project, index) => (
+                <button
+                  className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'}
+                  key={project.title}
+                  onClick={() => setActiveProject(activeProject === index ? null : index)}
+                  onMouseEnter={() => setActiveProject(index)}
+                  onFocus={() => setActiveProject(index)}
+                  aria-expanded={activeProject === index}
+                  aria-label={project.title + ': выбрать проект'}
+                >
+                  <img src={`https://images.unsplash.com/photo-${project.image}?auto=format&fit=crop&w=1400&q=85`} alt={project.title + ' — временный визуальный референс'} loading="lazy" />
+                  <span className="project-tile-shade" />
+                  <span className="project-tile-number">0{index + 1}</span>
+                  <span className="project-tile-copy">
+                    <span className="project-tile-title">{project.title}</span>
+                    <span className="project-tile-kind">{project.type}</span>
+                  </span>
+                  <span className="project-tile-plus">{activeProject === index ? '−' : '+'}</span>
+                </button>
+              ))}
+            </div>
+            <div className={activeProject !== null ? 'project-detail project-detail--open' : 'project-detail'} aria-live="polite">
+              {activeProject !== null && <div className="project-detail-inner">
+                <div><span className="project-detail-kind">{galleryProjects[activeProject].type} / 0{activeProject + 1}</span><h3>{galleryProjects[activeProject].title}</h3><span className="project-detail-place">{galleryProjects[activeProject].place}</span></div>
+                <div className="project-detail-copy"><p>{galleryProjects[activeProject].description}</p><span>{galleryProjects[activeProject].keywords}</span></div>
+              </div>}
+            </div>
           </div>
-          <div id="project-detail-panel" className={activeProject !== null ? 'project-detail project-detail--open' : 'project-detail'} aria-live="polite">
-            {activeProject !== null && (() => {
-              const project = [["Квартира","PRIVATE INTERIOR","Частное пространство","1600210492486-724fe5c67fb0","Интерьер квартиры начинается с повседневных сценариев: как устроено утро, где собирается семья, что должно быть под рукой и где человеку нужно личное пространство. Планировка, хранение, свет и материалы объединяются в спокойную и цельную систему.","ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ"],["Загородный дом","COUNTRY HOUSE","Дом за городом","1600607687939-ce8a6c25118c","Дом работает иначе, чем городская квартира: здесь важны связь с участком, виды из окон, приватность и переходы между общими и личными зонами. Архитектура интерьера поддерживает ритм жизни за городом.","АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ"],["Офис","WORKSPACE","Рабочая среда","1497366754035-f200968a6e72","Рабочее пространство должно помогать сосредоточиться, общаться и принимать решения. Важны акустика, свет, логика маршрутов, места для командной работы и возможность уединиться.","СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА"],["Ресторан","HOSPITALITY","Гостеприимство и атмосфера","1414235077428-338989a2e8c0","Ресторан — это не только зал и мебель. Это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями. Интерьер формирует характер места и поддерживает работу команды.","ПОТОКИ · АТМОСФЕРА · СЕРВИС"],["Бутик","RETAIL SPACE","Магазин одежды","1441986300917-64674bd600d8","В магазине одежда должна оставаться главным содержанием пространства. Маршрут, свет, примерочные, выкладка и материалы помогают раскрыть коллекцию и сделать взаимодействие с брендом естественным.","МАРШРУТ · ВЫКЛАДКА · СВЕТ"]][activeProject]
-              return <div className="project-detail-inner">
-                <div><span className="project-detail-kind">{project[1]} / 0{activeProject + 1}</span><h3>{project[0]}</h3><span className="project-detail-place">{project[2]}</span></div>
-                <div className="project-detail-copy"><p>{project[4]}</p><span>{project[5]}</span></div>
-              </div>
-            })()}
-          </div>
-          <p className="project-demo-note">Демонстрация будущей структуры портфолио. Фотографии — временные визуальные референсы, не авторские проекты и не реализованные объекты. Позже здесь появятся реальные фотографии и визуализации с отдельными галереями.</p>
-          <div className="projects-footnote"><span>01—05 / PORTFOLIO STRUCTURE</span><span>НАЖМИТЕ НА КАРТОЧКУ, ЧТОБЫ ОТКРЫТЬ ОПИСАНИЕ</span></div>
+          <p className="project-demo-note">Демонстрация будущей структуры портфолио. Фотографии — временные визуальные референсы, не авторские проекты и не реализованные объекты. Позже они будут заменены реальными фотографиями и визуализациями.</p>
+          <div className="projects-footnote"><span>01—05 / PORTFOLIO STRUCTURE</span><span>ВЫБЕРИТЕ ПРОЕКТ — КАРТОЧКА РАСКРОЕТСЯ</span></div>
         </section>
 
         <section className="statement">
