@@ -24,12 +24,10 @@ const projects = [
 ]
 
 
-const galleryProjects = [
-  { title: 'Квартира', type: 'PRIVATE INTERIOR', place: 'Частные интерьеры', image: '1600210492486-724fe5c67fb0', description: 'Квартиры с разными сценариями жизни — от компактных городских пространств до семейных интерьеров.', keywords: 'ПЛАНИРОВКА · МАТЕРИАЛЫ · СВЕТ' },
-  { title: 'Загородный дом', type: 'COUNTRY HOUSE', place: 'Загородные резиденции', image: '1600607687939-ce8a6c25118c', description: 'Дома, в которых архитектура интерьера связана с участком, природой, видами и привычками семьи.', keywords: 'АРХИТЕКТУРА · ПРИРОДА · ФУНКЦИЯ' },
-  { title: 'Офис', type: 'WORKSPACE', place: 'Рабочая среда', image: '1497366754035-f200968a6e72', description: 'Рабочие пространства для концентрации, общения и командной работы.', keywords: 'СЦЕНАРИИ · АКУСТИКА · ЭРГОНОМИКА' },
-  { title: 'Ресторан', type: 'HOSPITALITY', place: 'Рестораны и гастрономические пространства', image: '1414235077428-338989a2e8c0', description: 'Ресторан — это последовательность впечатлений: вход, ожидание, посадка, свет, звук и дистанция между гостями.', keywords: 'ПОТОКИ · АТМОСФЕРА · СЕРВИС' },
-  { title: 'Бутик', type: 'RETAIL SPACE', place: 'Магазины и пространства брендов', image: '1441986300917-64674bd600d8', description: 'Торговые пространства, в которых маршрут, свет и выкладка помогают раскрыть коллекцию и характер бренда.', keywords: 'МАРШРУТ · ВЫКЛАДКА · СВЕТ' },
+const portfolioGroups = [
+  { id: 0, title: 'Жилые пространства', subtitle: 'АПАРТАМЕНТЫ · ЗАГОРОДНЫЕ ДОМА', categories: [0, 1] },
+  { id: 1, title: 'Коммерческие помещения', subtitle: 'ОФИСЫ · РЕСТОРАНЫ · RETAIL', categories: [2, 3, 4] },
+  { id: 2, title: 'Другое', subtitle: 'СПЕЦИАЛЬНЫЕ И НЕСТАНДАРТНЫЕ ПРОЕКТЫ', categories: [] },
 ]
 
 const portfolioCases = [
@@ -111,7 +109,7 @@ function App() {
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav className={menuOpen ? 'nav nav--open' : 'nav'}>
-          <a href="#projects" onClick={closeMenu}>Проекты</a>
+          <a href="#projects" onClick={closeMenu}>Портфолио</a>
           <a href="#process" onClick={closeMenu}>Этапы</a>
           <a href="#services" onClick={closeMenu}>Услуги</a>
           <a href="#about" onClick={closeMenu}>Автор</a>
@@ -178,25 +176,23 @@ function App() {
 
         <section className="projects section-pad" id="projects">
           <div className="section-heading">
-            <div className="section-kicker"><span>02</span><span>ИЗБРАННЫЕ ПРОЕКТЫ</span></div>
-            <p>Пять разных пространств.<br />Пять разных сценариев жизни.</p>
+            <div className="section-kicker"><span>02</span><span>ПОРТФОЛИО</span></div>
+            <p>Разные задачи.<br />Разные масштабы. Один подход к деталям.</p>
           </div>
-          <div className="project-stage">
-            <div className="project-strip" aria-label="Категории портфолио">
-              {galleryProjects.map((project, index) => (
-                <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project.title}
-                  onClick={() => { setActiveProject(activeProject === index ? null : index); setOpenGallery(null) }}
-                  aria-expanded={activeProject === index} aria-label={project.title + ': открыть проекты'}>
-                  <img src={`https://images.unsplash.com/photo-${project.image}?auto=format&fit=crop&w=1400&q=85`} alt={project.title + ' — временный визуальный референс'} loading="lazy" />
-                  <span className="project-tile-shade" /><span className="project-tile-number">0{index + 1}</span>
-                  <span className="project-tile-copy"><span className="project-tile-title">{project.title}</span><span className="project-tile-kind">{project.type}</span></span>
-                  <span className="project-tile-plus">{activeProject === index ? '−' : '+'}</span>
+          <div className="portfolio-switcher" role="group" aria-label="Категории портфолио">
+              {portfolioGroups.map((group, index) => (
+                <button className={activeProject === group.id ? 'portfolio-filter portfolio-filter--active' : 'portfolio-filter'} key={group.id}
+                  onClick={() => { setActiveProject(activeProject === group.id ? null : group.id); setOpenGallery(null) }}
+                  aria-expanded={activeProject === group.id}>
+                  <span className="portfolio-filter-number">0{index + 1}</span>
+                  <span className="portfolio-filter-copy"><strong>{group.title}</strong><small>{group.subtitle}</small></span>
+                  <span className="portfolio-filter-icon">{activeProject === group.id ? '−' : '+'}</span>
                 </button>
               ))}
             </div>
             {activeProject !== null && <div className="case-list" key={activeProject}>
-              <div className="case-list-heading"><span>КАТЕГОРИЯ / {galleryProjects[activeProject].type}</span><span>03 ДЕМО-КОНЦЕПЦИИ</span></div>
-              {portfolioCases.filter(item => item.category === activeProject).map((item, index) => {
+              <div className="case-list-heading"><span>РАЗДЕЛ / {portfolioGroups[activeProject].title.toUpperCase()}</span><span>{portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length.toString().padStart(2, '0')} КОНЦЕПЦИИ</span></div>
+              {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map((item, index) => {
                 const galleryImages = item.gallery.map((photo, photoIndex) => ({
                   src: `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=2000&q=92`,
                   alt: item.title + ' — визуальный референс ' + (photoIndex + 1),
@@ -207,7 +203,7 @@ function App() {
                     <div className="case-main">
                       <span className="case-index">0{index + 1} / DEMO CONCEPT</span>
                       <strong>{item.title}</strong>
-                      <span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span>
+                      <span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span><span className="case-facts">{item.year && <span>ГОД <b>{item.year}</b></span>}{item.status && <span>СТАТУС <b>{item.status}</b></span>}</span>
                       <div className="case-description">
                         <div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div>
                         <div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div>
@@ -234,8 +230,8 @@ function App() {
               })}
             </div>}
           </div>
-          <p className="project-demo-note">Все карточки, названия, площади, локации и описания ниже — демонстрационные концепции. Изображения взяты как временные визуальные референсы и не являются фотографиями твоих реализованных объектов.</p>
-          <div className="projects-footnote"><span>01—05 / PORTFOLIO STRUCTURE</span><span>ВЫБЕРИТЕ ПРОЕКТ — КАРТОЧКА РАСКРОЕТСЯ</span></div>
+          <p className="project-demo-note">Карточки, названия, площади, локации и описания в этом разделе — демонстрационные концепции, а не подтверждённые реализованные объекты. Изображения взяты как временные визуальные референсы и не являются фотографиями твоих реализованных объектов.</p>
+          <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ РАЗДЕЛ — СПИСОК ПРОЕКТОВ РАСКРОЕТСЯ</span></div>
         </section>
 
         <section className="statement">
