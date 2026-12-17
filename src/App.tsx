@@ -57,7 +57,7 @@ function App() {
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(0)
   const [selectedCase, setSelectedCase] = useState<string | null>(null)
-  const galleryTrackRef = useRef<HTMLDivElement | null>(null)
+  const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -190,11 +190,11 @@ function App() {
                     <div className="case-description"><div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div><div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div><div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div></div>
                     <div className="case-gallery-head"><span>ВИЗУАЛЬНАЯ ПОДБОРКА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
                     <div className="case-gallery-wrap">
-                      <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRef.current?.scrollBy({left:-420,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
-                      <div className="case-gallery-track" ref={galleryTrackRef}>
+                      <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-420,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
+                      <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
                         {item.gallery.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><img src={`https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1000&q=85`} alt={item.title + ' — визуальный референс ' + (photoIndex + 1)} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></figure>)}
                       </div>
-                      <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRef.current?.scrollBy({left:420,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
+                      <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:420,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
                     </div>
                   </div></div>
                 </article>
