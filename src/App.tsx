@@ -62,7 +62,9 @@ function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
-    const filmVideo = document.querySelector<HTMLVideoElement>('.visual-film-video')\n    if (filmVideo) filmVideo.playbackRate = 1.25\n    window.addEventListener('scroll', onScroll)
+    const filmVideo = document.querySelector<HTMLVideoElement>('.visual-film-video')
+    if (filmVideo) filmVideo.playbackRate = 1.25
+    window.addEventListener('scroll', onScroll)
     const revealItems = document.querySelectorAll('.motion-reveal')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -116,7 +118,8 @@ function App() {
         <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
       </header>
 
-      <main id="top">\n        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /></div>
+      <main id="top">
+        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /></div>
         <section className="hero">
           <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4196/4196-720.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
