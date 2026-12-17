@@ -912,3 +912,44 @@ a.service-row:focus-visible,
 @media(prefers-reduced-motion:reduce){
  .portfolio-lightbox img{animation:none!important}
 }
+
+
+/* Final interaction rule: project brief is always visible; only the photo gallery expands */
+.case-summary{
+  display:grid!important;
+  grid-template-columns:minmax(220px,34%) minmax(0,1fr)!important;
+  align-items:start!important;
+  cursor:default!important;
+}
+.case-main,
+.case-description{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+.case-description{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.case-expanded,
+.case-expanded-inner,
+.case-open-icon{display:none!important}
+.case-entry{cursor:default!important}
+.case-gallery-disclosure{display:grid!important}
+.case-gallery-disclosure:not(.is-open){grid-template-rows:0fr!important}
+.case-gallery-disclosure.is-open{grid-template-rows:1fr!important}
+.case-gallery-content{min-height:0!important;overflow:hidden!important}
+@media(max-width:800px){
+ .case-summary{grid-template-columns:minmax(180px,38%) minmax(0,1fr)!important}
+ .case-description{grid-template-columns:1fr 1fr!important}
+ .case-description>div:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .case-summary{grid-template-columns:1fr!important}
+ .case-description{grid-template-columns:1fr 1fr!important}
+ .case-description>div:last-child{grid-column:1/-1}
+}
