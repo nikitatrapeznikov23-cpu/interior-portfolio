@@ -192,6 +192,7 @@ function App() {
             </div>
             {activeProject !== null && <div className="case-list" key={activeProject}>
               <div className="case-list-heading"><span>РАЗДЕЛ / {portfolioGroups[activeProject].title.toUpperCase()}</span><span>{portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length.toString().padStart(2, '0')} КОНЦЕПЦИИ</span></div>
+              {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length === 0 && <p className="portfolio-empty">Этот раздел пока свободен для новых проектов.</p>}
               {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map((item, index) => {
                 const galleryImages = item.gallery.map((photo, photoIndex) => ({
                   src: `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=2000&q=92`,
