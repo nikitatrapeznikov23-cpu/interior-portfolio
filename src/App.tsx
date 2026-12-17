@@ -62,7 +62,7 @@ function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
+    const filmVideo = document.querySelector<HTMLVideoElement>('.visual-film-video')\n    if (filmVideo) filmVideo.playbackRate = 1.25\n    window.addEventListener('scroll', onScroll)
     const revealItems = document.querySelectorAll('.motion-reveal')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -116,7 +116,7 @@ function App() {
         <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
       </header>
 
-      <main id="top">
+      <main id="top">\n        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /></div>
         <section className="hero">
           <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4196/4196-720.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
@@ -153,20 +153,23 @@ function App() {
         </section>
 
         <section className="visual-film" aria-label="Архитектура, пространство и свет">
+          <div className="visual-film-intro">
+            <div className="visual-film-heading">
+              <span className="visual-film-heading-mark" aria-hidden="true">✳</span>
+              <h2>Архитектура · пространство · свет</h2>
+              <span className="visual-film-heading-index">01—02 / DESIGN PROCESS</span>
+            </div>
+            <div className="visual-film-description">
+              <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
+              <p>Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
+            </div>
+          </div>
           <div className="visual-film-media">
             <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/6889671/pictures/preview-0.jpg">
               <source src="https://videos.pexels.com/video-files/6889671/6889671-hd_1920_1080_25fps.mp4" type="video/mp4" />
             </video>
             <div className="visual-film-shade" />
-            <div className="visual-film-copy">
-              <div className="section-kicker"><span>01—02</span><span>АРХИТЕКТУРА · МАТЕРИАЛ · СВЕТ</span></div>
-              <h2>Архитектура.<br /><em>Пространство и свет.</em></h2>
-              <div className="visual-film-description">
-                <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
-                <p>Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
-              </div>
-            </div>
-            <div className="visual-film-index"><span>DESIGN PROCESS</span><span>01 / 02</span></div>
+            <div className="visual-film-index"><span>TRAPEZNIKOV DESIGN</span><span>01 / 02</span></div>
           </div>
         </section>
 
