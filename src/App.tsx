@@ -158,8 +158,8 @@ function App() {
 
         <section className="visual-film" aria-label="Архитектура, пространство и свет">
           <div className="visual-film-media">
-            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/32537471/pictures/preview-0.jpg">
-              <source src="https://www.pexels.com/download/video/32537471/" type="video/mp4" />
+            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/40807492/pictures/preview-0.jpg">
+              <source src="https://www.pexels.com/download/video/40807472/" type="video/mp4" />
             </video>
             <div className="visual-film-intro">
               <div className="visual-film-heading">
