@@ -61,8 +61,6 @@ function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
-    const filmVideo = document.querySelector<HTMLVideoElement>('.visual-film-video')
-    if (filmVideo) filmVideo.playbackRate = 1.25
     window.addEventListener('scroll', onScroll)
     const revealItems = document.querySelectorAll('.motion-reveal')
     const observer = new IntersectionObserver((entries) => {
@@ -152,25 +150,6 @@ function App() {
               <p>Мне интересны пространства, в которых отражается характер человека, а не актуальная подборка трендов. Поэтому каждый проект начинается с вопросов: как вы живёте, что для вас важно, какие привычки должны найти своё место?</p>
               <p>Планировка, хранение, свет, материалы и детали складываются в единую систему — индивидуальную и функциональную.</p>
             </div>
-          </div>
-        </section>
-
-        <section className="visual-film" aria-label="Архитектура, пространство и свет">
-          <div className="visual-film-media">
-            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/40807492/pictures/preview-0.jpg">
-              <source src="https://www.pexels.com/download/video/40807472/" type="video/mp4" />
-            </video>
-            <div className="visual-film-intro">
-              <div className="visual-film-heading">
-                <span className="visual-film-heading-mark" aria-hidden="true">✳</span>
-                <h2>Архитектура · пространство · свет</h2>
-                <span className="visual-film-heading-index">01—02 / DESIGN PROCESS</span>
-              </div>
-              <div className="visual-film-description">
-                <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз. Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
-              </div>
-            </div>
-            <div className="visual-film-index"><span>TRAPEZNIKOV DESIGN</span><span>01 / 02</span></div>
           </div>
         </section>
 
