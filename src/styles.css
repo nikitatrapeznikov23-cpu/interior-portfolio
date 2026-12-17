@@ -450,11 +450,11 @@ a.service-row:focus-visible,
 
 /* Cinematic video hero */
 .hero{isolation:isolate;background:#151513!important}
-.hero-video{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(.62) saturate(.72);transform:scale(1.015)}
+.hero-video{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:grayscale(1) brightness(.76) contrast(1.08);transform:scale(1.035)}
 .hero:before{z-index:0!important;background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.42) 55%,rgba(0,0,0,.2) 100%)!important}
 .hero:after{z-index:0!important}
 .hero-topline,.hero-bottom,.hero-composition{z-index:2!important}
-@media(max-width:800px){.hero-video{object-position:center center;filter:brightness(.56) saturate(.72)}}
+@media(max-width:800px){.hero-video{object-position:center center;filter:grayscale(1) brightness(.72) contrast(1.08)}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}.hero{background-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85")!important;background-size:cover;background-position:center}}
 
 /* Five-column editorial project selector with an expanding detail panel */
@@ -1157,3 +1157,7 @@ main#top{position:relative}
 .visual-film-media{background:transparent!important}
 .visual-film-video{z-index:0!important}
 .visual-film-intro{z-index:3!important}
+
+
+/* Brighter monochrome treatment for the refreshed interior footage */
+.visual-film-video{filter:grayscale(1) brightness(.78) contrast(1.08)!important;transform:scale(1.035)!important}
