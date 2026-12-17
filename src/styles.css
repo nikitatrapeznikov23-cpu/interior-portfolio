@@ -1146,3 +1146,14 @@ main#top{position:relative}
   .visual-film-intro .visual-film-description{width:100%!important;max-width:100%!important}
   .visual-film-intro .visual-film-description p{font-size:10px!important;line-height:1.65!important}
 }
+
+
+/* Hard reset: absolutely no solid or translucent panel behind film typography */
+.visual-film,.visual-film-media,.visual-film-intro,.visual-film-heading,.visual-film-heading h2,.visual-film-intro .visual-film-description,.visual-film-intro .visual-film-description p,.visual-film-index{
+  background:none!important;background-color:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.visual-film::before,.visual-film::after,.visual-film-media::before,.visual-film-media::after,.visual-film-intro::before,.visual-film-intro::after,.visual-film-heading::before,.visual-film-heading::after,.visual-film-description::before,.visual-film-description::after{content:none!important;display:none!important}
+.visual-film-shade{display:none!important;opacity:0!important;background:none!important}
+.visual-film-media{background:transparent!important}
+.visual-film-video{z-index:0!important}
+.visual-film-intro{z-index:3!important}
