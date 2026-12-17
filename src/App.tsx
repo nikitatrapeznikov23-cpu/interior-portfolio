@@ -55,8 +55,9 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
-  const [activeProject, setActiveProject] = useState<number | null>(0)
+  const [activeProject, setActiveProject] = useState<number | null>(null)
   const [selectedCase, setSelectedCase] = useState<string | null>(null)
+  const [openGallery, setOpenGallery] = useState<string | null>(null)
   const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   useEffect(() => {
@@ -163,9 +164,7 @@ function App() {
             <div className="project-strip" aria-label="Категории портфолио">
               {galleryProjects.map((project, index) => (
                 <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project.title}
-                  onClick={() => { setActiveProject(activeProject === index ? null : index); setSelectedCase(null) }}
-                  onMouseEnter={() => { if (window.matchMedia('(hover: hover)').matches) { setActiveProject(index); setSelectedCase(null) } }}
-                  onFocus={() => { setActiveProject(index); setSelectedCase(null) }}
+                  onClick={() => { setActiveProject(activeProject === index ? null : index); setSelectedCase(null); setOpenGallery(null) }}
                   aria-expanded={activeProject === index} aria-label={project.title + ': открыть проекты'}>
                   <img src={`https://images.unsplash.com/photo-${project.image}?auto=format&fit=crop&w=1400&q=85`} alt={project.title + ' — временный визуальный референс'} loading="lazy" />
                   <span className="project-tile-shade" /><span className="project-tile-number">0{index + 1}</span>
@@ -178,7 +177,7 @@ function App() {
               <div className="case-list-heading"><span>КАТЕГОРИЯ / {galleryProjects[activeProject].type}</span><span>03 ДЕМО-КОНЦЕПЦИИ</span></div>
               {portfolioCases.filter(item => item.category === activeProject).map((item, index) => (
                 <article className={selectedCase === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
-                  <button className="case-summary" onClick={() => { setSelectedCase(selectedCase === item.id ? null : item.id); }} aria-expanded={selectedCase === item.id}>
+                  <button className="case-summary" onClick={() => { setSelectedCase(selectedCase === item.id ? null : item.id); setOpenGallery(null) }} aria-expanded={selectedCase === item.id}>
                     <span className="case-cover"><img src={`https://images.unsplash.com/photo-${item.cover}?auto=format&fit=crop&w=1100&q=85`} alt={item.title + ' — демонстрационное изображение'} loading="lazy" /></span>
                     <span className="case-main"><span className="case-index">0{index + 1} / DEMO CONCEPT</span><strong>{item.title}</strong><span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span><span className="case-brief">{item.brief}</span></span>
                     <span className="case-open-icon">{selectedCase === item.id ? '−' : '+'}</span>
@@ -188,14 +187,19 @@ function App() {
                       <div><span>ЛОКАЦИЯ</span><strong>{item.location}</strong></div><div><span>ПЛОЩАДЬ</span><strong>{item.area}</strong></div><div><span>ТИП ОБЪЕКТА</span><strong>{item.format}</strong></div>
                     </div>
                     <div className="case-description"><div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div><div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div><div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div></div>
-                    <div className="case-gallery-head"><span>ВИЗУАЛЬНАЯ ПОДБОРКА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
-                    <div className="case-gallery-wrap">
-                      <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-420,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
-                      <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
-                        {item.gallery.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><img src={`https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1000&q=85`} alt={item.title + ' — визуальный референс ' + (photoIndex + 1)} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></figure>)}
+                    <button className="case-gallery-toggle" onClick={() => setOpenGallery(openGallery === item.id ? null : item.id)} aria-expanded={openGallery === item.id}>
+                      <span>{openGallery === item.id ? 'Скрыть галерею' : 'Открыть галерею'}</span><span className="case-gallery-toggle-icon">{openGallery === item.id ? '−' : '+'}</span>
+                    </button>
+                    {openGallery === item.id && <>
+                      <div className="case-gallery-head"><span>ГАЛЕРЕЯ ПРОЕКТА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
+                      <div className="case-gallery-wrap">
+                        <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-420,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
+                        <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
+                          {item.gallery.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><img src={`https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1000&q=85`} alt={item.title + ' — визуальный референс ' + (photoIndex + 1)} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></figure>)}
+                        </div>
+                        <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:420,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
                       </div>
-                      <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:420,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
-                    </div>
+                    </>}
                   </div></div>
                 </article>
               ))}
