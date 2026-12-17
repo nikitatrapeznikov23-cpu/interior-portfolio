@@ -112,7 +112,7 @@ function App() {
           <a href="#projects" onClick={closeMenu}>Портфолио</a>
           <a href="#process" onClick={closeMenu}>Этапы</a>
           <a href="#services" onClick={closeMenu}>Услуги</a>
-          <a href="#about" onClick={closeMenu}>Автор</a>
+          <a href="#about" onClick={closeMenu}>Об авторе</a>
           <a href="#contact" onClick={closeMenu}>Контакты</a>
         </nav>
         <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
@@ -348,7 +348,7 @@ function App() {
         </section>
 
         <section className="about section-pad" id="about">
-          <div className="section-kicker"><span>05</span><span>АВТОР / ПОДХОД</span></div>
+          <div className="section-kicker"><span>05</span><span>ОБ АВТОРЕ / ПОДХОД</span></div>
           <div className="about-content">
             <h2 className="motion-reveal motion-heading">Не работаю<br />по одному<br /><em>сценарию.</em></h2>
             <div className="about-copy">
