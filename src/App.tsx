@@ -156,22 +156,20 @@ function App() {
         </section>
 
         <section className="visual-film" aria-label="Архитектура, пространство и свет">
-          <div className="visual-film-intro">
-            <div className="visual-film-heading">
-              <span className="visual-film-heading-mark" aria-hidden="true">✳</span>
-              <h2>Архитектура · пространство · свет</h2>
-              <span className="visual-film-heading-index">01—02 / DESIGN PROCESS</span>
-            </div>
-            <div className="visual-film-description">
-              <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз.</p>
-              <p>Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
-            </div>
-          </div>
           <div className="visual-film-media">
             <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/6889671/pictures/preview-0.jpg">
               <source src="https://videos.pexels.com/video-files/6889671/6889671-hd_1920_1080_25fps.mp4" type="video/mp4" />
             </video>
-            <div className="visual-film-shade" />
+            <div className="visual-film-intro">
+              <div className="visual-film-heading">
+                <span className="visual-film-heading-mark" aria-hidden="true">✳</span>
+                <h2>Архитектура · пространство · свет</h2>
+                <span className="visual-film-heading-index">01—02 / DESIGN PROCESS</span>
+              </div>
+              <div className="visual-film-description">
+                <p>Внимание к пространству начинается с деталей — фактуры, масштаба, естественного света и пауз. Планировка, материалы и освещение складываются в единую систему. Важен не отдельный эффект, а то, как человек ощущает пространство и взаимодействует с ним каждый день.</p>
+              </div>
+            </div>
             <div className="visual-film-index"><span>TRAPEZNIKOV DESIGN</span><span>01 / 02</span></div>
           </div>
         </section>
@@ -312,7 +310,7 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="section-kicker"><span>05</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
-            <h2 className="motion-reveal motion-heading">Есть пространство.<br />Давайте <em>разберёмся.</em></h2>
+            <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
               <p>Расскажите о задаче — обсудим возможности, сроки и формат работы. Выберите удобный способ связи или напишите на почту — обсудим вашу задачу.</p>
               <a className="contact-button" href="https://t.me/Nickwqe" target="_blank" rel="noreferrer">Написать в Telegram <Send size={17} /></a>
