@@ -111,8 +111,9 @@ function App() {
         </button>
         <nav className={menuOpen ? 'nav nav--open' : 'nav'}>
           <a href="#projects" onClick={closeMenu}>Проекты</a>
-          <a href="#approach" onClick={closeMenu}>Подход</a>
-          <a href="#about" onClick={closeMenu}>Обо мне</a>
+          <a href="#process" onClick={closeMenu}>Этапы</a>
+          <a href="#services" onClick={closeMenu}>Услуги</a>
+          <a href="#about" onClick={closeMenu}>Автор</a>
           <a href="#contact" onClick={closeMenu}>Контакты</a>
         </nav>
         <a className="header-contact" href="#contact">Обсудить проект <ArrowUpRight size={14} /></a>
@@ -242,14 +243,120 @@ function App() {
           <span className="statement-author">НИКИТА ТРАПЕЗНИКОВ</span>
         </section>
 
+        <section className="process section-pad" id="process">
+          <div className="section-heading process-heading">
+            <div className="section-kicker"><span>03</span><span>ЭТАПЫ РАБОТЫ</span></div>
+            <p>Понятная последовательность решений —<br />от первой встречи до реализации.</p>
+          </div>
+          <div className="process-intro">
+            <h2 className="motion-reveal motion-heading">Сначала понять.<br /><em>Затем спроектировать.</em></h2>
+            <p>У каждого объекта свои ограничения и возможности. Поэтому процесс не сводится к готовому стилевому шаблону: сначала разбираемся в задаче, затем последовательно принимаем и фиксируем решения.</p>
+          </div>
+          <div className="process-list">
+            <article className="process-step motion-reveal">
+              <span className="process-number">01</span>
+              <div className="process-step-title"><span>СТАРТ / ПОГРУЖЕНИЕ</span><h3>Знакомство и анализ</h3></div>
+              <p>Обсуждаем задачу, образ жизни или формат бизнеса, пожелания, бюджетные ориентиры и сроки. Изучаем план объекта, исходные данные, ограничения и потенциал пространства.</p>
+              <span className="process-output"><b>На выходе</b> — согласованное техническое задание и понимание объёма работ.</span>
+            </article>
+            <article className="process-step motion-reveal">
+              <span className="process-number">02</span>
+              <div className="process-step-title"><span>ПРОСТРАНСТВО / ЛОГИКА</span><h3>Планировочное решение</h3></div>
+              <p>Разрабатываем варианты зонирования, расстановки мебели и оборудования, маршрутов движения и систем хранения. Проверяем, как пространство будет работать в повседневных сценариях.</p>
+              <span className="process-output"><b>На выходе</b> — выбранная и согласованная планировка.</span>
+            </article>
+            <article className="process-step motion-reveal">
+              <span className="process-number">03</span>
+              <div className="process-step-title"><span>ИДЕЯ / ОБРАЗ</span><h3>Концепция интерьера</h3></div>
+              <p>Определяем характер будущего интерьера: композицию, цвет, материалы, фактуры, мебель, свет и ключевые детали. Решения собираются в единую систему, а не в набор эффектных приёмов.</p>
+              <span className="process-output"><b>На выходе</b> — утверждённая концепция и основные спецификации.</span>
+            </article>
+            <article className="process-step motion-reveal">
+              <span className="process-number">04</span>
+              <div className="process-step-title"><span>ВИЗУАЛИЗАЦИЯ / ПРОВЕРКА</span><h3>Объём и атмосфера</h3></div>
+              <p>Готовим визуализации ключевых помещений, чтобы оценить пропорции, сочетания материалов, мебели и освещения до начала строительных работ.</p>
+              <span className="process-output"><b>На выходе</b> — согласованный визуальный образ помещений.</span>
+            </article>
+            <article className="process-step motion-reveal">
+              <span className="process-number">05</span>
+              <div className="process-step-title"><span>ДОКУМЕНТАЦИЯ / ТОЧНОСТЬ</span><h3>Рабочий проект</h3></div>
+              <p>Разрабатываем комплект чертежей по составу объекта: демонтаж и монтаж, электрика, освещение, сантехника, отделка, потолки, напольные покрытия, мебель и необходимые узлы.</p>
+              <span className="process-output"><b>На выходе</b> — документация для расчёта и выполнения работ.</span>
+            </article>
+            <article className="process-step motion-reveal">
+              <span className="process-number">06</span>
+              <div className="process-step-title"><span>КОМПЛЕКТАЦИЯ / РЕАЛИЗАЦИЯ</span><h3>Переход к воплощению</h3></div>
+              <p>Формируем ведомости с конкретными позициями и поставщиками. По отдельному согласованию подключаем комплектацию и авторское сопровождение, помогаем разбирать вопросы, возникающие на объекте.</p>
+              <span className="process-output"><b>На выходе</b> — понятная база для закупок и последовательной реализации.</span>
+            </article>
+          </div>
+          <div className="process-bottom">
+            <p>Ключевые решения согласуются с заказчиком поэтапно. Состав и глубина каждого этапа определяются задачей и фиксируются до начала работы.</p>
+            <a href="#services" className="text-link">Посмотреть услуги <ArrowUpRight size={15} /></a>
+          </div>
+        </section>
+
+        <section className="services section-pad" id="services">
+          <div className="section-kicker"><span>04</span><span>УСЛУГИ</span></div>
+          <div className="service-list">
+            <div className={activeService === 0 ? 'service-item service-item--open' : 'service-item'}>
+              <button className="service-row" onClick={() => setActiveService(activeService === 0 ? null : 0)} aria-expanded={activeService === 0}>
+                <span>01</span><h3>Дизайн-проект</h3><p>От первого знакомства и планировки до полного комплекта чертежей и спецификаций.</p><ChevronDown size={19} />
+              </button>
+              <div className="service-detail"><div className="service-detail-inner">
+                <p className="service-lead">Проект превращает пожелания и особенности пространства в понятную систему решений — от расположения стен и мебели до конкретных материалов, света и оборудования.</p>
+                <div className="service-detail-grid">
+                  <div><span className="detail-label">01 / ЗНАКОМСТВО И АНАЛИЗ</span><h4>Погружение в задачу</h4><p>Обсуждаем образ жизни, привычки, состав семьи, пожелания, бюджетные ориентиры и сроки. Изучаем исходные планы, особенности объекта и технические ограничения.</p></div>
+                  <div><span className="detail-label">02 / ПЛАНИРОВКА</span><h4>Логика пространства</h4><p>Разрабатываем варианты планировочных решений: зонирование, расстановка мебели, маршруты движения, хранение и функциональные сценарии. Согласовываем выбранный вариант.</p></div>
+                  <div><span className="detail-label">03 / КОНЦЕПЦИЯ</span><h4>Образ и материалы</h4><p>Формируем визуальное направление интерьера: цвет, фактуры, отделка, мебель, освещение и ключевые детали. Утверждаем общую концепцию.</p></div>
+                  <div><span className="detail-label">04 / ВИЗУАЛИЗАЦИИ</span><h4>Будущий интерьер</h4><p>Готовим 3D-визуализации основных помещений, чтобы оценить композицию, сочетания материалов, мебели и света до начала реализации.</p></div>
+                  <div><span className="detail-label">05 / РАБОЧАЯ ДОКУМЕНТАЦИЯ</span><h4>Чертежи для реализации</h4><p>Разрабатываем необходимые планы и развертки: демонтаж и монтаж, электрика, освещение, сантехника, напольные покрытия, потолки, отделка и мебель — по составу конкретного объекта.</p></div>
+                  <div><span className="detail-label">06 / СПЕЦИФИКАЦИИ</span><h4>Конкретные позиции</h4><p>Составляем ведомости отделочных материалов, мебели, освещения, сантехники и оборудования с артикулами и поставщиками там, где позиции определены проектом.</p></div>
+                </div>
+                <div className="service-result"><strong>Результат</strong><span>Согласованная концепция, визуализации, рабочие чертежи и спецификации, по которым можно планировать закупки и вести реализацию.</span></div>
+              </div></div>
+            </div>
+            <div className={activeService === 1 ? 'service-item service-item--open' : 'service-item'}>
+              <button className="service-row" onClick={() => setActiveService(activeService === 1 ? null : 1)} aria-expanded={activeService === 1}>
+                <span>02</span><h3>Комплектация</h3><p>Подбор, согласование и организация закупок предметов и материалов.</p><ChevronDown size={19} />
+              </button>
+              <div className="service-detail"><div className="service-detail-inner">
+                <p className="service-lead">Комплектация помогает перевести проект из чертежей и визуализаций в реальные предметы, материалы и поставки — без случайных замен и бесконечного самостоятельного поиска.</p>
+                <div className="service-detail-grid">
+                  <div><span className="detail-label">01 / ПОДБОР</span><h4>Поиск конкретных позиций</h4><p>Подбираем мебель, свет, сантехнику, отделочные материалы, двери, оборудование и декор в соответствии с утверждённым проектом и бюджетом.</p></div>
+                  <div><span className="detail-label">02 / СОГЛАСОВАНИЕ</span><h4>Проверка решений</h4><p>Сверяем характеристики, размеры, отделки, наличие, сроки поставки и совместимость позиций между собой. Предлагаем альтернативы, если исходная позиция недоступна.</p></div>
+                  <div><span className="detail-label">03 / СМЕТА И ЗАКАЗЫ</span><h4>Планирование закупок</h4><p>Формируем сводные таблицы с артикулами, поставщиками, ценами и сроками. Помогаем организовать заказы в согласованной последовательности.</p></div>
+                  <div><span className="detail-label">04 / ПОСТАВКИ</span><h4>Координация</h4><p>Отслеживаем статусы заказов и согласуем график поставок с ходом работ на объекте. При необходимости координируем взаимодействие с поставщиками.</p></div>
+                </div>
+                <div className="service-result"><strong>Результат</strong><span>Согласованный перечень реальных товаров и материалов с понятными поставщиками, стоимостью, сроками и статусом закупок.</span></div>
+              </div></div>
+            </div>
+            <div className={activeService === 2 ? 'service-item service-item--open' : 'service-item'}>
+              <button className="service-row" onClick={() => setActiveService(activeService === 2 ? null : 2)} aria-expanded={activeService === 2}>
+                <span>03</span><h3>Авторское сопровождение</h3><p>Участие в реализации и контроль соответствия работ проектным решениям.</p><ChevronDown size={19} />
+              </button>
+              <div className="service-detail"><div className="service-detail-inner">
+                <p className="service-lead">Во время реализации я остаюсь на связи с объектом и командой, чтобы проект не расходился с тем, что было согласовано на этапе разработки.</p>
+                <div className="service-detail-grid">
+                  <div><span className="detail-label">01 / ВЫЕЗДЫ НА ОБЪЕКТ</span><h4>Работа на месте</h4><p>Проводим согласованные выезды для осмотра ключевых этапов, оценки соответствия видимых работ проекту и обсуждения возникающих вопросов.</p></div>
+                  <div><span className="detail-label">02 / ПРОВЕРКА РЕШЕНИЙ</span><h4>Сверка с проектом</h4><p>Проверяем расположение перегородок, проёмов, электрики, освещения, сантехнических выводов, отделок и встроенных элементов в пределах проектных решений.</p></div>
+                  <div><span className="detail-label">03 / ВОПРОСЫ И КОРРЕКТИРОВКИ</span><h4>Решения по ситуации</h4><p>Помогаем разбирать вопросы, которые появляются в ходе работ, предлагаем проектные корректировки и фиксируем изменения после согласования с заказчиком.</p></div>
+                  <div><span className="detail-label">04 / ВЗАИМОДЕЙСТВИЕ</span><h4>Связь с подрядчиками</h4><p>Разъясняем проектные решения строителям и смежным специалистам, участвуем в обсуждении технических узлов и помогаем согласовать последовательность действий.</p></div>
+                </div>
+                <div className="service-result"><strong>Результат</strong><span>Авторское участие в реализации, своевременные проектные решения и снижение риска самовольных отступлений от согласованной концепции.</span></div>
+              </div></div>
+            </div>
+          </div>
+        </section>
+
         <section className="about section-pad" id="about">
-          <div className="section-kicker"><span>03</span><span>О ДИЗАЙНЕРЕ</span></div>
+          <div className="section-kicker"><span>05</span><span>АВТОР / ПОДХОД</span></div>
           <div className="about-content">
-            <h2 className="motion-reveal motion-heading">Дизайн — это<br /><em>система решений,</em><br />а не декорация.</h2>
+            <h2 className="motion-reveal motion-heading">Не работаю<br />по одному<br /><em>сценарию.</em></h2>
             <div className="about-copy">
-              <p>Я — независимый дизайнер интерьера. Работаю с частными и общественными пространствами в Москве и других городах России.</p>
-              <p>В проекте для меня одинаково важны логика планировки, повседневный комфорт, визуальная цельность и точность реализации. Я не закрепляю за собой один стиль: архитектура места и человек задают направление.</p>
-              <div className="about-facts"><span>01 — ПЛАНИРОВКА</span><span>02 — КОНЦЕПЦИЯ</span><span>03 — РЕАЛИЗАЦИЯ</span></div>
+              <p>Я — Никита Трапезников, независимый дизайнер интерьера. Работаю с частными и общественными пространствами: от квартир и загородных домов до офисов и общественных интерьеров.</p>
+              <p>Моя работа начинается не с выбора стиля, а с понимания человека, пространства и задачи. Мне важно, чтобы интерьер был не иллюстрацией модного направления, а точным ответом на конкретный образ жизни, привычки и контекст места.</p><p>Я веду проект от первых планировочных решений до рабочей документации. В зависимости от состава задачи к отдельным этапам могут подключаться профильные специалисты — при этом общая логика и авторская концепция остаются цельными.</p>
+              <div className="about-facts"><span>01 — ФУНКЦИЯ</span><span>02 — ХАРАКТЕР</span><span>03 — ТОЧНОСТЬ</span></div>
             </div>
           </div>
         </section>
@@ -308,7 +415,7 @@ function App() {
         </section>
 
         <section className="contact section-pad" id="contact">
-          <div className="section-kicker"><span>05</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
+          <div className="section-kicker"><span>06</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
             <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся.</em></h2>
             <div className="contact-bottom">
