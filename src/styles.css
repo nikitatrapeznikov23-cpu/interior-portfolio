@@ -750,3 +750,84 @@ a.service-row:focus-visible,
 @media(prefers-reduced-motion:reduce){
  .project-stage .project-tile,.project-stage .project-tile img{transition:none!important}
 }
+
+
+/* Refined case details, animated full-width gallery and blurred lightbox */
+.case-brief,.case-facts{display:none!important}
+.case-expanded-inner{padding-left:calc(28% + clamp(16px,3vw,38px))}
+.case-entry--open .case-expanded-inner{padding-top:0!important}
+.case-description{margin:0 0 20px!important;padding-top:5px}
+.case-description p{font-size:11px;line-height:1.85}
+.case-gallery-toggle{
+  width:min(100%,570px)!important;margin:0!important;padding:17px 22px!important;
+  border:1px solid #c8c8c4!important;background:#fff!important;color:#171715!important;
+  font-size:10px!important;letter-spacing:.13em!important;
+}
+.case-gallery-toggle:hover{border-color:var(--accent)!important;background:#faf9f7!important}
+.case-gallery-disclosure{
+  display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);
+  transition:grid-template-rows .78s cubic-bezier(.22,.72,.18,1),opacity .55s ease,transform .7s cubic-bezier(.22,.72,.18,1);
+}
+.case-gallery-disclosure.is-open{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
+.case-gallery-content{min-height:0;overflow:hidden;padding-top:0;transition:padding .7s ease}
+.case-gallery-disclosure.is-open .case-gallery-content{padding-top:27px}
+.case-gallery-head{padding-bottom:14px}
+.case-gallery-wrap{width:100%;overflow:hidden}
+.case-gallery-track{
+  width:100%;gap:14px;padding:0 0 14px;
+  scrollbar-color:var(--accent) #e8e8e5;
+}
+.case-gallery-image{
+  flex:0 0 min(48%,620px);aspect-ratio:1.48;
+  background:#eee;border:1px solid #ececea;
+}
+.case-gallery-image-button{
+  display:block;position:relative;width:100%;height:100%;padding:0;border:0;
+  background:transparent;cursor:zoom-in;text-align:left;color:inherit;
+}
+.case-gallery-image-button img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .5s ease;
+}
+.case-gallery-image-button:hover img{transform:scale(1.035);filter:brightness(.94)}
+.case-gallery-image-button figcaption,.case-gallery-image figcaption{position:absolute;left:14px;bottom:13px;color:#fff;font-size:8px;letter-spacing:.13em;text-shadow:0 1px 9px rgba(0,0,0,.7);pointer-events:none}
+.case-gallery-image figcaption{display:none}
+.gallery-arrow{top:45%;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.portfolio-lightbox{
+  position:fixed;z-index:10000;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:clamp(18px,4vw,60px);background:rgba(18,18,18,.48);
+  -webkit-backdrop-filter:blur(22px) saturate(.72);backdrop-filter:blur(22px) saturate(.72);
+  animation:lightboxBackdropIn .42s ease both;cursor:zoom-out;
+}
+.portfolio-lightbox img{
+  display:block;max-width:min(94vw,1700px);max-height:88vh;width:auto;height:auto;
+  object-fit:contain;box-shadow:0 24px 90px rgba(0,0,0,.3);
+  animation:lightboxImageIn .55s cubic-bezier(.2,.75,.2,1) both;cursor:default;
+}
+.portfolio-lightbox-close{
+  position:absolute;top:24px;right:30px;width:48px;height:48px;border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:30px;font-weight:200;
+  line-height:1;cursor:pointer;transition:background .25s ease,transform .3s ease;
+}
+.portfolio-lightbox-close:hover{background:rgba(255,255,255,.24);transform:rotate(90deg)}
+@keyframes lightboxBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes lightboxImageIn{from{opacity:0;transform:scale(.965) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:800px){
+ .case-expanded-inner{padding-left:0!important}
+ .case-description{grid-template-columns:1fr 1fr!important;gap:18px!important}
+ .case-description>div:last-child{grid-column:1/-1}
+ .case-gallery-image{flex-basis:76%;aspect-ratio:1.35}
+ .case-gallery-toggle{width:100%!important}
+ .portfolio-lightbox{padding:14px}
+ .portfolio-lightbox img{max-width:96vw;max-height:82vh}
+ .portfolio-lightbox-close{top:14px;right:14px;width:42px;height:42px}
+}
+@media(max-width:480px){
+ .case-description{grid-template-columns:1fr!important}
+ .case-description>div:last-child{grid-column:auto}
+ .case-gallery-image{flex-basis:88%;aspect-ratio:1.28}
+ .case-gallery-disclosure.is-open .case-gallery-content{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-gallery-disclosure,.case-gallery-content,.case-gallery-image-button img,.portfolio-lightbox,.portfolio-lightbox img{transition:none!important;animation:none!important}
+}
