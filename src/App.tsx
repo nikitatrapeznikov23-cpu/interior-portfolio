@@ -179,7 +179,7 @@ function App() {
             <div className="project-strip" aria-label="Категории портфолио">
               {galleryProjects.map((project, index) => (
                 <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project.title}
-                  onClick={() => { setActiveProject(activeProject === index ? null : index); setSelectedCase(null); setOpenGallery(null) }}
+                  onClick={() => { setActiveProject(activeProject === index ? null : index); setOpenGallery(null) }}
                   aria-expanded={activeProject === index} aria-label={project.title + ': открыть проекты'}>
                   <img src={`https://images.unsplash.com/photo-${project.image}?auto=format&fit=crop&w=1400&q=85`} alt={project.title + ' — временный визуальный референс'} loading="lazy" />
                   <span className="project-tile-shade" /><span className="project-tile-number">0{index + 1}</span>
