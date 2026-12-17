@@ -121,7 +121,7 @@ function App() {
       <main id="top">
         <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /></div>
         <section className="hero">
-          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4196/4196-720.mp4" type="video/mp4" /></video>
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/38675643/pictures/preview-0.jpg" aria-hidden="true"><source src="https://videos.pexels.com/video-files/38675643/16428573_3840_2160_30fps.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
             <span>INDEPENDENT INTERIOR DESIGNER</span>
             <span>МОСКВА / РОССИЯ / WORLDWIDE</span>
@@ -157,8 +157,8 @@ function App() {
 
         <section className="visual-film" aria-label="Архитектура, пространство и свет">
           <div className="visual-film-media">
-            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/6889671/pictures/preview-0.jpg">
-              <source src="https://videos.pexels.com/video-files/6889671/6889671-hd_1920_1080_25fps.mp4" type="video/mp4" />
+            <video className="visual-film-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/32537471/pictures/preview-0.jpg">
+              <source src="https://www.pexels.com/download/video/32537471/" type="video/mp4" />
             </video>
             <div className="visual-film-intro">
               <div className="visual-film-heading">
