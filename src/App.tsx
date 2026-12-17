@@ -159,8 +159,7 @@ function App() {
             <div className="section-kicker"><span>02</span><span>ИЗБРАННЫЕ ПРОЕКТЫ</span></div>
             <p>Пять разных пространств.<br />Пять разных сценариев жизни.</p>
           </div>
-          <div className="project-stage" style={{ backgroundImage: `url(https://images.unsplash.com/photo-${galleryProjects[activeProject ?? 0].image}?auto=format&fit=crop&w=1800&q=85)` }}>
-            <div className="project-stage-backdrop" />
+          <div className="project-stage">
             <div className="project-strip" aria-label="Категории портфолио">
               {galleryProjects.map((project, index) => (
                 <button className={activeProject === index ? 'project-tile project-tile--active' : 'project-tile'} key={project.title}
