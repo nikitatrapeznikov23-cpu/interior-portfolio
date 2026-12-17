@@ -1272,3 +1272,31 @@ main#top{position:relative}
  .process-step,.text-link,.services .service-row,.services .service-detail{transition:none!important}
  .process-step:hover{padding-left:0;padding-right:0}
 }
+
+
+/* Expanded graphic language: larger, spaced orange geometry */
+.site-ornaments .ornament{opacity:.42}
+.site-ornaments .ornament-ring{width:clamp(72px,8.5vw,132px);border-width:1.5px}
+.site-ornaments .ornament-square{width:clamp(46px,5.5vw,84px);border-width:1.5px}
+.site-ornaments .ornament-triangle{width:clamp(54px,6.2vw,96px);border-width:1.5px}
+.site-ornaments .ornament-cross{width:44px;height:44px}
+.site-ornaments .ornament-ring-small{width:clamp(30px,3.8vw,54px)}
+.site-ornaments .ornament-square-small{width:clamp(26px,3.2vw,44px)}
+.site-ornaments .ornament-diamond{width:clamp(28px,3.5vw,52px);aspect-ratio:1;right:9%;top:23%;border:1.5px solid var(--accent);transform:rotate(45deg);animation:ornament-float 15s ease-in-out infinite alternate}
+.site-ornaments .ornament-dot{width:10px;height:10px;left:17%;top:39%;border-radius:50%;background:var(--accent);opacity:.72;box-shadow:18px 0 0 -1px var(--accent),36px 0 0 -1px var(--accent),0 18px 0 -1px var(--accent),18px 18px 0 -1px var(--accent),36px 18px 0 -1px var(--accent)}
+.site-ornaments .ornament-triangle-large{left:auto;right:5%;top:57%;width:clamp(66px,7.5vw,112px);animation:ornament-float 17s ease-in-out infinite alternate-reverse}
+.site-ornaments .ornament-cross-large{left:auto;right:22%;top:76%;width:54px;height:54px;animation:ornament-rotate 32s linear infinite}
+.site-ornaments .ornament-ring-mid{left:6%;right:auto;top:88%;width:clamp(48px,5vw,76px);animation-delay:-6s,-3s}
+.site-ornaments .ornament-line-short{left:31%;right:auto;top:96%;width:clamp(64px,8vw,120px);animation-delay:-5s}
+@media(max-width:700px){
+ .site-ornaments .ornament{opacity:.32}
+ .site-ornaments .ornament-ring{width:58px;left:1%}
+ .site-ornaments .ornament-square{width:38px;right:1%}
+ .site-ornaments .ornament-triangle{width:44px;left:2%}
+ .site-ornaments .ornament-diamond{width:27px;right:5%;top:24%}
+ .site-ornaments .ornament-dot{width:6px;height:6px;left:12%;top:41%;box-shadow:12px 0 0 -1px var(--accent),24px 0 0 -1px var(--accent),0 12px 0 -1px var(--accent),12px 12px 0 -1px var(--accent),24px 12px 0 -1px var(--accent)}
+ .site-ornaments .ornament-triangle-large{width:48px;right:1%;top:59%}
+ .site-ornaments .ornament-cross-large{width:38px;height:38px;right:16%;top:77%}
+ .site-ornaments .ornament-ring-mid{width:38px;left:2%;top:89%}
+ .site-ornaments .ornament-line-short{width:62px;left:24%;top:96%}
+}
