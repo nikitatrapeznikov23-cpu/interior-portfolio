@@ -1402,3 +1402,106 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
 @media(prefers-reduced-motion:reduce){
  .brand-symbol,.brand-wordmark{transition:none}
 }
+
+
+/* Interaction states: solid orange on dark surfaces; logo lockup identical in header/footer */
+.header-contact,
+.contact-button.form-submit{
+  background:#e97805!important;
+  background-image:none!important;
+  border:1px solid #e97805!important;
+  color:#fff!important;
+  border-radius:12px!important;
+  transition:background-color .28s ease,color .28s ease,transform .28s ease!important;
+}
+.header-contact:hover,
+.header-contact:focus-visible,
+.contact-button.form-submit:hover,
+.contact-button.form-submit:focus-visible{
+  background:#f28a16!important;
+  background-image:none!important;
+  border-color:#f28a16!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.nav a:hover,.nav a:focus-visible{color:#e97805!important}
+.footer>span,.footer>a:last-child{transition:color .25s ease}
+.footer>a:last-child:hover{color:#e97805!important}
+
+/* Same complete brand lockup scale and typography at both ends of the page */
+.brand--header,.brand--footer{
+  width:112px!important;height:68px!important;min-height:68px!important;
+  flex:0 0 112px!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;
+}
+.brand--header .brand-symbol,.brand--footer .brand-symbol{
+  display:block;width:100%!important;max-height:43px!important;height:auto!important;object-fit:contain;
+}
+.brand--header .brand-wordmark,.brand--footer .brand-wordmark{
+  display:block;font-family:'Jura',sans-serif!important;font-size:10px!important;
+  font-weight:300!important;line-height:1!important;letter-spacing:.145em!important;
+  color:#f1f1f1!important;white-space:nowrap;transform:scaleX(.98);transform-origin:center;
+}
+.header--scrolled .brand--header{width:98px!important;height:62px!important;min-height:62px!important;flex-basis:98px!important}
+.header--scrolled .brand--header .brand-symbol{max-height:36px!important}
+.header--scrolled .brand--header .brand-wordmark{font-size:9px!important}
+.footer{display:flex;align-items:center;justify-content:space-between}
+.footer .brand--footer{margin:0}
+
+/* Category cards: orange gradient grows smoothly from the right and fades to transparency on the left */
+.portfolio-filter{
+  isolation:isolate;
+  border-color:rgba(20,20,20,.18)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease!important;
+}
+.portfolio-filter::before{
+  content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to left,rgba(233,120,5,.34) 0%,rgba(233,120,5,.20) 36%,rgba(233,120,5,.08) 68%,rgba(233,120,5,0) 100%)!important;
+  opacity:1!important;transform:none!important;
+  background-size:0% 100%!important;background-position:right center!important;background-repeat:no-repeat!important;
+  transition:background-size .72s cubic-bezier(.2,.7,.2,1)!important;
+}
+.portfolio-filter:hover::before,.portfolio-filter--active::before{
+  background-size:100% 100%!important;
+}
+.portfolio-filter:hover,.portfolio-filter--active{
+  border-color:rgba(20,20,20,.18)!important;
+  box-shadow:none!important;
+  transform:translateY(-2px);
+}
+.portfolio-filter:hover::after,.portfolio-filter--active::after{display:none!important;content:none!important}
+.portfolio-filter-number,.portfolio-filter-icon{color:#e97805}
+.portfolio-filter:hover .portfolio-filter-number,
+.portfolio-filter:hover .portfolio-filter-icon,
+.portfolio-filter--active .portfolio-filter-number,
+.portfolio-filter--active .portfolio-filter-icon{color:#b85a08}
+.portfolio-filter-copy,.portfolio-filter-number,.portfolio-filter-icon{z-index:1}
+.portfolio-filter:focus-visible{outline:2px solid rgba(233,120,5,.35);outline-offset:3px}
+
+/* Small interactive controls on black sections use a clean solid orange state */
+.site-shell main [class*="button"]:hover,
+.site-shell main [class*="toggle"]:hover,
+.site-shell main .round-link:hover,
+.site-shell main .case-gallery-toggle:hover,
+.site-shell main .portfolio-lightbox-nav:hover,
+.site-shell main .gallery-arrow:hover{
+  background-color:#e97805!important;
+  background-image:none!important;
+  border-color:#e97805!important;
+  box-shadow:none!important;
+}
+@media(max-width:800px){
+ .brand--header,.brand--footer{width:94px!important;height:58px!important;min-height:58px!important;flex-basis:94px!important}
+ .brand--header .brand-symbol,.brand--footer .brand-symbol{max-height:34px!important}
+ .brand--header .brand-wordmark,.brand--footer .brand-wordmark{font-size:9px!important;letter-spacing:.13em!important}
+}
+@media(max-width:520px){
+ .brand--header,.brand--footer{width:84px!important;height:54px!important;min-height:54px!important;flex-basis:84px!important}
+ .brand--header .brand-symbol,.brand--footer .brand-symbol{max-height:30px!important}
+ .brand--header .brand-wordmark,.brand--footer .brand-wordmark{font-size:8px!important;letter-spacing:.12em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-filter::before{transition:none!important}
+}
