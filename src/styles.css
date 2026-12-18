@@ -1328,3 +1328,77 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
 @media(prefers-reduced-motion:reduce){
   .brand-logo,.case-gallery-image{transition:none}
 }
+
+
+/* Brand lockup refinement: separate live wordmark from the gradient symbol */
+.header,.header--scrolled{height:82px;background:#050505;color:#f5f5f5;border-bottom:1px solid rgba(233,120,5,.14)}
+.header--scrolled{height:72px;background:rgba(5,5,5,.97)}
+.brand--header,.brand--footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none}
+.brand--header{width:112px;height:68px;flex:0 0 112px}
+.brand-symbol{display:block;width:100%;height:auto;max-height:43px;object-fit:contain}
+.brand-wordmark{display:block;color:#f1f1f1;font-family:'Jura',sans-serif;font-size:clamp(10px,1vw,12px);font-weight:300;line-height:1;letter-spacing:.145em;white-space:nowrap;transform:scaleX(.98);transform-origin:center}
+.header--scrolled .brand--header{width:98px;height:62px;flex-basis:98px}
+.header--scrolled .brand-symbol{max-height:36px}
+.header--scrolled .brand-wordmark{font-size:10px}
+.header .nav{margin-left:auto}
+.header-contact{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 16px;background:transparent}
+.footer{min-height:150px;padding:30px 10.4vw;background:#050505;color:#f5f5f5;border-top:1px solid rgba(233,120,5,.14)}
+.brand--footer{width:132px;min-height:76px;align-items:flex-start;gap:5px}
+.brand--footer .brand-symbol{width:116px;max-height:44px}
+.brand--footer .brand-wordmark{font-size:12px;letter-spacing:.15em}
+.footer>span,.footer>a:last-child{color:#aaa}
+.footer .brand-mark,.footer .brand-caption{display:none}
+
+/* Clickable controls: rounded-square geometry and orange light fading to transparency */
+:root{--accent:#e97805;--accent-deep:#a34f2c}
+.header-contact,.round-link,.contact-button,.form-submit,.case-gallery-toggle,
+.portfolio-filter,.portfolio-lightbox-nav,.gallery-arrow,.menu-toggle{
+  border-radius:12px!important;
+  transition:background-color .3s ease,background-image .3s ease,color .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.header-contact,.round-link,.contact-button,.form-submit,.case-gallery-toggle,.portfolio-lightbox-nav,.gallery-arrow{
+  border-color:rgba(30,30,30,.18);
+}
+.header-contact:hover,.round-link:hover,.contact-button:hover,.form-submit:hover,
+.case-gallery-toggle:hover,.portfolio-filter:hover,.portfolio-filter--active:hover,
+.portfolio-lightbox-nav:hover,.gallery-arrow:hover{
+  border-color:transparent!important;
+  background-color:transparent!important;
+  background-image:linear-gradient(105deg,rgba(233,120,5,.30) 0%,rgba(233,120,5,.15) 42%,rgba(233,120,5,0) 100%)!important;
+  color:inherit;
+  box-shadow:none!important;
+}
+.portfolio-filter:hover,.portfolio-filter--active{
+  border-color:rgba(30,30,30,.18);
+  transform:translateY(-2px);
+}
+.portfolio-filter::before{display:none}
+.header-contact:hover{color:#fff}
+.contact-button:hover,.form-submit:hover{color:#fff}
+.round-link:hover{color:#fff}
+.portfolio-filter:hover,.portfolio-filter--active{color:#171715}
+.header-contact:focus-visible,.round-link:focus-visible,.contact-button:focus-visible,
+.form-submit:focus-visible,.case-gallery-toggle:focus-visible,.portfolio-filter:focus-visible,
+.portfolio-lightbox-nav:focus-visible,.gallery-arrow:focus-visible{
+  outline:2px solid rgba(233,120,5,.42);outline-offset:3px;
+}
+.project-visual,.case-cover,.case-gallery-image,.portfolio-lightbox img{border-radius:12px}
+@media(max-width:800px){
+ .header,.header--scrolled{height:72px;padding:0 6vw}
+ .header--scrolled{height:66px}
+ .brand--header,.header--scrolled .brand--header{width:94px;height:58px;flex-basis:94px}
+ .brand-symbol,.header--scrolled .brand-symbol{max-height:34px}
+ .brand-wordmark,.header--scrolled .brand-wordmark{font-size:9px;letter-spacing:.13em}
+ .nav{top:72px;background:#050505;border-bottom:1px solid rgba(233,120,5,.2)}
+ .footer{padding:28px 6vw;gap:22px}
+}
+@media(max-width:520px){
+ .brand--header,.header--scrolled .brand--header{width:84px;height:54px;flex-basis:84px}
+ .brand-symbol,.header--scrolled .brand-symbol{max-height:30px}
+ .brand-wordmark,.header--scrolled .brand-wordmark{font-size:8px;letter-spacing:.12em}
+ .header-contact{display:none}
+ .footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-symbol,.brand-wordmark{transition:none}
+}
