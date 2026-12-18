@@ -99,9 +99,8 @@ function App() {
   return (
     <div className="site-shell">
       <header className={scrolled ? 'header header--scrolled' : 'header'}>
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="На главную">
-          <span className="brand-mark">Т<span>.</span></span>
-          <span className="brand-caption">TRAPEZNIKOV<br />DESIGN</span>
+        <a className="brand" href="#top" onClick={closeMenu} aria-label="TRAPEZNIKOV DESIGN — на главную">
+          <img className="brand-logo" src="/brand-logo.svg" alt="TRAPEZNIKOV" />
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
