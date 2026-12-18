@@ -99,8 +99,9 @@ function App() {
   return (
     <div className="site-shell">
       <header className={scrolled ? 'header header--scrolled' : 'header'}>
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="TRAPEZNIKOV DESIGN — на главную">
-          <img className="brand-logo" src="/brand-logo.svg" alt="TRAPEZNIKOV" />
+        <a className="brand brand--header" href="#top" onClick={closeMenu} aria-label="TRAPEZNIKOV — на главную">
+          <img className="brand-symbol" src="/brand-logo.svg" alt="" />
+          <span className="brand-wordmark">TRAPEZNIKOV</span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -449,7 +450,7 @@ function App() {
       </div>}
 
       <footer className="footer">
-        <a className="brand" href="#top"><span className="brand-mark">Т<span>.</span></span><span className="brand-caption">TRAPEZNIKOV<br />DESIGN</span></a>
+        <a className="brand brand--footer" href="#top" aria-label="TRAPEZNIKOV — наверх"><img className="brand-symbol" src="/brand-logo.svg" alt="" /><span className="brand-wordmark">TRAPEZNIKOV</span></a>
         <span>© 2026 НИКИТА ТРАПЕЗНИКОВ</span>
         <a href="#top">НАВЕРХ ↑</a>
       </footer>
