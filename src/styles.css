@@ -1246,3 +1246,85 @@ main#top{position:relative}
 }
 
 .portfolio-empty{margin:28px 0 8px;padding:24px 0;border-top:1px solid #e3e3df;color:#888;font-size:12px;line-height:1.7}
+
+
+/* TRAPEZNIKOV identity — black header, warm orange gradient, geometric typography */
+:root{
+  --accent:#e97805;
+  --accent-deep:#a34f2c;
+  --accent-gradient:linear-gradient(100deg,#170d1b 0%,#4a292d 24%,#a4562d 52%,#e97805 78%,#ed7b00 100%);
+}
+.header,.header--scrolled{
+  height:96px;
+  padding-left:5.2vw;padding-right:5.2vw;
+  background:#050505;
+  color:#f4f4f4;
+  border-bottom:1px solid rgba(233,120,5,.25);
+  backdrop-filter:blur(16px);
+}
+.header--scrolled{height:78px;background:rgba(5,5,5,.96)}
+.brand{display:flex;align-items:center;min-width:0}
+.brand-logo{display:block;width:146px;height:90px;object-fit:contain;transition:width .3s ease,opacity .25s ease}
+.header--scrolled .brand-logo{width:128px;height:78px}
+.nav{gap:clamp(18px,2.4vw,35px);margin-left:auto;margin-right:clamp(20px,4vw,64px)}
+.nav a{color:rgba(255,255,255,.72);font-size:9px;letter-spacing:.13em;transition:color .25s ease}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.header-contact{
+  color:#fff;border:1px solid rgba(233,120,5,.65);border-radius:4px 18px 18px 4px;
+  padding:12px 17px;background:transparent;transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+.header-contact:hover{background:var(--accent-gradient);border-color:#e97805;color:#fff}
+.menu-toggle{color:#fff}
+.hero{padding-top:138px}
+h1,h2,h3,.nav a,.header-contact,.section-kicker,.eyebrow,.statement-index,.statement-author,
+.portfolio-filter-copy strong,.process-step-title h3{
+  font-family:'Jura','Manrope',sans-serif;
+}
+h1{font-weight:400;letter-spacing:-.055em}
+h2{font-weight:400;letter-spacing:-.045em}
+h3{font-weight:500;letter-spacing:-.035em}
+h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:500;font-style:normal;letter-spacing:-.045em}
+.hero .eyebrow,.section-kicker span:first-child,.process-number{color:var(--accent)}
+.round-link{
+  border-radius:4px 22px 22px 4px;
+  border-color:rgba(233,120,5,.6);
+}
+.round-link:hover{background:var(--accent-gradient);border-color:#e97805}
+.portfolio-filter,.header-contact,.contact-button,.form-submit,.case-gallery-toggle,.service-row,
+.portfolio-lightbox-nav{
+  border-radius:4px 20px 20px 4px;
+}
+.portfolio-filter{border-color:rgba(20,20,20,.2)}
+.portfolio-filter:hover,.portfolio-filter--active{border-color:var(--accent)}
+.portfolio-filter::before{background:var(--accent-gradient);opacity:.11}
+.contact-button,.form-submit{
+  background:#080808;border-color:#080808;color:#fff;
+  border-radius:4px 24px 24px 4px;
+}
+.contact-button:hover,.form-submit:hover{background:var(--accent-gradient);border-color:#e97805;color:#fff}
+.text-link{border-color:var(--accent)}
+.project-visual,.case-cover,.case-gallery-image,.portfolio-lightbox img{
+  border-radius:4px 24px 24px 4px;
+}
+.project-visual{filter:grayscale(.72) contrast(1.06)}
+.project-visual:hover{filter:grayscale(.2) contrast(1.08)}
+.case-gallery-image{filter:grayscale(.35) contrast(1.04);transition:filter .45s ease,transform .45s ease}
+.case-gallery-image:hover{filter:grayscale(0) contrast(1.05);transform:scale(1.015)}
+.statement{border-radius:0 0 0 0}
+.footer{border-top:1px solid rgba(233,120,5,.25)}
+::selection{background:#e97805;color:#080808}
+@media(max-width:800px){
+  .header,.header--scrolled{height:76px;padding:0 6vw}
+  .header--scrolled{height:68px}
+  .brand-logo,.header--scrolled .brand-logo{width:122px;height:74px}
+  .nav{top:76px;background:#050505;border-bottom:1px solid rgba(233,120,5,.3);padding:24px 6vw 28px}
+  .nav a{color:#f2f2f2}
+  .hero{padding-top:116px}
+}
+@media(max-width:520px){
+  .brand-logo,.header--scrolled .brand-logo{width:112px;height:68px}
+  .header-contact{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-logo,.case-gallery-image{transition:none}
+}
