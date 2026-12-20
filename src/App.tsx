@@ -28,7 +28,6 @@ const portfolioDefaults: { id: string; category: number; title: string; location
     gallery: [
       '/portfolio/istoki/living-01-day.webp',
       '/portfolio/istoki/living-02-day.webp',
-      '/portfolio/istoki/living-02-alternate-day.webp',
       '/portfolio/istoki/living-02-night.webp',
       '/portfolio/istoki/living-05-kitchen-day.webp',
       '/portfolio/istoki/living-03-day.webp',
@@ -61,7 +60,6 @@ const portfolioDefaults: { id: string; category: number; title: string; location
       '/portfolio/istoki/bath-guest-toilet-day.webp',
       '/portfolio/istoki/bath-01-day.webp',
       '/portfolio/istoki/bath-guest-door-day.webp',
-      '/portfolio/istoki/bath-02-day.webp',
       '/portfolio/istoki/bath-02-glass-day.webp',
       '/portfolio/istoki/bath-02-night.webp',
       '/portfolio/istoki/bath-03-day.webp',
