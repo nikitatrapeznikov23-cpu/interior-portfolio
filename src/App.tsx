@@ -27,10 +27,10 @@ const projects = [
 const portfolioGroups = [
   { id: 0, title: 'Жилые пространства', subtitle: 'АПАРТАМЕНТЫ · ЗАГОРОДНЫЕ ДОМА', categories: [0, 1] },
   { id: 1, title: 'Коммерческие помещения', subtitle: 'ОФИСЫ · РЕСТОРАНЫ · RETAIL', categories: [2, 3, 4] },
-  { id: 2, title: 'Другое', subtitle: 'СПЕЦИАЛЬНЫЕ И НЕСТАНДАРТНЫЕ ПРОЕКТЫ', categories: [] },
+  { id: 2, title: 'Другое', subtitle: 'СПЕЦИАЛЬНЫЕ И НЕСТАНДАРТНЫЕ ПРОЕКТЫ', categories: [5] },
 ]
 
-const portfolioCases: { id: string; category: number; title: string; location: string; area: string; format: string; brief: string; concept: string; features: string; cover: string; gallery: string[]; year?: string; status?: string }[] = [
+const demoPortfolioCases: { id: string; category: number; title: string; location: string; area: string; format: string; brief: string; concept: string; features: string; cover: string; gallery: string[]; year?: string; status?: string }[] = [
   { id:'apt-01', category:0, title:'Тихий центр', location:'Москва, Россия', area:'86 м²', format:'Квартира для пары', brief:'Создать спокойный городской интерьер с отдельной рабочей зоной и большим количеством хранения.', concept:'Нейтральная архитектурная база, выразительная древесная фактура и локальные цветовые акценты. Общее пространство объединено, приватные зоны отделены логикой маршрутов.', features:'Перепланировка кухни-гостиной · скрытое хранение · сценарное освещение', cover:'1600210492486-724fe5c67fb0', gallery:['1600210492486-724fe5c67fb0','1600607687939-ce8a6c25118c','1600607687955-2c2e9f4f4b8d','1600566753086-00f18fb6b3ea'] },
   { id:'apt-02', category:0, title:'Дом внутри города', location:'Санкт-Петербург, Россия', area:'112 м²', format:'Семейная квартира', brief:'Организовать пространство для семьи с двумя детьми, сохранив ощущение воздуха и приватность каждого.', concept:'Тёплый минимализм без стилистической буквальности: натуральные оттенки, тактильные поверхности и гибкое зонирование.', features:'Две приватные зоны · общая кухня-гостиная · встроенная мебель', cover:'1600607687939-ce8a6c25118c', gallery:['1600607687939-ce8a6c25118c','1600566753190-17f0baa2a6c3','1600607687644-c7171b42498f','1600210491369-e753d80a41f3'] },
   { id:'apt-03', category:0, title:'Городской ритм', location:'Казань, Россия', area:'64 м²', format:'Квартира для одного', brief:'Сделать компактную квартиру функциональной, не перегружая её мебелью и визуальными деталями.', concept:'Контраст светлых плоскостей и графичных элементов, трансформируемые сценарии и продуманная система хранения.', features:'Многофункциональная мебель · компактная кухня · рабочее место', cover:'1600566753086-00f18fb6b3ea', gallery:['1600566753086-00f18fb6b3ea','1600607688969-3c5a1f4d8c5b','1600607687792-6da4f5c2c3f1','1600210492486-724fe5c67fb0'] },
@@ -57,8 +57,28 @@ function App() {
   const [openGallery, setOpenGallery] = useState<string | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof demoPortfolioCases | null>(null)
   const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/projects')
+      .then(response => response.ok ? response.json() : Promise.reject(new Error('CMS unavailable')))
+      .then(data => {
+        if (cancelled || data.setupRequired) return
+        const categoryIds: Record<string, number> = { 'Жилые пространства': 0, 'Коммерческие помещения': 2, 'Другое': 5 }
+        const items = (Array.isArray(data.projects) ? data.projects : []).map((project: any) => {
+          let gallery: string[] = []
+          try { gallery = JSON.parse(project.gallery_json || '[]') } catch { gallery = [] }
+          return { id: project.id, category: categoryIds[project.category] ?? 5, title: project.title, location: project.location || '', area: project.area || '', format: project.status || '', brief: '', concept: '', features: '', cover: project.cover_key || gallery[0] || '', gallery, year: '', status: project.status || '' }
+        })
+        setCmsPortfolioCases(items)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
+
+  const portfolioCases = cmsPortfolioCases ?? demoPortfolioCases
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll)
@@ -174,21 +194,21 @@ function App() {
               {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length === 0 && <p className="portfolio-empty">Этот раздел пока свободен для новых проектов.</p>}
               {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map((item, index) => {
                 const galleryImages = item.gallery.map((photo, photoIndex) => ({
-                  src: `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=2000&q=92`,
+                  src: photo.startsWith('http') ? photo : `/media/${photo}`,
                   alt: item.title + ' — визуальный референс ' + (photoIndex + 1),
                 }))
                 return <article className={openGallery === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
                   <div className="case-summary">
-                    <span className="case-cover"><img src={`https://images.unsplash.com/photo-${item.cover}?auto=format&fit=crop&w=1400&q=88`} alt={item.title + ' — демонстрационное изображение'} loading="lazy" /></span>
+                    <span className="case-cover"><img src={item.cover.startsWith('http') ? item.cover : `/media/${item.cover}`} alt={item.title} loading="lazy" /></span>
                     <div className="case-main">
-                      <span className="case-index">0{index + 1} / DEMO CONCEPT</span>
+                      <span className="case-index">0{index + 1} / PROJECT</span>
                       <strong>{item.title}</strong>
                       <span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span><span className="case-facts">{item.year && <span>ГОД <b>{item.year}</b></span>}{item.status && <span>СТАТУС <b>{item.status}</b></span>}</span>
-                      <div className="case-description">
+                      {(item.brief || item.concept || item.features) && <div className="case-description">
                         <div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div>
                         <div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div>
                         <div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div>
-                      </div>
+                      </div>}
                       <button className="case-gallery-toggle" onClick={() => setOpenGallery(openGallery === item.id ? null : item.id)} aria-expanded={openGallery === item.id}>
                         <span>{openGallery === item.id ? 'Скрыть галерею' : 'Открыть галерею'}</span><span className="case-gallery-toggle-icon">{openGallery === item.id ? '−' : '+'}</span>
                       </button>
@@ -209,7 +229,7 @@ function App() {
                 </article>
               })}
             </div>}
-          <p className="project-demo-note">Карточки, названия, площади, локации и описания в этом разделе — демонстрационные концепции, а не подтверждённые реализованные объекты. Изображения взяты как временные визуальные референсы и не являются фотографиями твоих реализованных объектов.</p>
+          {cmsPortfolioCases === null && <p className="project-demo-note">Показаны временные демонстрационные материалы. После подключения базы данных портфолио будет автоматически загружаться из панели управления.</p>}
           <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ РАЗДЕЛ — СПИСОК ПРОЕКТОВ РАСКРОЕТСЯ</span></div>
         </section>
 
