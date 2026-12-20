@@ -9,8 +9,8 @@ const portfolioGroups = [
 
 const portfolioDefaults: { id: string; category: number; title: string; location: string; area: string; format: string; brief: string; concept: string; features: string; cover: string; gallery: string[]; year?: string; status?: string }[] = [
   {
-    id: 'irkutsk-2025', category: 1, title: 'Загородный дом', location: 'Иркутск',
-    year: '2025', status: 'В реализации', area: '', format: 'Визуализации',
+    id: 'irkutsk-2025', category: 1, title: 'Дважды в день', location: 'Иркутск',
+    year: '2025', status: 'В реализации', area: '', format: 'Загородный дом · Визуализации',
     brief: 'Объединить кухню, столовую и гостиную, сохранив у каждой зоны свой характер.',
     concept: 'Линия лестницы продолжается в вертикалях деревянных реек. На их фоне светлый камень каминной стены выделяет центр гостиной.',
     features: 'Дневные и вечерние ракурсы показывают, как меняется интерьер при свете подвесов и встроенной подсветки.',
