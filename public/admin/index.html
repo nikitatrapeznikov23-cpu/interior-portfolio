@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление портфолио — TRAPEZNIKOV DESIGN</title>
+  <style>
+    :root{font-family:Manrope,Arial,sans-serif;color:#f5f5f5;background:#111;--orange:#e97805;--muted:#9a9a9a;--line:#333}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#111}button,input,select{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:42px 0 70px}
+    header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:36px}
+    .brand{font-size:13px;letter-spacing:.18em}.brand span{color:var(--orange)}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+    h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.04em;margin:8px 0 28px}
+    .panel{background:#191919;border:1px solid #303030;padding:26px;margin:18px 0}
+    .login{max-width:440px;margin:10vh auto}.field{display:grid;gap:8px;margin:16px 0}.field label{font-size:11px;color:#bbb}
+    input,select{width:100%;padding:13px 14px;background:#101010;border:1px solid #444;color:#fff;outline:none}
+    input:focus,select:focus{border-color:var(--orange)}button{border:1px solid #eee;background:transparent;color:#fff;padding:12px 18px;cursor:pointer;transition:.2s}
+    button:hover,.primary{background:var(--orange);border-color:var(--orange);color:#fff}.primary{font-weight:600}
+    .muted{color:var(--muted);font-size:12px;line-height:1.6}.error{color:#ff9b72;font-size:13px;min-height:20px}.hidden{display:none!important}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .wide{grid-column:1/-1}.projects{display:grid;gap:10px}.project{display:flex;gap:14px;align-items:center;border:1px solid var(--line);padding:12px}
+    .thumb{width:76px;height:64px;object-fit:cover;background:#292929}.project-info{flex:1;min-width:0}.project-info strong{display:block;font-size:14px}.project-info small{color:var(--muted)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:8px 11px;font-size:11px}.gallery{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .photo{position:relative}.photo img{width:100px;height:82px;object-fit:cover;border:1px solid #444}.photo button{position:absolute;right:4px;top:4px;padding:3px 7px;background:#111}
+    .check{display:flex;align-items:center;gap:9px;font-size:12px}.check input{width:auto}.notice{padding:13px;background:#24201b;border-left:2px solid var(--orange);font-size:12px;color:#ddd;line-height:1.6;margin:18px 0}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.project{align-items:flex-start}.project .actions{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section id="login" class="panel login">
+      <div class="eyebrow">TRAPEZNIKOV DESIGN · CMS</div><h1>Вход в управление</h1>
+      <form id="loginForm"><div class="field"><label for="password">Пароль администратора</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Войти</button><p class="error" id="loginError"></p></form>
+      <p class="muted">Закрытая панель управления портфолио.</p>
+    </section>
+    <section id="app" class="hidden">
+      <header><div class="brand">TRAPEZNIKOV <span>DESIGN</span></div><button id="logout">Выйти</button></header>
+      <div class="eyebrow">Управление контентом</div><h1>Проекты портфолио</h1>
+      <div class="notice" id="notice">Добавляй проект, загружай фотографии и выбирай обложку. Публикация включается отдельно.</div>
+      <section class="panel">
+        <div class="toolbar"><h2 id="formTitle" style="font-size:19px;font-weight:500;margin:0">Новый проект</h2><button id="newProject" type="button">Очистить форму</button></div>
+        <form id="projectForm">
+          <input type="hidden" id="projectId">
+          <div class="grid">
+            <div class="field"><label for="title">Название проекта *</label><input id="title" required maxlength="160" placeholder="Например, Квартира в Иркутске"></div>
+            <div class="field"><label for="category">Раздел</label><select id="category"><option>Жилые пространства</option><option>Коммерческие помещения</option><option>Другое</option></select></div>
+            <div class="field"><label for="location">Город / местоположение</label><input id="location" maxlength="160" placeholder="Москва"></div>
+            <div class="field"><label for="area">Площадь</label><input id="area" maxlength="40" placeholder="78 м²"></div>
+            <div class="field"><label for="status">Статус / тип проекта</label><input id="status" maxlength="120" placeholder="Дизайн-проект"></div>
+            <div class="field"><label for="sort">Порядок отображения</label><input id="sort" type="number" value="0"></div>
+            <div class="field wide"><label for="images">Фотографии проекта (можно выбрать сразу несколько, до 20 МБ каждая)</label><input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><div class="muted">Фотографии будут загружены в защищённое хранилище сайта.</div><div class="gallery" id="gallery"></div></div>
+            <div class="field wide"><label class="check"><input id="published" type="checkbox"> Опубликовать проект (после подключения публичной витрины)</label></div>
+          </div>
+          <div class="toolbar"><button class="primary" type="submit">Сохранить проект</button><span class="muted" id="formMessage"></span></div>
+        </form>
+      </section>
+      <section class="panel"><div class="toolbar"><h2 style="font-size:19px;font-weight:500">Сохранённые проекты</h2><button id="refresh" type="button">Обновить список</button></div><div class="projects" id="projects"></div></section>
+    </section>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+let gallery = [];
+let cover = "";
+let projects = [];
+async function api(path, options={}) {
+  const response = await fetch(path, {credentials:"same-origin", ...options});
+  const data = await response.json().catch(()=>({error:"Ошибка ответа сервера"}));
+  if (!response.ok) throw new Error(data.error || "Ошибка запроса");
+  return data;
+}
+function say(message, error=false){$("formMessage").textContent=message;$("formMessage").style.color=error?"#ff9b72":"#aaa";}
+function renderGallery(){
+  $("gallery").innerHTML="";
+  gallery.forEach((key,index)=>{
+    const item=document.createElement("div");item.className="photo";
+    const img=document.createElement("img");img.src=key.startsWith("http")?key:"/media/"+key;img.alt="Фото проекта";
+    const btn=document.createElement("button");btn.type="button";btn.textContent=key===cover?"Обложка":"Выбрать";
+    btn.onclick=()=>{cover=key;renderGallery()};
+    item.append(img,btn);$("gallery").append(item);
+  });
+}
+function resetForm(){
+  $("projectForm").reset();$("projectId").value="";$("sort").value="0";$("formTitle").textContent="Новый проект";gallery=[];cover="";renderGallery();say("");
+}
+async function loadProjects(){
+  try{
+    const data=await api("/api/admin/projects");projects=data.projects||[];
+    $("projects").innerHTML="";
+    if(!projects.length){$("projects").textContent="Пока нет сохранённых проектов.";return;}
+    projects.forEach(project=>{
+      const row=document.createElement("div");row.className="project";
+      const img=document.createElement("img");img.className="thumb";img.src=project.cover_key?"/media/"+project.cover_key:"";img.alt="";
+      const info=document.createElement("div");info.className="project-info";
+      const title=document.createElement("strong");title.textContent=project.title;
+      const meta=document.createElement("small");meta.textContent=project.category+" · "+(project.location||"местоположение не указано")+" · "+(project.is_published?"опубликован":"черновик");
+      info.append(title,meta);
+      const actions=document.createElement("div");actions.className="actions";
+      const edit=document.createElement("button");edit.textContent="Изменить";edit.onclick=()=>editProject(project);
+      const del=document.createElement("button");del.textContent="Удалить";del.onclick=()=>deleteProject(project);
+      actions.append(edit,del);row.append(img,info,actions);$("projects").append(row);
+    });
+  }catch(error){$("projects").textContent=error.message;$("notice").textContent=error.message;}
+}
+function editProject(project){
+  $("projectId").value=project.id;$("title").value=project.title;$("category").value=project.category;$("location").value=project.location||"";$("area").value=project.area||"";$("status").value=project.status||"";$("sort").value=project.sort_order||0;$("published").checked=!!project.is_published;
+  try{gallery=JSON.parse(project.gallery_json||"[]")}catch{gallery=[]}cover=project.cover_key||gallery[0]||"";$("formTitle").textContent="Редактирование проекта";renderGallery();window.scrollTo({top:0,behavior:"smooth"});
+}
+async function deleteProject(project){
+  if(!confirm("Удалить проект «"+project.title+"»?"))return;
+  try{await api("/api/admin/projects/"+project.id,{method:"DELETE"});await loadProjects();}catch(error){alert(error.message);}
+}
+$("loginForm").onsubmit=async event=>{
+  event.preventDefault();$("loginError").textContent="";
+  try{await api("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("password").value})});$("login").classList.add("hidden");$("app").classList.remove("hidden");await loadProjects();}
+  catch(error){$("loginError").textContent=error.message;}
+};
+$("logout").onclick=async()=>{await api("/api/auth/logout",{method:"POST"});location.reload()};
+$("newProject").onclick=resetForm;$("refresh").onclick=loadProjects;
+$("images").onchange=async event=>{
+  const files=Array.from(event.target.files||[]);event.target.value="";
+  for(const file of files){
+    say("Загружаю "+file.name+"…");
+    const form=new FormData();form.append("file",file);
+    try{const result=await api("/api/admin/uploads",{method:"POST",body:form});gallery.push(result.key);if(!cover)cover=result.key;renderGallery();say("Загружено: "+file.name);}
+    catch(error){say(error.message,true);}
+  }
+};
+$("projectForm").onsubmit=async event=>{
+  event.preventDefault();say("Сохраняю…");
+  const body={title:$("title").value,category:$("category").value,location:$("location").value,area:$("area").value,status:$("status").value,sort_order:Number($("sort").value)||0,is_published:$("published").checked,gallery,cover};
+  const id=$("projectId").value;
+  try{await api(id?"/api/admin/projects/"+id:"/api/admin/projects",{method:id?"PUT":"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});say("Проект сохранён.");resetForm();await loadProjects();}
+  catch(error){say(error.message,true);}
+};
+(async()=>{
+  try{const state=await api("/api/auth/session");if(state.authenticated){$("login").classList.add("hidden");$("app").classList.remove("hidden");await loadProjects();}}
+  catch(error){$("loginError").textContent=error.message;}
+})();
+</script>
+</body>
+</html>

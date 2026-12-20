@@ -1,0 +1,197 @@
+const SESSION_COOKIE = "__Host-portfolio_session";
+const SESSION_TTL = 60 * 60 * 24 * 7;
+const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
+const ALLOWED_TYPES = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/avif", "avif"],
+]);
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+}
+
+function base64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function fromBase64url(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
+  return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+
+async function sign(value, secret) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value)));
+}
+
+async function makeSession(secret) {
+  const payload = base64url(new TextEncoder().encode(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + SESSION_TTL })));
+  return payload + "." + base64url(await sign(payload, secret));
+}
+
+async function validSession(request, secret) {
+  const cookie = request.headers.get("cookie") || "";
+  const token = cookie.split(";").map(part => part.trim()).find(part => part.startsWith(SESSION_COOKIE + "="))?.slice(SESSION_COOKIE.length + 1);
+  if (!token || !secret) return false;
+  const [payload, signature] = token.split(".");
+  if (!payload || !signature) return false;
+  try {
+    const expected = await sign(payload, secret);
+    const actual = fromBase64url(signature);
+    if (actual.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < actual.length; i++) diff |= actual[i] ^ expected[i];
+    if (diff !== 0) return false;
+    const data = JSON.parse(new TextDecoder().decode(fromBase64url(payload)));
+    return Number(data.exp) > Math.floor(Date.now() / 1000);
+  } catch {
+    return false;
+  }
+}
+
+function cookie(value, maxAge) {
+  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
+}
+
+function hasDatabase(env) {
+  return Boolean(env.DB && typeof env.DB.prepare === "function");
+}
+
+function hasMedia(env) {
+  return Boolean(env.MEDIA && typeof env.MEDIA.put === "function");
+}
+
+async function requireAuth(request, env) {
+  return validSession(request, env.SESSION_SECRET);
+}
+
+async function handleApi(request, env, url) {
+  const path = url.pathname;
+  if (request.method === "POST" && path === "/api/auth/login") {
+    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: "Админ-доступ ещё не настроен в Cloudflare." }, 503);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Некорректный запрос." }, 400); }
+    const supplied = String(body.password || "");
+    const expected = String(env.ADMIN_PASSWORD);
+    const a = new TextEncoder().encode(supplied);
+    const b = new TextEncoder().encode(expected);
+    let diff = a.length ^ b.length;
+    const max = Math.max(a.length, b.length);
+    for (let i = 0; i < max; i++) diff |= (a[i] || 0) ^ (b[i] || 0);
+    if (diff !== 0) return json({ error: "Неверный пароль." }, 401);
+    const token = await makeSession(env.SESSION_SECRET);
+    return json({ ok: true }, 200, { "set-cookie": cookie(token, SESSION_TTL) });
+  }
+
+  if (request.method === "POST" && path === "/api/auth/logout") {
+    return json({ ok: true }, 200, { "set-cookie": cookie("", 0) });
+  }
+
+  if (request.method === "GET" && path === "/api/auth/session") {
+    return json({ authenticated: await requireAuth(request, env) });
+  }
+
+  if (path.startsWith("/api/admin/") && !(await requireAuth(request, env))) {
+    return json({ error: "Требуется авторизация." }, 401);
+  }
+
+  if (path === "/api/projects" && request.method === "GET") {
+    if (!hasDatabase(env)) return json({ projects: [], setupRequired: true });
+    const result = await env.DB.prepare("SELECT id, title, category, location, area, status, sort_order, cover_key, gallery_json, created_at, updated_at FROM projects WHERE is_published = 1 ORDER BY sort_order ASC, created_at DESC").all();
+    return json({ projects: result.results || [] });
+  }
+
+  if (path === "/api/admin/projects" && request.method === "GET") {
+    if (!hasDatabase(env)) return json({ error: "Не подключена база данных D1." }, 503);
+    const result = await env.DB.prepare("SELECT id, title, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at FROM projects ORDER BY sort_order ASC, created_at DESC").all();
+    return json({ projects: result.results || [] });
+  }
+
+  if (path === "/api/admin/projects" && request.method === "POST") {
+    if (!hasDatabase(env)) return json({ error: "Не подключена база данных D1." }, 503);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Некорректный запрос." }, 400); }
+    const title = String(body.title || "").trim();
+    if (!title) return json({ error: "Укажи название проекта." }, 400);
+    const id = crypto.randomUUID();
+    const category = ["Жилые пространства", "Коммерческие помещения", "Другое"].includes(body.category) ? body.category : "Жилые пространства";
+    const gallery = Array.isArray(body.gallery) ? body.gallery.filter(value => typeof value === "string").slice(0, 100) : [];
+    const cover = gallery.includes(body.cover) ? body.cover : (gallery[0] || null);
+    await env.DB.prepare("INSERT INTO projects (id, title, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))")
+      .bind(id, title, category, String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "Дизайн-проект").trim(), Number.isFinite(Number(body.sort_order)) ? Number(body.sort_order) : 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery)).run();
+    return json({ ok: true, id });
+  }
+
+  const projectMatch = path.match(/^\/api\/admin\/projects\/([\w-]+)$/);
+  if (projectMatch && request.method === "PUT") {
+    if (!hasDatabase(env)) return json({ error: "Не подключена база данных D1." }, 503);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Некорректный запрос." }, 400); }
+    const title = String(body.title || "").trim();
+    if (!title) return json({ error: "Укажи название проекта." }, 400);
+    const gallery = Array.isArray(body.gallery) ? body.gallery.filter(value => typeof value === "string").slice(0, 100) : [];
+    const cover = gallery.includes(body.cover) ? body.cover : (gallery[0] || null);
+    await env.DB.prepare("UPDATE projects SET title=?, category=?, location=?, area=?, status=?, sort_order=?, is_published=?, cover_key=?, gallery_json=?, updated_at=datetime('now') WHERE id=?")
+      .bind(title, ["Жилые пространства", "Коммерческие помещения", "Другое"].includes(body.category) ? body.category : "Жилые пространства", String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "").trim(), Number(body.sort_order) || 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery), projectMatch[1]).run();
+    return json({ ok: true });
+  }
+
+  if (projectMatch && request.method === "DELETE") {
+    if (!hasDatabase(env)) return json({ error: "Не подключена база данных D1." }, 503);
+    await env.DB.prepare("DELETE FROM projects WHERE id=?").bind(projectMatch[1]).run();
+    return json({ ok: true });
+  }
+
+  if (path === "/api/admin/uploads" && request.method === "POST") {
+    if (!hasMedia(env)) return json({ error: "Не подключено хранилище R2." }, 503);
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!(file instanceof File)) return json({ error: "Файл не найден." }, 400);
+    if (!ALLOWED_TYPES.has(file.type)) return json({ error: "Поддерживаются JPG, PNG, WebP и AVIF." }, 415);
+    if (file.size < 1 || file.size > MAX_UPLOAD_BYTES) return json({ error: "Размер файла должен быть не более 20 МБ." }, 413);
+    const key = `projects/${crypto.randomUUID()}.${ALLOWED_TYPES.get(file.type)}`;
+    await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
+    return json({ ok: true, key, url: `/media/${key}` });
+  }
+
+  return json({ error: "Маршрут не найден." }, 404);
+}
+
+async function handleMedia(request, env, url) {
+  if (request.method !== "GET" || !hasMedia(env)) return new Response("Not found", { status: 404 });
+  const key = decodeURIComponent(url.pathname.slice("/media/".length));
+  if (!key.startsWith("projects/") || key.includes("..")) return new Response("Not found", { status: 404 });
+  const object = await env.MEDIA.get(key);
+  if (!object) return new Response("Not found", { status: 404 });
+  const headers = new Headers();
+  object.writeHttpMetadata(headers);
+  headers.set("etag", object.httpEtag);
+  headers.set("x-content-type-options", "nosniff");
+  return new Response(object.body, { headers });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      try { return await handleApi(request, env, url); }
+      catch (error) {
+        console.error("API error", error);
+        return json({ error: "Внутренняя ошибка сервера." }, 500);
+      }
+    }
+    if (url.pathname.startsWith("/media/")) return handleMedia(request, env, url);
+    if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      return env.ASSETS.fetch(new Request(new URL("/admin/index.html", url), request));
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
