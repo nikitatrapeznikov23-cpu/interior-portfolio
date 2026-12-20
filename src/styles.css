@@ -753,7 +753,7 @@ a.service-row:focus-visible,
 
 
 /* Refined case details, animated full-width gallery and blurred lightbox */
-.case-brief,.case-facts{display:none!important}
+.case-brief{display:none!important}
 .case-expanded-inner{padding-left:calc(28% + clamp(16px,3vw,38px))}
 .case-entry--open .case-expanded-inner{padding-top:0!important}
 .case-description{margin:0 0 20px!important;padding-top:5px}
@@ -1656,3 +1656,9 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
 @media(prefers-reduced-motion:reduce){
   .about-portrait img{transition:none}
 }
+
+/* Portfolio project details */
+.case-main .case-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 18px}
+.case-main .case-facts>span{display:flex;align-items:baseline;gap:8px;font-size:10px;color:#666;letter-spacing:.08em}
+.case-main .case-facts b{font-size:13px;font-weight:600;color:#171717}
+.case-gallery-image button figcaption{display:block;position:static;padding:8px 0;text-align:left;letter-spacing:.12em;font-size:10px;color:#626262}
