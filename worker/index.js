@@ -189,9 +189,6 @@ export default {
       }
     }
     if (url.pathname.startsWith("/media/")) return handleMedia(request, env, url);
-    if (url.pathname === "/admin" || url.pathname === "/admin/") {
-      return env.ASSETS.fetch(new Request(new URL("/admin/index.html", url), request));
-    }
     return env.ASSETS.fetch(request);
   },
 };
