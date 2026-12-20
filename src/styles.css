@@ -1598,3 +1598,61 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
   .header-contact,.contact-button.form-submit,.portfolio-filter,.portfolio-filter-copy strong,
   .portfolio-filter-number,.portfolio-filter-icon{transition:none!important}
 }
+
+
+/* Author portrait — editorial profile layout */
+.about-content--portrait{
+  grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);
+  gap:clamp(42px,7vw,112px);
+  align-items:start;
+}
+.about-portrait{
+  position:relative;
+  margin:0;
+  min-height:560px;
+  height:min(62vw,720px);
+  max-height:720px;
+  overflow:hidden;
+  background:#d8d6d1;
+  border-radius:12px;
+}
+.about-portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:560px;
+  object-fit:cover;
+  object-position:center 34%;
+  filter:grayscale(1) contrast(1.04);
+  transition:filter .6s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.about-portrait:hover img{filter:grayscale(.25) contrast(1.04);transform:scale(1.025)}
+.about-portrait figcaption{
+  position:absolute;
+  left:20px;right:20px;bottom:18px;
+  display:flex;justify-content:space-between;gap:12px;
+  color:#fff;font-size:8px;letter-spacing:.13em;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
+}
+.about-editorial{min-width:0}
+.about-editorial h2{margin:0 0 34px}
+.about-author-role{
+  color:var(--accent)!important;
+  font-size:9px!important;
+  letter-spacing:.14em;
+  margin:0 0 22px!important;
+}
+.about-editorial .about-copy{max-width:620px}
+@media(max-width:800px){
+  .about-content--portrait{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:38px}
+  .about-portrait{height:min(112vw,620px);min-height:0;max-height:620px;width:min(100%,520px)}
+  .about-portrait img{min-height:0}
+  .about-editorial h2{font-size:clamp(40px,10vw,64px);margin-bottom:26px}
+}
+@media(max-width:520px){
+  .about-portrait{height:118vw;max-height:560px}
+  .about-portrait figcaption{left:13px;right:13px;bottom:13px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-portrait img{transition:none}
+}
