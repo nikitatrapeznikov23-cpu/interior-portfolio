@@ -46,6 +46,7 @@
             <div class="field"><label for="title">Название проекта *</label><input id="title" required maxlength="160" placeholder="Например, Квартира в Иркутске"></div>
             <div class="field"><label for="category">Раздел</label><select id="category"><option>Жилые пространства</option><option>Коммерческие помещения</option><option>Другое</option></select></div>
             <div class="field"><label for="location">Город / местоположение</label><input id="location" maxlength="160" placeholder="Москва"></div>
+            <div class="field"><label for="designYear">Год дизайн-проекта</label><input id="designYear" type="number" min="1000" max="9999" step="1" placeholder="2026" required></div>
             <div class="field"><label for="area">Площадь</label><input id="area" maxlength="40" placeholder="78 м²"></div>
             <div class="field"><label for="status">Статус / тип проекта</label><input id="status" maxlength="120" placeholder="Дизайн-проект"></div>
             <div class="field"><label for="sort">Порядок отображения</label><input id="sort" type="number" value="0"></div>
@@ -93,7 +94,7 @@ async function loadProjects(){
       const img=document.createElement("img");img.className="thumb";img.src=project.cover_key?"/media/"+project.cover_key:"";img.alt="";
       const info=document.createElement("div");info.className="project-info";
       const title=document.createElement("strong");title.textContent=project.title;
-      const meta=document.createElement("small");meta.textContent=project.category+" · "+(project.location||"местоположение не указано")+" · "+(project.is_published?"опубликован":"черновик");
+      const meta=document.createElement("small");meta.textContent=(project.design_year ? project.design_year+" · ":"")+project.category+" · "+(project.location||"местоположение не указано")+" · "+(project.is_published?"опубликован":"черновик");
       info.append(title,meta);
       const actions=document.createElement("div");actions.className="actions";
       const edit=document.createElement("button");edit.textContent="Изменить";edit.onclick=()=>editProject(project);
@@ -103,7 +104,7 @@ async function loadProjects(){
   }catch(error){$("projects").textContent=error.message;$("notice").textContent=error.message;}
 }
 function editProject(project){
-  $("projectId").value=project.id;$("title").value=project.title;$("category").value=project.category;$("location").value=project.location||"";$("area").value=project.area||"";$("status").value=project.status||"";$("sort").value=project.sort_order||0;$("published").checked=!!project.is_published;
+  $("projectId").value=project.id;$("title").value=project.title;$("category").value=project.category;$("location").value=project.location||"";$("designYear").value=project.design_year||"";$("area").value=project.area||"";$("status").value=project.status||"";$("sort").value=project.sort_order||0;$("published").checked=!!project.is_published;
   try{gallery=JSON.parse(project.gallery_json||"[]")}catch{gallery=[]}cover=project.cover_key||gallery[0]||"";$("formTitle").textContent="Редактирование проекта";renderGallery();window.scrollTo({top:0,behavior:"smooth"});
 }
 async function deleteProject(project){
@@ -128,7 +129,7 @@ $("images").onchange=async event=>{
 };
 $("projectForm").onsubmit=async event=>{
   event.preventDefault();say("Сохраняю…");
-  const body={title:$("title").value,category:$("category").value,location:$("location").value,area:$("area").value,status:$("status").value,sort_order:Number($("sort").value)||0,is_published:$("published").checked,gallery,cover};
+  const body={title:$("title").value,category:$("category").value,location:$("location").value,design_year:$("designYear").value,area:$("area").value,status:$("status").value,sort_order:Number($("sort").value)||0,is_published:$("published").checked,gallery,cover};
   const id=$("projectId").value;
   try{await api(id?"/api/admin/projects/"+id:"/api/admin/projects",{method:id?"PUT":"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});say("Проект сохранён.");resetForm();await loadProjects();}
   catch(error){say(error.message,true);}

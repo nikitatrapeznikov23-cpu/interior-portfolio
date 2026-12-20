@@ -1,53 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Menu, X, Instagram, Send, MessageCircle, Mail, ChevronDown } from 'lucide-react'
 
-const projects = [
-  {
-    number: '01',
-    title: 'Переговорная «Ведомости»',
-    type: 'Общественное пространство',
-    place: 'Москва',
-    status: 'Дизайн-проект',
-    note: 'Пространство для диалога, в котором деловая строгость встречается с тактильностью натуральных материалов.',
-    className: 'project-image project-image--meeting',
-  },
-  {
-    number: '02',
-    title: 'Загородный дом',
-    type: 'Частный интерьер',
-    place: 'Иркутск',
-    status: 'В процессе реализации',
-    note: 'Проект находится в реализации. Публикация кейса отложена до оценки итогового результата.',
-    className: 'project-image project-image--house',
-    hidden: true,
-  },
-]
-
-
 const portfolioGroups = [
   { id: 0, title: 'Жилые пространства', subtitle: 'АПАРТАМЕНТЫ · ЗАГОРОДНЫЕ ДОМА', categories: [0, 1] },
   { id: 1, title: 'Коммерческие помещения', subtitle: 'ОФИСЫ · РЕСТОРАНЫ · RETAIL', categories: [2, 3, 4] },
   { id: 2, title: 'Другое', subtitle: 'СПЕЦИАЛЬНЫЕ И НЕСТАНДАРТНЫЕ ПРОЕКТЫ', categories: [5] },
 ]
 
-const demoPortfolioCases: { id: string; category: number; title: string; location: string; area: string; format: string; brief: string; concept: string; features: string; cover: string; gallery: string[]; year?: string; status?: string }[] = [
-  { id:'apt-01', category:0, title:'Тихий центр', location:'Москва, Россия', area:'86 м²', format:'Квартира для пары', brief:'Создать спокойный городской интерьер с отдельной рабочей зоной и большим количеством хранения.', concept:'Нейтральная архитектурная база, выразительная древесная фактура и локальные цветовые акценты. Общее пространство объединено, приватные зоны отделены логикой маршрутов.', features:'Перепланировка кухни-гостиной · скрытое хранение · сценарное освещение', cover:'1600210492486-724fe5c67fb0', gallery:['1600210492486-724fe5c67fb0','1600607687939-ce8a6c25118c','1600607687955-2c2e9f4f4b8d','1600566753086-00f18fb6b3ea'] },
-  { id:'apt-02', category:0, title:'Дом внутри города', location:'Санкт-Петербург, Россия', area:'112 м²', format:'Семейная квартира', brief:'Организовать пространство для семьи с двумя детьми, сохранив ощущение воздуха и приватность каждого.', concept:'Тёплый минимализм без стилистической буквальности: натуральные оттенки, тактильные поверхности и гибкое зонирование.', features:'Две приватные зоны · общая кухня-гостиная · встроенная мебель', cover:'1600607687939-ce8a6c25118c', gallery:['1600607687939-ce8a6c25118c','1600566753190-17f0baa2a6c3','1600607687644-c7171b42498f','1600210491369-e753d80a41f3'] },
-  { id:'apt-03', category:0, title:'Городской ритм', location:'Казань, Россия', area:'64 м²', format:'Квартира для одного', brief:'Сделать компактную квартиру функциональной, не перегружая её мебелью и визуальными деталями.', concept:'Контраст светлых плоскостей и графичных элементов, трансформируемые сценарии и продуманная система хранения.', features:'Многофункциональная мебель · компактная кухня · рабочее место', cover:'1600566753086-00f18fb6b3ea', gallery:['1600566753086-00f18fb6b3ea','1600607688969-3c5a1f4d8c5b','1600607687792-6da4f5c2c3f1','1600210492486-724fe5c67fb0'] },
-  { id:'house-01', category:1, title:'Дом у сосен', location:'Подмосковье, Россия', area:'240 м²', format:'Загородный дом для семьи', brief:'Связать общественную часть дома с террасой и участком, сохранив приватность спален.', concept:'Спокойная палитра природных оттенков, крупные фактуры дерева и камня, визуальные оси на окружающий ландшафт.', features:'Кухня-гостиная с выходом на террасу · мастер-блок · каминная зона', cover:'1600607687939-ce8a6c25118c', gallery:['1600607687939-ce8a6c25118c','1600566753190-17f0baa2a6c3','1600607687955-2c2e9f4f4b8d','1600607687644-c7171b42498f'] },
-  { id:'house-02', category:1, title:'Свет на склоне', location:'Сочи, Россия', area:'185 м²', format:'Дом для сезонного проживания', brief:'Открыть интерьер к панорамным видам и защитить приватные помещения от избыточного солнца.', concept:'Сдержанная архитектура, светлые минеральные поверхности, натуральное дерево и тёплые вечерние световые сценарии.', features:'Панорамное остекление · затенённая терраса · естественная вентиляция', cover:'1600607687955-2c2e9f4f4b8d', gallery:['1600607687955-2c2e9f4f4b8d','1600607687939-ce8a6c25118c','1600566753086-00f18fb6b3ea','1600607688969-3c5a1f4d8c5b'] },
-  { id:'house-03', category:1, title:'Семейная резиденция', location:'Иркутская область, Россия', area:'210 м²', format:'Постоянное проживание', brief:'Спроектировать интерьер для круглогодичной жизни с просторной общей зоной и отдельными комнатами членов семьи.', concept:'Тёплая современная среда с выразительной древесиной, тактильным текстилем и локальными контрастами.', features:'Тамбур и грязная зона · общая гостиная · хозяйственные помещения', cover:'1600566753190-17f0baa2a6c3', gallery:['1600566753190-17f0baa2a6c3','1600607687644-c7171b42498f','1600607687939-ce8a6c25118c','1600210491369-e753d80a41f3'] },
-  { id:'office-01', category:2, title:'Точка концентрации', location:'Москва, Россия', area:'320 м²', format:'Офис команды разработки', brief:'Объединить рабочие места, переговорные и зоны неформального общения в единую понятную систему.', concept:'Графичная рабочая среда с тёплыми акустическими поверхностями и контрастными навигационными акцентами.', features:'Переговорные · телефонные кабины · акустическое зонирование', cover:'1497366754035-f200968a6e72', gallery:['1497366754035-f200968a6e72','1497366811353-6870744d04b2','1497366216548-37526070297c','1497366811353-6870744d04b2'] },
-  { id:'office-02', category:2, title:'Открытый диалог', location:'Екатеринбург, Россия', area:'185 м²', format:'Представительский офис', brief:'Создать пространство для встреч с клиентами и ежедневной работы небольшой команды.', concept:'Сдержанная палитра, выразительный центральный стол и мягкие зоны ожидания. Материалы поддерживают деловой характер без излишней формальности.', features:'Зона ресепшен · переговорная · гибкие рабочие места', cover:'1497366811353-6870744d04b2', gallery:['1497366811353-6870744d04b2','1497366754035-f200968a6e72','1497366216548-37526070297c','1497366754035-f200968a6e72'] },
-  { id:'office-03', category:2, title:'Рабочая среда 2.0', location:'Новосибирск, Россия', area:'410 м²', format:'Офис смешанного формата', brief:'Разделить зоны активной коммуникации и тихой индивидуальной работы.', concept:'Модульная планировка с разными акустическими режимами, естественными материалами и ясной навигацией.', features:'Командные пространства · тихие комнаты · общая кухня', cover:'1497366216548-37526070297c', gallery:['1497366216548-37526070297c','1497366754035-f200968a6e72','1497366811353-6870744d04b2','1497366216548-37526070297c'] },
-  { id:'rest-01', category:3, title:'Соль и дым', location:'Москва, Россия', area:'145 м²', format:'Ресторан современной кухни', brief:'Сформировать запоминающуюся атмосферу камерного ресторана и обеспечить удобную работу персонала.', concept:'Тёплый приглушённый свет, тактильные поверхности, открытая фактура дерева и выразительный бар как центр композиции.', features:'Барная стойка · открытая кухня · два сценария посадки', cover:'1414235077428-338989a2e8c0', gallery:['1414235077428-338989a2e8c0','1517248135467-4c7edcad34c4','1514933651103-005eec06c04b','1414235077428-338989a2e8c0'] },
-  { id:'rest-02', category:3, title:'Линия берега', location:'Сочи, Россия', area:'210 м²', format:'Ресторан с террасой', brief:'Связать внутренний зал с открытой террасой и сделать вид частью впечатления от посещения.', concept:'Светлая минеральная палитра, натуральные текстуры и лёгкие морские ассоциации без буквального декора.', features:'Панорамная посадка · терраса · гибкое вечернее освещение', cover:'1517248135467-4c7edcad34c4', gallery:['1517248135467-4c7edcad34c4','1514933651103-005eec06c04b','1414235077428-338989a2e8c0','1517248135467-4c7edcad34c4'] },
-  { id:'rest-03', category:3, title:'Третье место', location:'Казань, Россия', area:'98 м²', format:'Городское кафе-ресторан', brief:'Создать универсальное пространство для завтраков, встреч днём и небольших ужинов вечером.', concept:'Графичная мебель, выразительная стойка, тёплые оттенки и несколько типов посадки для разного времени дня.', features:'Посадка у окна · общие столы · компактная кухня', cover:'1514933651103-005eec06c04b', gallery:['1514933651103-005eec06c04b','1414235077428-338989a2e8c0','1517248135467-4c7edcad34c4','1514933651103-005eec06c04b'] },
-  { id:'retail-01', category:4, title:'Форма вещи', location:'Москва, Россия', area:'120 м²', format:'Бутик одежды', brief:'Сделать коллекцию главным визуальным содержанием пространства и организовать комфортный маршрут покупателя.', concept:'Нейтральная архитектурная оболочка, направленный свет и выразительные островные экспозиции.', features:'Кассовая зона · примерочные · трансформируемая выкладка', cover:'1441986300917-64674bd600d8', gallery:['1441986300917-64674bd600d8','1441986300917-64674bd600d8','1490481651871-ab68de25d43d','1441986300917-64674bd600d8'] },
-  { id:'retail-02', category:4, title:'Новая классика', location:'Санкт-Петербург, Россия', area:'76 м²', format:'Магазин аксессуаров', brief:'Организовать камерную торговую среду с акцентом на деталях и индивидуальной презентации товаров.', concept:'Контраст тёмных плоскостей, тёплого металла и локальной подсветки витрин.', features:'Витринная зона · подсветка экспозиции · скрытый склад', cover:'1490481651871-ab68de25d43d', gallery:['1490481651871-ab68de25d43d','1441986300917-64674bd600d8','1490481651871-ab68de25d43d','1441986300917-64674bd600d8'] },
-  { id:'retail-03', category:4, title:'Предметный разговор', location:'Нижний Новгород, Россия', area:'160 м²', format:'Шоурум предметного дизайна', brief:'Показать предметы в контексте жилой среды и предусмотреть сценарии презентаций для клиентов.', concept:'Гибкое пространство с мобильными экспозициями, спокойными фонами и акцентным светом.', features:'Экспозиционные острова · зона консультаций · гибкая планировка', cover:'1600607688969-3c5a1f4d8c5b', gallery:['1600607688969-3c5a1f4d8c5b','1441986300917-64674bd600d8','1490481651871-ab68de25d43d','1600607688969-3c5a1f4d8c5b'] },
+const portfolioDefaults: { id: string; category: number; title: string; location: string; area: string; format: string; brief: string; concept: string; features: string; cover: string; gallery: string[]; year?: string; status?: string }[] = [
+  {
+    id: 'irkutsk-2025', category: 1, title: 'Загородный дом', location: 'Иркутск',
+    year: '2025', status: 'В реализации', area: '', format: 'Визуализации',
+    brief: 'Объединить кухню, столовую и гостиную, сохранив у каждой зоны свой характер.',
+    concept: 'Линия лестницы продолжается в вертикалях деревянных реек. На их фоне светлый камень каминной стены выделяет центр гостиной.',
+    features: 'Дневные и вечерние ракурсы показывают, как меняется интерьер при свете подвесов и встроенной подсветки.',
+    cover: '/portfolio/irkutsk/2-day.webp',
+    gallery: [2, 1, 5, 6, 3, 4, 8, 10, 9, 7].flatMap(n =>
+      (n === 8 ? ['day'] : ['day', 'night']).map(light => `/portfolio/irkutsk/${n}-${light}.webp`)),
+  },
+  {
+    id: 'vedomosti-2026', category: 2, title: 'Переговорная «Ведомости»', location: 'Москва',
+    year: '2026', status: 'Реализован', area: '', format: 'Визуализации',
+    brief: 'Организовать за одним столом рабочие встречи и презентации, оставив у окна место для беседы вдвоём.',
+    concept: 'Терракотовая обивка кресел и светлое дерево смягчают строгую геометрию потолка и светильников.',
+    features: 'Экран для презентаций, поверхность для записей и встроенный стеллаж с подсветкой.',
+    cover: '/portfolio/vedomosti/1.webp',
+    gallery: [1, 2, 6, 5, 4, 7, 8, 3].map(n => `/portfolio/vedomosti/${n}.webp`),
+  },
 ]
 
+function projectImage(key: string) {
+  return key.startsWith('/portfolio/') || key.startsWith('http') ? key : `/media/${key}`
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -57,7 +41,7 @@ function App() {
   const [openGallery, setOpenGallery] = useState<string | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
-  const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof demoPortfolioCases | null>(null)
+  const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof portfolioDefaults | null>(null)
   const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   useEffect(() => {
@@ -70,7 +54,7 @@ function App() {
         const items = (Array.isArray(data.projects) ? data.projects : []).map((project: any) => {
           let gallery: string[] = []
           try { gallery = JSON.parse(project.gallery_json || '[]') } catch { gallery = [] }
-          return { id: project.id, category: categoryIds[project.category] ?? 5, title: project.title, location: project.location || '', area: project.area || '', format: project.status || '', brief: '', concept: '', features: '', cover: project.cover_key || gallery[0] || '', gallery, year: '', status: project.status || '' }
+          return { id: project.id, category: categoryIds[project.category] ?? 5, title: project.title, location: project.location || '', area: project.area || '', format: '', brief: '', concept: '', features: '', cover: project.cover_key || gallery[0] || '', gallery, year: String(project.design_year || ''), status: project.status || '' }
         })
         setCmsPortfolioCases(items)
       })
@@ -78,7 +62,9 @@ function App() {
     return () => { cancelled = true }
   }, [])
 
-  const portfolioCases = cmsPortfolioCases ?? demoPortfolioCases
+  const portfolioCases = [...(cmsPortfolioCases ?? []), ...portfolioDefaults.filter(item =>
+    !cmsPortfolioCases?.some(p => p.id === item.id || (p.title === item.title && p.location === item.location))
+  )]
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll)
@@ -190,20 +176,20 @@ function App() {
               ))}
             </div>
             {activeProject !== null && <div className="case-list" key={activeProject}>
-              <div className="case-list-heading"><span>РАЗДЕЛ / {portfolioGroups[activeProject].title.toUpperCase()}</span><span>{portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length.toString().padStart(2, '0')} КОНЦЕПЦИИ</span></div>
-              {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length === 0 && <p className="portfolio-empty">Этот раздел пока свободен для новых проектов.</p>}
+              <div className="case-list-heading"><span>РАЗДЕЛ / {portfolioGroups[activeProject].title.toUpperCase()}</span><span>{portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length.toString().padStart(2, '0')}</span></div>
+              {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length === 0 && <p className="portfolio-empty">Проекты этого раздела готовятся к публикации.</p>}
               {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map((item, index) => {
                 const galleryImages = item.gallery.map((photo, photoIndex) => ({
-                  src: photo.startsWith('http') ? photo : `/media/${photo}`,
-                  alt: item.title + ' — визуальный референс ' + (photoIndex + 1),
+                  src: projectImage(photo),
+                  alt: item.title + ' — ракурс ' + (photoIndex + 1),
                 }))
                 return <article className={openGallery === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
                   <div className="case-summary">
-                    <span className="case-cover"><img src={item.cover.startsWith('http') ? item.cover : `/media/${item.cover}`} alt={item.title} loading="lazy" /></span>
+                    <span className="case-cover"><img src={projectImage(item.cover)} alt={item.title} loading="lazy" /></span>
                     <div className="case-main">
                       <span className="case-index">0{index + 1} / PROJECT</span>
                       <strong>{item.title}</strong>
-                      <span className="case-meta">{item.location} <i>·</i> {item.area} <i>·</i> {item.format}</span><span className="case-facts">{item.year && <span>ГОД <b>{item.year}</b></span>}{item.status && <span>СТАТУС <b>{item.status}</b></span>}</span>
+                      <span className="case-meta">{[item.location, item.area, item.format].filter(Boolean).join(' · ')}</span><span className="case-facts">{item.year && <span>ГОД ДИЗАЙН-ПРОЕКТА <b>{item.year}</b></span>}{item.status && <span>СТАТУС <b>{item.status}</b></span>}</span>
                       {(item.brief || item.concept || item.features) && <div className="case-description">
                         <div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div>
                         <div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div>
@@ -220,7 +206,7 @@ function App() {
                       <div className="case-gallery-wrap">
                         <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-520,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
                         <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
-                          {galleryImages.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><button className="case-gallery-image-button" onClick={() => setLightbox({images:galleryImages,index:photoIndex})} aria-label="Открыть фотографию на весь экран"><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>0{photoIndex + 1} / VISUAL REFERENCE</figcaption></button></figure>)}
+                          {galleryImages.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><button className="case-gallery-image-button" onClick={() => setLightbox({images:galleryImages,index:photoIndex})} aria-label="Открыть фотографию на весь экран"><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{String(photoIndex + 1).padStart(2, '0')} / {photo.src.endsWith('-night.webp') ? 'ВЕЧЕР' : photo.src.endsWith('-day.webp') ? 'ДЕНЬ' : 'РАКУРС'}</figcaption></button></figure>)}
                         </div>
                         <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:520,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
                       </div>
@@ -229,7 +215,6 @@ function App() {
                 </article>
               })}
             </div>}
-          {cmsPortfolioCases === null && <p className="project-demo-note">Показаны временные демонстрационные материалы. После подключения базы данных портфолио будет автоматически загружаться из панели управления.</p>}
           <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ РАЗДЕЛ — СПИСОК ПРОЕКТОВ РАСКРОЕТСЯ</span></div>
         </section>
 
@@ -349,7 +334,7 @@ function App() {
           <div className="section-kicker"><span>05</span><span>ОБ АВТОРЕ / ПОДХОД</span></div>
           <div className="about-content about-content--portrait">
             <figure className="about-portrait motion-reveal">
-              <img src="/author-photo.jpg.JPG" alt="Никита Трапезников — дизайнер интерьера" loading="lazy" />
+              <img src="/nikita-trapeznikov.webp" alt="Никита Трапезников — дизайнер интерьера" loading="lazy" />
               <figcaption><span>НИКИТА ТРАПЕЗНИКОВ</span><span>INDEPENDENT INTERIOR DESIGNER</span></figcaption>
             </figure>
             <div className="about-editorial">

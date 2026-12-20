@@ -73,6 +73,20 @@ async function requireAuth(request, env) {
   return validSession(request, env.SESSION_SECRET);
 }
 
+async function hasYear(db) {
+  const columns = await db.prepare("PRAGMA table_info(projects)").all();
+  return columns.results.some(column => column.name === "design_year");
+}
+
+async function ensureYear(db) {
+  if (await hasYear(db)) return;
+  try {
+    await db.prepare("ALTER TABLE projects ADD COLUMN design_year INTEGER").run();
+  } catch (error) {
+    if (!(await hasYear(db))) throw error;
+  }
+}
+
 async function handleApi(request, env, url) {
   const path = url.pathname;
   if (request.method === "POST" && path === "/api/auth/login") {
@@ -105,13 +119,13 @@ async function handleApi(request, env, url) {
 
   if (path === "/api/projects" && request.method === "GET") {
     if (!hasDatabase(env)) return json({ projects: [], setupRequired: true });
-    const result = await env.DB.prepare("SELECT id, title, category, location, area, status, sort_order, cover_key, gallery_json, created_at, updated_at FROM projects WHERE is_published = 1 ORDER BY sort_order ASC, created_at DESC").all();
+    const result = await env.DB.prepare(`SELECT id, title, ${await hasYear(env.DB) ? "design_year" : "NULL AS design_year"}, category, location, area, status, sort_order, cover_key, gallery_json, created_at, updated_at FROM projects WHERE is_published = 1 ORDER BY sort_order ASC, created_at DESC`).all();
     return json({ projects: result.results || [] });
   }
 
   if (path === "/api/admin/projects" && request.method === "GET") {
     if (!hasDatabase(env)) return json({ error: "Не подключена база данных D1." }, 503);
-    const result = await env.DB.prepare("SELECT id, title, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at FROM projects ORDER BY sort_order ASC, created_at DESC").all();
+    const result = await env.DB.prepare(`SELECT id, title, ${await hasYear(env.DB) ? "design_year" : "NULL AS design_year"}, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at FROM projects ORDER BY sort_order ASC, created_at DESC`).all();
     return json({ projects: result.results || [] });
   }
 
@@ -123,10 +137,13 @@ async function handleApi(request, env, url) {
     if (!title) return json({ error: "Укажи название проекта." }, 400);
     const id = crypto.randomUUID();
     const category = ["Жилые пространства", "Коммерческие помещения", "Другое"].includes(body.category) ? body.category : "Жилые пространства";
+    const year = String(body.design_year ?? "").trim();
+    if (year && !/^[1-9]\d{3}$/.test(year)) return json({ error: "Укажи год дизайн-проекта четырьмя цифрами." }, 400);
+    await ensureYear(env.DB);
     const gallery = Array.isArray(body.gallery) ? body.gallery.filter(value => typeof value === "string").slice(0, 100) : [];
     const cover = gallery.includes(body.cover) ? body.cover : (gallery[0] || null);
-    await env.DB.prepare("INSERT INTO projects (id, title, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))")
-      .bind(id, title, category, String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "Дизайн-проект").trim(), Number.isFinite(Number(body.sort_order)) ? Number(body.sort_order) : 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery)).run();
+    await env.DB.prepare("INSERT INTO projects (id, design_year, title, category, location, area, status, sort_order, is_published, cover_key, gallery_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))")
+      .bind(id, year ? Number(year) : null, title, category, String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "Дизайн-проект").trim(), Number.isFinite(Number(body.sort_order)) ? Number(body.sort_order) : 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery)).run();
     return json({ ok: true, id });
   }
 
@@ -137,10 +154,13 @@ async function handleApi(request, env, url) {
     try { body = await request.json(); } catch { return json({ error: "Некорректный запрос." }, 400); }
     const title = String(body.title || "").trim();
     if (!title) return json({ error: "Укажи название проекта." }, 400);
+    const year = String(body.design_year ?? "").trim();
+    if (year && !/^[1-9]\d{3}$/.test(year)) return json({ error: "Укажи год дизайн-проекта четырьмя цифрами." }, 400);
+    await ensureYear(env.DB);
     const gallery = Array.isArray(body.gallery) ? body.gallery.filter(value => typeof value === "string").slice(0, 100) : [];
     const cover = gallery.includes(body.cover) ? body.cover : (gallery[0] || null);
-    await env.DB.prepare("UPDATE projects SET title=?, category=?, location=?, area=?, status=?, sort_order=?, is_published=?, cover_key=?, gallery_json=?, updated_at=datetime('now') WHERE id=?")
-      .bind(title, ["Жилые пространства", "Коммерческие помещения", "Другое"].includes(body.category) ? body.category : "Жилые пространства", String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "").trim(), Number(body.sort_order) || 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery), projectMatch[1]).run();
+    await env.DB.prepare("UPDATE projects SET design_year=COALESCE(?, design_year), title=?, category=?, location=?, area=?, status=?, sort_order=?, is_published=?, cover_key=?, gallery_json=?, updated_at=datetime('now') WHERE id=?")
+      .bind(year ? Number(year) : null, title, ["Жилые пространства", "Коммерческие помещения", "Другое"].includes(body.category) ? body.category : "Жилые пространства", String(body.location || "").trim(), String(body.area || "").trim(), String(body.status || "").trim(), Number(body.sort_order) || 0, body.is_published ? 1 : 0, cover, JSON.stringify(gallery), projectMatch[1]).run();
     return json({ ok: true });
   }
 
