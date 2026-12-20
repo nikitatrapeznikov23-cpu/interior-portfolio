@@ -1,0 +1,91 @@
+name: Provision Cloudflare CMS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Provision D1 and R2, configure bindings
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to GitHub Actions secrets."
+            exit 1
+          fi
+
+          DB_NAME="interior-portfolio-db"
+          BUCKET_NAME="interior-portfolio-media"
+
+          npx wrangler@4 d1 list --json > /tmp/d1-list.json
+          DB_ID="$(node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("/tmp/d1-list.json","utf8")); const x=a.find(v=>v.name===process.argv[1]||v.database_name===process.argv[1]); if(x) process.stdout.write(x.uuid||x.database_id||"");' "$DB_NAME")"
+
+          if [ -z "$DB_ID" ]; then
+            npx wrangler@4 d1 create "$DB_NAME"
+            npx wrangler@4 d1 list --json > /tmp/d1-list.json
+            DB_ID="$(node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("/tmp/d1-list.json","utf8")); const x=a.find(v=>v.name===process.argv[1]||v.database_name===process.argv[1]); if(x) process.stdout.write(x.uuid||x.database_id||"");' "$DB_NAME")"
+          fi
+
+          if [ -z "$DB_ID" ]; then
+            echo "::error::Could not determine the D1 database ID."
+            exit 1
+          fi
+
+          npx wrangler@4 r2 bucket list --json > /tmp/r2-list.json
+          if ! node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("/tmp/r2-list.json","utf8")); const rows=Array.isArray(a)?a:(a.buckets||[]); process.exit(rows.some(v=>v.name===process.argv[1])?0:1);' "$BUCKET_NAME"; then
+            npx wrangler@4 r2 bucket create "$BUCKET_NAME"
+          fi
+
+          node --input-type=module - "$DB_NAME" "$DB_ID" "$BUCKET_NAME" <<'NODE'
+          import fs from "node:fs";
+          const [database_name, database_id, bucket_name] = process.argv.slice(2);
+          const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8"));
+          config.d1_databases = [{ binding: "DB", database_name, database_id, migrations_dir: "migrations" }];
+          config.r2_buckets = [{ binding: "MEDIA", bucket_name }];
+          fs.writeFileSync("wrangler.jsonc", JSON.stringify(config, null, 2) + "\n");
+          NODE
+
+          npx wrangler@4 d1 migrations apply "$DB_NAME" --remote
+
+      - name: Set Worker secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.CMS_ADMIN_PASSWORD }}
+          SESSION_SECRET: ${{ secrets.CMS_SESSION_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ADMIN_PASSWORD:-}" ] || [ -z "${SESSION_SECRET:-}" ]; then
+            echo "::error::Add CMS_ADMIN_PASSWORD and CMS_SESSION_SECRET to GitHub Actions secrets."
+            exit 1
+          fi
+          printf '%s' "$ADMIN_PASSWORD" | npx wrangler@4 secret put ADMIN_PASSWORD
+          printf '%s' "$SESSION_SECRET" | npx wrangler@4 secret put SESSION_SECRET
+
+      - name: Build site
+        run: npm run build
+
+      - name: Deploy Worker and static assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler@4 deploy
