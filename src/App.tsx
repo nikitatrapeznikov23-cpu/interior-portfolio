@@ -123,11 +123,24 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(null)
-  const [openGallery, setOpenGallery] = useState<string | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof portfolioDefaults | null>(null)
-  const galleryTrackRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const [detail, setDetail] = useState<(typeof portfolioDefaults)[number] | null>(null)
+  const modal = useRef<HTMLDialogElement>(null)
+  const swipe = useRef<number | null>(null)
+  const showing = Boolean(detail || lightbox)
+  useEffect(() => {
+    const dialog = modal.current
+    if (!showing || !dialog) return
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    dialog.showModal()
+    return () => { dialog.close(); document.body.style.overflow = overflow }
+  }, [showing])
+  useEffect(() => {
+    if (lightbox) modal.current?.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+  }, [lightbox])
 
   useEffect(() => {
     let cancelled = false
@@ -139,7 +152,7 @@ function App() {
         const items = (Array.isArray(data.projects) ? data.projects : []).map((project: any) => {
           let gallery: string[] = []
           try { gallery = JSON.parse(project.gallery_json || '[]') } catch { gallery = [] }
-          return { id: project.id, category: categoryIds[project.category] ?? 5, title: project.title, location: project.location || '', area: project.area || '', format: '', brief: '', concept: '', features: '', cover: project.cover_key || gallery[0] || '', gallery, year: String(project.design_year || ''), status: project.status || '' }
+          return { id: project.id, category: categoryIds[project.category] ?? 5, title: project.title, location: project.location || '', area: project.area || '', format: project.format || '', brief: project.brief || project.description || '', concept: project.concept || '', features: project.features || '', cover: project.cover_key || gallery[0] || '', gallery, year: String(project.design_year || ''), status: project.status || '' }
         })
         setCmsPortfolioCases(items)
       })
@@ -171,8 +184,6 @@ function App() {
 
   useEffect(() => {
     if (!lightbox) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLightbox(null)
       if (event.key === 'ArrowRight') setLightbox(current => current ? { ...current, index: (current.index + 1) % current.images.length } : current)
@@ -180,7 +191,6 @@ function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [lightbox])
@@ -252,7 +262,7 @@ function App() {
           <div className="portfolio-switcher" role="group" aria-label="Категории портфолио">
               {portfolioGroups.map((group, index) => (
                 <button className={activeProject === group.id ? 'portfolio-filter portfolio-filter--active' : 'portfolio-filter'} key={group.id}
-                  onClick={() => { setActiveProject(activeProject === group.id ? null : group.id); setOpenGallery(null) }}
+                  onClick={() => { setActiveProject(activeProject === group.id ? null : group.id) }}
                   aria-expanded={activeProject === group.id}>
                   <span className="portfolio-filter-number">0{index + 1}</span>
                   <span className="portfolio-filter-copy"><strong>{group.title}</strong><small>{group.subtitle}</small></span>
@@ -263,44 +273,29 @@ function App() {
             {activeProject !== null && <div className="case-list" key={activeProject}>
               <div className="case-list-heading"><span>РАЗДЕЛ / {portfolioGroups[activeProject].title.toUpperCase()}</span><span>{portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length.toString().padStart(2, '0')}</span></div>
               {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).length === 0 && <p className="portfolio-empty">Проекты этого раздела готовятся к публикации.</p>}
-              {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map((item, index) => {
-                const galleryImages = item.gallery.map((photo, photoIndex) => ({
-                  src: projectImage(photo),
-                  alt: item.title + ' — ракурс ' + (photoIndex + 1),
-                }))
-                return <article className={openGallery === item.id ? 'case-entry case-entry--open' : 'case-entry'} key={item.id}>
-                  <div className="case-summary">
-                    <span className="case-cover"><img src={projectImage(item.cover)} alt={item.title} loading="lazy" /></span>
-                    <div className="case-main">
-                      <span className="case-index">0{index + 1} / PROJECT</span>
-                      <strong>{item.title}</strong>
-                      <span className="case-meta">{[item.location, item.area, item.format].filter(Boolean).join(' · ')}</span><span className="case-facts">{item.year && <span>ГОД ДИЗАЙН-ПРОЕКТА <b>{item.year}</b></span>}{item.status && <span>СТАТУС <b>{item.status}</b></span>}</span>
-                      {(item.brief || item.concept || item.features) && <div className="case-description">
-                        <div><span className="case-label">ЗАДАЧА</span><p>{item.brief}</p></div>
-                        <div><span className="case-label">КОНЦЕПЦИЯ</span><p>{item.concept}</p></div>
-                        <div><span className="case-label">ОСОБЕННОСТИ</span><p>{item.features}</p></div>
-                      </div>}
-                      <button className="case-gallery-toggle" onClick={() => setOpenGallery(openGallery === item.id ? null : item.id)} aria-expanded={openGallery === item.id}>
-                        <span>{openGallery === item.id ? 'Скрыть галерею' : 'Открыть галерею'}</span><span className="case-gallery-toggle-icon">{openGallery === item.id ? '−' : '+'}</span>
-                      </button>
+              <div className="work-grid">
+                {portfolioCases.filter(item => portfolioGroups[activeProject].categories.includes(item.category)).map(item => {
+                  const images = (item.gallery.length ? item.gallery : [item.cover]).filter(Boolean).map((photo, i) => ({
+                    src: projectImage(photo), alt: item.title + ' — ракурс ' + (i + 1)
+                  }))
+                  const view = () => setLightbox({images, index:0})
+                  return <article className="work-card" key={item.id}>
+                    <button className="work-cover" disabled={!images.length} onClick={view} aria-label={'Смотреть проект «' + item.title + '»'}>
+                      {images.length > 0 && <img src={item.cover ? projectImage(item.cover) : images[0].src} alt={item.title} loading="lazy" />}
+                    </button>
+                    <div className="work-title"><h3>{item.title}</h3><span>{item.area}</span></div>
+                    <p>{item.location}</p>
+                    <p>{item.format}</p>
+                    <div className="work-status">{[item.year, item.status].filter(Boolean).join(' · ')}</div>
+                    <div className="work-actions">
+                      <button disabled={!images.length} aria-haspopup="dialog" onClick={view}>Открыть галерею</button>
+                      <button disabled={!(item.brief || item.concept || item.features)} aria-haspopup="dialog" onClick={() => setDetail(item)}>Открыть описание</button>
                     </div>
-                  </div>
-                  <div className={openGallery === item.id ? 'case-gallery-disclosure is-open' : 'case-gallery-disclosure'} aria-hidden={openGallery !== item.id}>
-                    <div className="case-gallery-content">
-                      <div className="case-gallery-head"><span>ГАЛЕРЕЯ ПРОЕКТА</span><span>ЛИСТАЙТЕ ПО ГОРИЗОНТАЛИ</span></div>
-                      <div className="case-gallery-wrap">
-                        <button className="gallery-arrow gallery-arrow--left" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:-520,behavior:'smooth'})} aria-label="Предыдущие фотографии">‹</button>
-                        <div className="case-gallery-track" ref={element => { galleryTrackRefs.current[item.id] = element }}>
-                          {galleryImages.map((photo, photoIndex) => <figure className="case-gallery-image" key={photoIndex}><button className="case-gallery-image-button" onClick={() => setLightbox({images:galleryImages,index:photoIndex})} aria-label="Открыть фотографию на весь экран"><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{String(photoIndex + 1).padStart(2, '0')} / {photo.src.endsWith('-night.webp') ? 'ВЕЧЕР' : photo.src.endsWith('-day.webp') ? 'ДЕНЬ' : 'РАКУРС'}</figcaption></button></figure>)}
-                        </div>
-                        <button className="gallery-arrow gallery-arrow--right" onClick={() => galleryTrackRefs.current[item.id]?.scrollBy({left:520,behavior:'smooth'})} aria-label="Следующие фотографии">›</button>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              })}
+                  </article>
+                })}
+              </div>
             </div>}
-          <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ РАЗДЕЛ — СПИСОК ПРОЕКТОВ РАСКРОЕТСЯ</span></div>
+          <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ КАТЕГОРИЮ ПРОЕКТОВ</span></div>
         </section>
 
         <section className="statement">
@@ -539,13 +534,33 @@ function App() {
           </div>
         </section>
       </main>
-      {lightbox && <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр галереи" onClick={() => setLightbox(null)}>
+      <dialog ref={modal} className={lightbox ? 'work-modal work-view' : 'work-modal work-info'}
+        aria-label={detail ? 'Описание проекта «' + detail.title + '»' : 'Просмотр галереи'}
+        onCancel={() => {setDetail(null);setLightbox(null)}}
+        onClick={e => { if(e.target === e.currentTarget) {setDetail(null);setLightbox(null)} }}>
+        {detail && <div className="work-copy">
+          <button aria-label="Закрыть описание" onClick={()=>setDetail(null)}><X size={22}/></button>
+          <h2>{detail.title}</h2>
+          {[[ 'Задача',detail.brief ],['Концепция',detail.concept],['Особенности',detail.features]].map(([label,body])=>body && <section key={label}><h3>{label}</h3><p>{body}</p></section>)}
+        </div>}
+      {lightbox && <div className="portfolio-lightbox"
+        onTouchStart={e=>{swipe.current=e.touches.length===1 ? e.touches[0].clientX : null}}
+        onTouchEnd={e=>{
+          if(swipe.current===null)return
+          const dx=e.changedTouches[0].clientX-swipe.current
+          swipe.current=null
+          if(Math.abs(dx)>50) setLightbox({...lightbox,index:(lightbox.index+(dx<0?1:-1)+lightbox.images.length)%lightbox.images.length})
+        }} onClick={() => setLightbox(null)}>
         <button className="portfolio-lightbox-close" onClick={() => setLightbox(null)} aria-label="Закрыть просмотр">×</button>
         <button className="portfolio-lightbox-nav portfolio-lightbox-prev" onClick={event => { event.stopPropagation(); setLightbox(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : current) }} aria-label="Предыдущая фотография">‹</button>
         <img key={lightbox.index} src={lightbox.images[lightbox.index].src} alt={lightbox.images[lightbox.index].alt} onClick={event => event.stopPropagation()} />
         <button className="portfolio-lightbox-nav portfolio-lightbox-next" onClick={event => { event.stopPropagation(); setLightbox(current => current ? { ...current, index: (current.index + 1) % current.images.length } : current) }} aria-label="Следующая фотография">›</button>
         <span className="portfolio-lightbox-counter">{String(lightbox.index + 1).padStart(2,'0')} / {String(lightbox.images.length).padStart(2,'0')}</span>
       </div>}
+        {lightbox && <div className="work-strip">
+          {lightbox.images.map((image,index)=><button key={index} aria-current={index===lightbox.index} aria-label={image.alt} onClick={()=>setLightbox({...lightbox,index})}><img src={image.src} alt="" loading="lazy"/></button>)}
+        </div>}
+      </dialog>
 
       <footer className="footer">
         <a className="brand brand--footer" href="#top" aria-label="TRAPEZNIKOV — наверх"><img className="brand-symbol" src="/brand-logo.svg" alt="" /><span className="brand-wordmark">TRAPEZNIKOV</span></a>
