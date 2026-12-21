@@ -494,11 +494,14 @@ function App() {
               if (formStatus === 'sending') return
               setFormStatus('sending')
               const form = event.currentTarget
+              const controller = new AbortController()
+              const timeout = window.setTimeout(() => controller.abort(), 15000)
               try {
                 const response = await fetch('https://formsubmit.co/ajax/trapeznikovdesign@mail.ru', {
                   method: 'POST',
                   headers: { Accept: 'application/json' },
                   body: new FormData(form),
+                  signal: controller.signal,
                 })
                 const result = await response.json()
                 if (!response.ok || !(result.success === true || result.success === 'true')) {
@@ -508,11 +511,13 @@ function App() {
                 form.reset()
               } catch {
                 setFormStatus('error')
+              } finally {
+                window.clearTimeout(timeout)
               }
             }}>
               <input type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
               <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_url" value="https://interior-portfolio.nikitatrapeznikov23.workers.dev/" />
+              <input type="hidden" name="_url" value={window.location.origin + '/'} />
               <div className="form-honey" aria-hidden="true">
                 <label>Не заполняйте это поле<input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
               </div>
@@ -570,7 +575,7 @@ function App() {
                 </button>
               </div>
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
-                {formStatus === 'success' ? 'Заявка отправлена. Спасибо — я свяжусь с вами.' : formStatus === 'error' ? 'Не получилось отправить заявку. Попробуйте ещё раз или напишите напрямую.' : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+                {formStatus === 'success' ? 'Заявка отправлена. Спасибо — я свяжусь с вами.' : formStatus === 'error' ? <>Не удалось подтвердить отправку. Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
             </form>
             <div className="contact-alternatives">
