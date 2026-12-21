@@ -342,37 +342,61 @@ function App() {
           </div>
           <div className="process-list">
             <article className="process-step motion-reveal">
-              <span className="process-number">01</span>
+              <span className="process-number">01
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M4 5H30V21H16L9 27V21H4Z M10 11H24 M10 15H19 M34 14H40V31H36V38L27 31H18V25"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>СТАРТ / ПОГРУЖЕНИЕ</span><h3>Знакомство и анализ</h3></div>
               <p>Обсуждаем задачу, образ жизни или формат бизнеса, пожелания, бюджетные ориентиры и сроки. Изучаем план объекта, исходные данные, ограничения и потенциал пространства.</p>
               <span className="process-output"><b>На выходе</b> — согласованное техническое задание и понимание объёма работ.</span>
             </article>
             <article className="process-step motion-reveal">
-              <span className="process-number">02</span>
+              <span className="process-number">02
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M17 39H5V5H39V39H27 M5 20H13 M19 20H25V5 M25 20H32 M25 27V39 M17 39V29 A10 10 0 0 1 27 39"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>ПРОСТРАНСТВО / ЛОГИКА</span><h3>Планировочное решение</h3></div>
               <p>Разрабатываем варианты зонирования, расстановки мебели и оборудования, маршрутов движения и систем хранения. Проверяем, как пространство будет работать в повседневных сценариях.</p>
               <span className="process-output"><b>На выходе</b> — выбранная и согласованная планировка.</span>
             </article>
             <article className="process-step motion-reveal">
-              <span className="process-number">03</span>
+              <span className="process-number">03
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M5 39V17A12 12 0 0 1 29 17V39Z M12 39V18A5 5 0 0 1 22 18V39 M20 39L31 21L41 39Z M38 10A5 5 0 1 1 28 10A5 5 0 1 1 38 10Z"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>ИДЕЯ / ОБРАЗ</span><h3>Концепция интерьера</h3></div>
               <p>Определяем характер будущего интерьера: композицию, цвет, материалы, фактуры, мебель, свет и ключевые детали. Решения собираются в единую систему, а не в набор эффектных приёмов.</p>
               <span className="process-output"><b>На выходе</b> — утверждённая концепция и основные спецификации.</span>
             </article>
             <article className="process-step motion-reveal">
-              <span className="process-number">04</span>
+              <span className="process-number">04
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M22 3L40 13V32L22 42L4 32V13Z M4 13L22 23L40 13 M22 23V42 M13 8L31 18V27L22 32 M31 27L40 32"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>ВИЗУАЛИЗАЦИЯ / ПРОВЕРКА</span><h3>Объём и атмосфера</h3></div>
               <p>Готовим визуализации ключевых помещений, чтобы оценить пропорции, сочетания материалов, мебели и освещения до начала строительных работ.</p>
               <span className="process-output"><b>На выходе</b> — согласованный визуальный образ помещений.</span>
             </article>
             <article className="process-step motion-reveal">
-              <span className="process-number">05</span>
+              <span className="process-number">05
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M5 39V6L38 39Z M11 33V21L23 33Z M5 16H8 M5 22H8 M5 28H8 M19 8L35 24L40 25L39 20L23 4Z M23 12L27 8"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>ДОКУМЕНТАЦИЯ / ТОЧНОСТЬ</span><h3>Рабочий проект</h3></div>
               <p>Разрабатываем комплект чертежей по составу объекта: демонтаж и монтаж, электрика, освещение, сантехника, отделка, потолки, напольные покрытия, мебель и необходимые узлы.</p>
               <span className="process-output"><b>На выходе</b> — документация для расчёта и выполнения работ.</span>
             </article>
             <article className="process-step motion-reveal">
-              <span className="process-number">06</span>
+              <span className="process-number">06
+                <svg className="process-icon" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round">
+                  <path d="M10 20V10Q10 5 15 5H29Q34 5 34 10V20 M12 25V20A4 4 0 0 0 4 20V30Q4 34 8 34H36Q40 34 40 30V20A4 4 0 0 0 32 20V25Z M10 34L8 40 M34 34L36 40 M12 25H32"/>
+                </svg>
+              </span>
               <div className="process-step-title"><span>КОМПЛЕКТАЦИЯ / РЕАЛИЗАЦИЯ</span><h3>Переход к воплощению</h3></div>
               <p>Формируем ведомости с конкретными позициями и поставщиками. По отдельному согласованию подключаем комплектацию и авторское сопровождение, помогаем разбирать вопросы, возникающие на объекте.</p>
               <span className="process-output"><b>На выходе</b> — понятная база для закупок и последовательной реализации.</span>

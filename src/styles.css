@@ -1700,3 +1700,11 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
 .work-strip button:last-child{margin-right:auto}
 .work-strip button[aria-current=true],.work-strip button:hover{opacity:1;outline:2px solid white;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.work-cover img{transition:none}}
+
+/* Align each sketch with its heading, keeping the index above it. */
+.process-step .process-number{display:grid;justify-items:center;gap:12px;padding-top:0;line-height:12px}
+.process-icon{display:block;width:clamp(36px,3.3vw,46px);height:auto;color:#111}
+.process-step-title h3,.process-icon{transition:color .35s ease}
+.process-step:is(:hover,:focus-within,:active) :is(.process-icon,.process-step-title h3){color:var(--accent)}
+@media(max-width:800px){.process-icon{width:34px}}
+@media(prefers-reduced-motion:reduce){.process-icon,.process-step-title h3{transition:none}}
