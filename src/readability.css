@@ -5,11 +5,12 @@
  white-space:normal!important;text-wrap:balance;overflow-wrap:break-word
 }
 .site-shell .motion-heading em{
- font-family:"Cormorant Garamond",Georgia,serif!important;font-size:inherit!important;
+ font-family:"Cormorant Garamond",Georgia,serif!important;font-size:1.2em!important;line-height:1;
  font-weight:600!important;font-style:italic!important;letter-spacing:0;
  color:var(--accent);display:inline;white-space:normal
 }
-.site-shell .hero h1{font-size:min(10.3vw,146px)!important}
+.site-shell .hero h1{font-size:min(8.7vw,124px)!important}
+.site-shell .hero h1 em{font-size:1.46em!important}
 .site-shell .section-pad h2{font-size:clamp(28px,5vw,84px)!important}
 .site-shell .statement p{font-size:clamp(26px,5.5vw,94px)!important;max-width:23ch;margin-inline:auto}
 .site-shell :is(.nav a,.header-contact,.section-kicker,.eyebrow,.hero-topline,.hero-bottom,.hero-lowerline>span,.portfolio-filter-number,.portfolio-filter-copy small,.projects-footnote,.statement-author,.process-step-title span,.service-row>span,.detail-label,.about-portrait figcaption span,.about-facts span,.form-field>span,.form-field i,.contact-alternatives>span,.footer>span,.footer>a:last-child){
