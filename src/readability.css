@@ -1,12 +1,14 @@
 /* Reading sizes and consistent display typography */
-.header,.header.header--scrolled,.site-shell .statement{background:#1b1b1b!important}
-.site-shell .hero{background-color:#1b1b1b!important}
-.site-shell :is(h1,h2,h3,h4,.statement p,.motion-heading em){
- font-family:Manrope,sans-serif!important;font-style:normal!important;
+.site-shell :is(h1,h2,h3,h4,.statement p){
+ font-family:Manrope,sans-serif!important;font-style:normal!important;font-weight:400!important;
  letter-spacing:-.02em!important;word-spacing:normal;line-height:1.13!important;
  white-space:normal!important;text-wrap:balance;overflow-wrap:break-word
 }
-.site-shell .motion-heading em{font-size:inherit!important;font-weight:500}
+.site-shell .motion-heading em{
+ font-family:Jura,Manrope,sans-serif!important;font-size:inherit!important;
+ font-weight:600!important;font-style:normal;letter-spacing:-.015em;
+ color:var(--accent);display:inline;white-space:normal
+}
 .site-shell .hero h1{font-size:min(10.3vw,146px)!important}
 .site-shell .section-pad h2{font-size:clamp(28px,5vw,84px)!important}
 .site-shell .statement p{font-size:clamp(26px,5.5vw,94px)!important;max-width:23ch;margin-inline:auto}
