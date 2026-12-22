@@ -88,7 +88,7 @@ async function ensureYear(db) {
 }
 
 async function submitProject(request, url, env) {
-  const enabled = typeof env.PROJECT_EMAIL?.send === "function";
+  const enabled = typeof env.EMAIL?.send === "function";
   if (request.method === "GET") return json({enabled});
   if (!enabled) return json({error: "unavailable"}, 503);
   if (request.method !== "POST") return json({error: "method"}, 405);
@@ -117,7 +117,7 @@ async function submitProject(request, url, env) {
     'Согласие: ' + fields.consent,
   ].join('\n');
   try {
-    const receipt = await env.PROJECT_EMAIL.send({
+    const receipt = await env.EMAIL.send({
       from: "forms@trapeznikovdesign.ru",
       to: "trapeznikovdesign@mail.ru",
       subject: "Новая заявка с сайта TRAPEZNIKOV DESIGN",
