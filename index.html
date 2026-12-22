@@ -26,9 +26,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script defer src="/analytics-v1.js"></script>
+    <style>
+      #analytics-choice{position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom)) auto;z-index:9999;width:min(410px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#111;color:#fff;border:1px solid #444;font:14px/1.5 Manrope,sans-serif;box-shadow:0 6px 30px #0003;max-height:80vh;overflow:auto}
+      #analytics-choice div{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+      #analytics-choice button{font:inherit;color:white;border:1px solid #aaa;flex:1;background:transparent;min-height:44px;cursor:pointer;padding:6px}
+      #analytics-choice button:hover,#analytics-choice button:focus-visible{background:#ff8700;color:#111;border-color:#ff8700}
+      #analytics-settings{font:inherit;font-size:12px;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <aside id="analytics-choice" aria-label="Настройки аналитики" hidden>
+      Разрешить Яндекс Метрике использовать cookie и записывать действия на сайте с помощью Вебвизора? Это помогает понять, какие проекты интересны посетителям. Выбор можно изменить внизу страницы.
+      <div>
+        <button type="button" data-choice="no">Отказаться</button>
+        <button type="button" data-choice="yes">Разрешить</button>
+      </div>
+    </aside>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

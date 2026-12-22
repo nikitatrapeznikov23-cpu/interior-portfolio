@@ -305,7 +305,10 @@ function App() {
                   const images = (item.gallery.length ? item.gallery : [item.cover]).filter(Boolean).map((photo, i) => ({
                     src: projectImage(photo), alt: item.title + ' — ракурс ' + (i + 1)
                   }))
-                  const view = () => setLightbox({images, index:0})
+                  const view = () => {
+                    setLightbox({images, index:0})
+                    window.dispatchEvent(new CustomEvent('td-gallery', { detail: item.title }))
+                  }
                   return <article className="work-card" key={item.id}>
                     <button className="work-cover" disabled={!images.length} onClick={view} aria-label={'Смотреть проект «' + item.title + '»'}>
                       {images.length > 0 && <img src={item.cover ? projectImage(item.cover) : images[0].src} alt={item.title} loading="lazy" />}
@@ -489,7 +492,7 @@ function App() {
               <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
               <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
             </div>
-            <form className="project-form" onSubmit={async (event) => {
+            <form className="project-form ym-hide-content" onSubmit={async (event) => {
               event.preventDefault()
               if (formStatus === 'sending') return
               setFormStatus('sending')
@@ -509,22 +512,23 @@ function App() {
                 }
                 setFormStatus('success')
                 form.reset()
+                window.dispatchEvent(new Event('td-lead'))
               } catch {
                 setFormStatus('error')
               } finally {
                 window.clearTimeout(timeout)
               }
             }}>
-              <input type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_url" value={window.location.origin + '/'} />
+              <input className="ym-disable-keys" type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
+              <input className="ym-disable-keys" type="hidden" name="_template" value="table" />
+              <input className="ym-disable-keys" type="hidden" name="_url" value={window.location.origin + '/'} />
               <div className="form-honey" aria-hidden="true">
-                <label>Не заполняйте это поле<input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
+                <label>Не заполняйте это поле<input className="ym-disable-keys" type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
               </div>
               <div className="form-grid">
                 <label className="form-field">
                   <span>ТИП ОБЪЕКТА <i>*</i></span>
-                  <select name="object_type" required defaultValue="">
+                  <select className="ym-disable-keys" name="object_type" required defaultValue="">
                     <option value="" disabled>Выберите тип объекта</option>
                     <option>Квартира</option>
                     <option>Загородный дом</option>
@@ -536,15 +540,15 @@ function App() {
                 </label>
                 <label className="form-field">
                   <span>ГОРОД <i>*</i></span>
-                  <input type="text" name="city" placeholder="Например, Москва" autoComplete="address-level2" required />
+                  <input className="ym-disable-keys" type="text" name="city" placeholder="Например, Москва" autoComplete="address-level2" required />
                 </label>
                 <label className="form-field">
                   <span>ПЛОЩАДЬ, М²</span>
-                  <input type="number" name="area" placeholder="Если известна" min="1" max="100000" />
+                  <input className="ym-disable-keys" type="number" name="area" placeholder="Если известна" min="1" max="100000" />
                 </label>
                 <label className="form-field">
                   <span>ФОРМАТ РАБОТЫ</span>
-                  <select name="service" defaultValue="Пока не определился">
+                  <select className="ym-disable-keys" name="service" defaultValue="Пока не определился">
                     <option>Дизайн-проект</option>
                     <option>Комплектация</option>
                     <option>Авторское сопровождение</option>
@@ -554,20 +558,20 @@ function App() {
                 </label>
                 <label className="form-field">
                   <span>ВАШЕ ИМЯ <i>*</i></span>
-                  <input type="text" name="name" placeholder="Как к вам обращаться" autoComplete="name" required />
+                  <input className="ym-disable-keys" type="text" name="name" placeholder="Как к вам обращаться" autoComplete="name" required />
                 </label>
                 <label className="form-field">
                   <span>КОНТАКТ ДЛЯ СВЯЗИ <i>*</i></span>
-                  <input type="text" name="contact" placeholder="Телефон, @Telegram или e-mail" autoComplete="off" required />
+                  <input className="ym-disable-keys" type="text" name="contact" placeholder="Телефон, @Telegram или e-mail" autoComplete="off" required />
                 </label>
                 <label className="form-field form-field--wide">
                   <span>НЕСКОЛЬКО СЛОВ О ЗАДАЧЕ</span>
-                  <textarea name="message" rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
+                  <textarea className="ym-disable-keys" name="message" rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
                 </label>
               </div>
               <div className="form-submit-row">
                 <label className="form-consent">
-                  <input type="checkbox" name="consent" value="Согласен на обработку данных для ответа на обращение" required />
+                  <input className="ym-disable-keys" type="checkbox" name="consent" value="Согласен на обработку данных для ответа на обращение" required />
                   <span>Согласен на обработку указанных данных для ответа на обращение.</span>
                 </label>
                 <button className="contact-button form-submit" type="submit" disabled={formStatus === 'sending'}>
@@ -621,6 +625,7 @@ function App() {
       <footer className="footer">
         <a className="brand brand--footer" href="#top" aria-label="TRAPEZNIKOV — наверх"><img className="brand-symbol" src="/brand-logo.svg" alt="" /><span className="brand-wordmark">TRAPEZNIKOV</span></a>
         <span>© 2026 НИКИТА ТРАПЕЗНИКОВ</span>
+        <button type="button" id="analytics-settings">Настройки аналитики</button>
         <a href="#top">НАВЕРХ ↑</a>
       </footer>
     </div>
