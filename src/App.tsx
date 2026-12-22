@@ -256,8 +256,8 @@ function App() {
       </header>
 
       <main id="top">
+        <div className="site-ornaments" aria-hidden="true"><span className="ornament ornament-ring" /><span className="ornament ornament-square" /><span className="ornament ornament-triangle" /><span className="ornament ornament-line" /><span className="ornament ornament-ring ornament-ring-small" /><span className="ornament ornament-cross" /><span className="ornament ornament-square ornament-square-small" /><span className="ornament ornament-diamond" /><span className="ornament ornament-dot" /><span className="ornament ornament-triangle ornament-triangle-large" /><span className="ornament ornament-cross ornament-cross-large" /><span className="ornament ornament-ring ornament-ring-mid" /><span className="ornament ornament-line ornament-line-short" /></div>
         <section className="hero">
-          <span className="section-graphics" aria-hidden="true" />
           <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/38675643/pictures/preview-0.jpg" aria-hidden="true"><source src="https://videos.pexels.com/video-files/38675643/16428573_3840_2160_30fps.mp4" type="video/mp4" /></video>
           <div className="hero-topline">
             <span>INDEPENDENT INTERIOR DESIGNER</span>
@@ -282,7 +282,6 @@ function App() {
         </section>
 
         <section className="intro section-pad" id="approach">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-kicker"><span>01</span><span>ПРИНЦИП РАБОТЫ</span></div>
           <div className="intro-content">
             <h2 className="motion-reveal motion-heading">Не подгоняю человека<br />под интерьер. <em>Наоборот</em></h2>
@@ -294,7 +293,6 @@ function App() {
         </section>
 
         <section className="projects section-pad" id="projects">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-heading">
             <div className="section-kicker"><span>02</span><span>ПОРТФОЛИО</span></div>
             <p>Разные задачи.<br />Разные масштабы. Один подход к деталям.</p>
@@ -342,14 +340,12 @@ function App() {
         </section>
 
         <section className="statement">
-          <span className="section-graphics" aria-hidden="true" />
           
           <p className="motion-reveal motion-heading">Хороший интерьер не должен доказывать, <em>что он дизайнерский</em></p>
           <span className="statement-author">НИКИТА ТРАПЕЗНИКОВ</span>
         </section>
 
         <section className="process section-pad" id="process">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-heading process-heading">
             <div className="section-kicker"><span>03</span><span>ЭТАПЫ РАБОТЫ</span></div>
           </div>
@@ -429,7 +425,6 @@ function App() {
         </section>
 
         <section className="services section-pad" id="services">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-kicker"><span>04</span><span>УСЛУГИ</span></div>
           <div className="service-list">
             <div className={activeService === 0 ? 'service-item service-item--open' : 'service-item'}>
@@ -483,7 +478,6 @@ function App() {
         </section>
 
         <section className="about section-pad" id="about">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-kicker"><span>05</span><span>ОБ АВТОРЕ / ПОДХОД</span></div>
           <div className="about-content about-content--portrait">
             <figure className="about-portrait motion-reveal">
@@ -504,7 +498,6 @@ function App() {
         </section>
 
         <section className="contact section-pad" id="contact">
-          <span className="section-graphics" aria-hidden="true" />
           <div className="section-kicker"><span>06</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
             <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся</em></h2>
