@@ -201,6 +201,11 @@ async function handleMedia(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Serve the webmaster file directly, avoiding the static .html redirect.
+    if (url.pathname === "/yandex_88c8ce8fd084dc13.html" && (request.method === "GET" || request.method === "HEAD")) {
+      url.pathname = url.pathname.slice(0, -5);
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     if (url.pathname.startsWith("/api/")) {
       try { return await handleApi(request, env, url); }
       catch (error) {
