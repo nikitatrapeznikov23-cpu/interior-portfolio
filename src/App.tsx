@@ -336,11 +336,11 @@ function App() {
                 })}
               </div>
             </div>}
-          <div className="projects-footnote"><span>01—03 / PORTFOLIO INDEX</span><span>ВЫБЕРИТЕ КАТЕГОРИЮ ПРОЕКТОВ</span></div>
+          <div className="projects-footnote"><span aria-hidden="true" /><span>ВЫБЕРИТЕ КАТЕГОРИЮ ПРОЕКТОВ</span></div>
         </section>
 
         <section className="statement">
-          <div className="statement-index">A NOTE ON DESIGN / 001</div>
+          
           <p className="motion-reveal motion-heading">«Хороший интерьер<br />не должен доказывать,<br /><em>что он дизайнерский.</em>»</p>
           <span className="statement-author">НИКИТА ТРАПЕЗНИКОВ</span>
         </section>
@@ -418,7 +418,7 @@ function App() {
           </div>
           <div className="process-bottom">
             <p>Ключевые решения согласуются с заказчиком поэтапно. Состав и глубина каждого этапа определяются задачей и фиксируются до начала работы.</p>
-            <a href="#services" className="text-link">Посмотреть услуги <ArrowUpRight size={15} /></a>
+            
           </div>
         </section>
 
