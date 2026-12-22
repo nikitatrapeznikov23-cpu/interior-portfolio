@@ -151,6 +151,15 @@ function App() {
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
+  const [directDelivery, setDirectDelivery] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/project-request', { signal: controller.signal, cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => { if (!controller.signal.aborted) setDirectDelivery(result?.enabled === true) })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
   const [mailDraft, setMailDraft] = useState('')
   const [formError, setFormError] = useState('')
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -499,7 +508,7 @@ function App() {
               if (formStatus === 'sending') return
               const form = event.currentTarget
               const submitter = (event.nativeEvent as SubmitEvent).submitter
-              if (submitter?.getAttribute('value') === 'email') {
+              if (!directDelivery || submitter?.getAttribute('value') === 'email') {
                 const data = new FormData(form)
                 const body = [
                   ['Имя', 'name'], ['Контакт', 'contact'], ['Тип объекта', 'object_type'],
@@ -546,9 +555,6 @@ function App() {
               form.reset()
               window.dispatchEvent(new Event('td-lead'))
             }}>
-              <input className="ym-disable-keys" type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
-              <input className="ym-disable-keys" type="hidden" name="_template" value="table" />
-              <input className="ym-disable-keys" type="hidden" name="_url" value={window.location.origin + '/'} />
               <div className="form-honey" aria-hidden="true">
                 <label>Не заполняйте это поле<input className="ym-disable-keys" type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
               </div>
@@ -602,17 +608,17 @@ function App() {
                   <span>Согласен на обработку указанных данных для ответа на обращение.</span>
                 </label>
                 <button className="contact-button form-submit" type="submit" disabled={formStatus === 'sending'}>
-                  {formStatus === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <Send size={16} />
+                  {formStatus === 'sending' ? 'Отправляем…' : directDelivery ? 'Отправить заявку' : 'Открыть заявку в почте'} <Send size={16} />
                 </button>
               </div>
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
                 {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
               {formStatus !== 'success' && <div style={{ marginTop: 16, lineHeight: 1.5 }}>
-                <button type="submit" value="email" disabled={formStatus === 'sending'} style={{ background: 'transparent', border: 0, padding: '8px 0', color: 'inherit', font: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}>
+                {directDelivery && <button type="submit" value="email" disabled={formStatus === 'sending'} style={{ background: 'transparent', border: 0, padding: '8px 0', color: 'inherit', font: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}>
                   Открыть заявку в почте
-                </button>
-                <div style={{ fontSize: 14 }}>Проверьте письмо и нажмите «Отправить» в почтовом приложении.</div>
+                </button>}
+                <div style={{ fontSize: 14 }}>{!directDelivery && 'Для отправки откроется почта. '}Проверьте письмо и нажмите «Отправить» в почтовом приложении.</div>
                 {mailDraft && <label style={{ display: 'block', marginTop: 12 }}>
                   Если почта не открылась, скопируйте текст и отправьте на trapeznikovdesign@mail.ru
                   <textarea className="ym-disable-keys" readOnly rows={8} style={{ width: '100%', fontSize: 16 }} value={mailDraft} onFocus={e => e.currentTarget.select()} />

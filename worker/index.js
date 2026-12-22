@@ -87,7 +87,10 @@ async function ensureYear(db) {
   }
 }
 
-async function submitProject(request, url) {
+async function submitProject(request, url, env) {
+  const enabled = typeof env.PROJECT_EMAIL?.send === "function";
+  if (request.method === "GET") return json({enabled});
+  if (!enabled) return json({error: "unavailable"}, 503);
   if (request.method !== "POST") return json({error: "method"}, 405);
   if (!["trapeznikovdesign.ru", "www.trapeznikovdesign.ru"].includes(url.hostname) ||
       request.headers.get("Origin") !== url.origin) return json({error: "origin"}, 403);
@@ -103,11 +106,7 @@ async function submitProject(request, url) {
   }
   if (!fields.name || !fields.contact || !fields.city || !fields.object_type || !fields.consent)
     return json({error: "invalid"}, 400);
-  const site = "https://trapeznikovdesign.ru/";
-  fields._subject = "Новая заявка с сайта TRAPEZNIKOV DESIGN";
-  fields._url = site;
-  fields._template = "table";
-  fields.message = [
+  const text = [
     'Имя: ' + fields.name,
     'Контакт: ' + fields.contact,
     'Объект: ' + fields.object_type,
@@ -115,30 +114,25 @@ async function submitProject(request, url) {
     'Площадь: ' + (fields.area ? fields.area + ' м²' : 'не указана'),
     'Формат: ' + fields.service,
     'Задача: ' + (fields.message || 'не указана'),
+    'Согласие: ' + fields.consent,
   ].join('\n');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
   try {
-    const response = await fetch("https://formsubmit.co/ajax/trapeznikovdesign@mail.ru", {
-      method: "POST", redirect: "error", signal: controller.signal,
-      headers: { "Content-Type": "application/json", Accept: "application/json", Referer: site, Origin: new URL(site).origin },
-      body: JSON.stringify(fields)
+    const receipt = await env.PROJECT_EMAIL.send({
+      from: "forms@trapeznikovdesign.ru",
+      to: "trapeznikovdesign@mail.ru",
+      subject: "Новая заявка с сайта TRAPEZNIKOV DESIGN",
+      text
     });
-    const result = await response.json().catch(() => null);
-    if (!response.ok || !(result?.success === true || result?.success === "true")) {
-      console.warn("FormSubmit unconfirmed", response.status, result ? "json" : "invalid response");
-      return json({error: "unconfirmed"}, 502);
-    }
+    if (!receipt?.messageId) return json({error: "unconfirmed"}, 502);
     return json({success: true});
-  } catch {
-    return controller.signal.aborted ? json({error:"timeout"}, 504) : json({error:"network"}, 503);
-  } finally {
-    clearTimeout(timer);
+  } catch (error) {
+    console.warn("Project email failed", error?.code || "send_failed");
+    return json({error: "delivery"}, 502);
   }
 }
 
 async function handleApi(request, env, url) {
-  if (url.pathname === "/api/project-request") return submitProject(request, url);
+  if (url.pathname === "/api/project-request") return submitProject(request, url, env);
   const path = url.pathname;
   if (request.method === "POST" && path === "/api/auth/login") {
     if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: "Админ-доступ ещё не настроен в Cloudflare." }, 503);
