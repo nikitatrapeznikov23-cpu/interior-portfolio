@@ -7,6 +7,6 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/media/*", "/yandex_88c8ce8fd084dc13.html", "/google04c97c5087f0e1a6.html"]
+    "run_worker_first": true
   }
 }

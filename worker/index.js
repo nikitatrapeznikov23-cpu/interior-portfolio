@@ -201,6 +201,12 @@ async function handleMedia(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === "interior-portfolio.nikitatrapeznikov23.workers.dev") {
+      url.protocol = "https:";
+      url.hostname = "trapeznikovdesign.ru";
+      url.port = "";
+      return Response.redirect(url.href, request.method === "GET" || request.method === "HEAD" ? 301 : 308);
+    }
     // Serve webmaster files directly, avoiding the static .html redirect.
     if ((url.pathname === "/yandex_88c8ce8fd084dc13.html" || url.pathname === "/google04c97c5087f0e1a6.html") && (request.method === "GET" || request.method === "HEAD")) {
       url.pathname = url.pathname.slice(0, -5);
