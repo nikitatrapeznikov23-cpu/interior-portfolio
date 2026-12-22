@@ -151,6 +151,7 @@ function App() {
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
+  const [formError, setFormError] = useState('')
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof portfolioDefaults | null>(null)
   const [detail, setDetail] = useState<(typeof portfolioDefaults)[number] | null>(null)
@@ -492,7 +493,7 @@ function App() {
               <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
               <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
             </div>
-            <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект" onSubmit={async (event) => {
+            <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект интерьера" onSubmit={async (event) => {
               event.preventDefault()
               if (formStatus === 'sending') return
               setFormStatus('sending')
@@ -505,20 +506,7 @@ function App() {
                 data.forEach((value, key) => {
                   if (typeof value === 'string') fields[key] = value.trim()
                 })
-                if (fields._honey || !fields.consent || !fields.name || !fields.contact || !fields.city || !fields.object_type) {
-                  throw new Error('Incomplete form')
-                }
-                // Keep all project details in the message even in plain-text email templates.
-                fields.message = [
-                  'Имя: ' + fields.name,
-                  'Контакт: ' + fields.contact,
-                  'Объект: ' + fields.object_type,
-                  'Город: ' + fields.city,
-                  'Площадь: ' + (fields.area ? fields.area + ' м²' : 'не указана'),
-                  'Формат: ' + fields.service,
-                  'Задача: ' + (fields.message || 'не указана'),
-                ].join('\n')
-                const response = await fetch('https://formsubmit.co/ajax/trapeznikovdesign@mail.ru', {
+                const response = await fetch('/api/project-request', {
                   method: 'POST',
                   headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
                   body: JSON.stringify(fields),
@@ -526,9 +514,14 @@ function App() {
                 })
                 const result = await response.json()
                 if (!response.ok || !(result.success === true || result.success === 'true')) {
-                  throw new Error(result.message || 'Не удалось отправить заявку')
+                  setFormError(response.status === 504 ? 'Сервис не ответил вовремя.' :
+                    response.status === 400 || response.status === 413 ? 'Проверьте обязательные поля и длину сообщения.' :
+                    'Сервис не подтвердил приём заявки.')
+                  setFormStatus('error')
+                  return
                 }
               } catch {
+                setFormError(controller.signal.aborted ? 'Время ожидания истекло.' : 'Не удалось получить ответ сайта.')
                 setFormStatus('error')
                 return
               } finally {
@@ -585,7 +578,7 @@ function App() {
                 </label>
                 <label className="form-field form-field--wide">
                   <span>НЕСКОЛЬКО СЛОВ О ЗАДАЧЕ</span>
-                  <textarea className="ym-disable-keys" name="message" rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
+                  <textarea className="ym-disable-keys" name="message" maxLength={5000} rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
                 </label>
               </div>
               <div className="form-submit-row">
@@ -598,7 +591,7 @@ function App() {
                 </button>
               </div>
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
-                {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>Не удалось подтвердить отправку. Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+                {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
             </form>
             <div className="contact-alternatives">

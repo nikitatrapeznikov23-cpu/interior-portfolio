@@ -87,7 +87,58 @@ async function ensureYear(db) {
   }
 }
 
+async function submitProject(request, url) {
+  if (request.method !== "POST") return json({error: "method"}, 405);
+  if (!["trapeznikovdesign.ru", "www.trapeznikovdesign.ru"].includes(url.hostname) ||
+      request.headers.get("Origin") !== url.origin) return json({error: "origin"}, 403);
+  if (request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return json({error: "type"}, 415);
+  if (Number(request.headers.get("Content-Length")) > 32768) return json({error: "size"}, 413);
+  const input = await request.json().catch(() => null);
+  if (!input || input._honey) return json({error: "invalid"}, 400);
+  const fields = {};
+  for (const key of ["name", "city", "contact", "area", "object_type", "service", "message", "consent"]) {
+    const value = input[key] ?? "";
+    if (typeof value !== "string" || value.length > (key === "message" ? 5000 : 256)) return json({error: "invalid"}, 400);
+    fields[key] = value.trim();
+  }
+  if (!fields.name || !fields.contact || !fields.city || !fields.object_type || !fields.consent)
+    return json({error: "invalid"}, 400);
+  const site = "https://trapeznikovdesign.ru/";
+  fields._subject = "Новая заявка с сайта TRAPEZNIKOV DESIGN";
+  fields._url = site;
+  fields._template = "table";
+  fields.message = [
+    'Имя: ' + fields.name,
+    'Контакт: ' + fields.contact,
+    'Объект: ' + fields.object_type,
+    'Город: ' + fields.city,
+    'Площадь: ' + (fields.area ? fields.area + ' м²' : 'не указана'),
+    'Формат: ' + fields.service,
+    'Задача: ' + (fields.message || 'не указана'),
+  ].join('\n');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/trapeznikovdesign@mail.ru", {
+      method: "POST", redirect: "error", signal: controller.signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json", Referer: site, Origin: new URL(site).origin },
+      body: JSON.stringify(fields)
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !(result?.success === true || result?.success === "true")) {
+      console.warn("FormSubmit unconfirmed", response.status, result ? "json" : "invalid response");
+      return json({error: "unconfirmed"}, 502);
+    }
+    return json({success: true});
+  } catch {
+    return controller.signal.aborted ? json({error:"timeout"}, 504) : json({error:"network"}, 503);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function handleApi(request, env, url) {
+  if (url.pathname === "/api/project-request") return submitProject(request, url);
   const path = url.pathname;
   if (request.method === "POST" && path === "/api/auth/login") {
     if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: "Админ-доступ ещё не настроен в Cloudflare." }, 503);
