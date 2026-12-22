@@ -427,7 +427,7 @@ function App() {
           <div className="section-kicker"><span>05</span><span>ОБ АВТОРЕ</span></div>
           <div className="about-content about-content--portrait">
             <figure className="about-portrait motion-reveal">
-              <img src="/nikita-trapeznikov.webp" alt="Никита Трапезников — дизайнер интерьера" loading="lazy" />
+              <img src="/nikita-trapeznikov.webp" alt="Никита Трапезников — дизайнер интерьеров" loading="lazy" />
             </figure>
             <div className="about-editorial">
               <h2 className="motion-reveal motion-heading">Никита <em>Трапезников</em></h2>
