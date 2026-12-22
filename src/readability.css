@@ -89,3 +89,81 @@
  margin:0;max-width:none;font-family:Manrope,sans-serif;
  font-weight:400;color:#484848;
 }
+
+@media (max-width: 800px) {
+  /* The fixed menu needs the page behind it as its backdrop. */
+  .site-shell .header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-shell .header:has(.nav--open) {
+    background: transparent !important;
+  }
+
+  .site-shell .header .nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(6px, 2.2vh, 22px);
+    margin: 0;
+    padding: calc(80px + env(safe-area-inset-top)) 6vw
+      calc(80px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: rgba(12, 12, 12, .68);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+  }
+
+  .site-shell .header .nav--open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .site-shell .header .nav a {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    color: #fff;
+    font-size: clamp(23px, 7.3vw, 42px) !important;
+    line-height: 1.2 !important;
+    text-align: center;
+    transform: translateY(12px);
+    transition: transform .3s ease, color .2s ease;
+  }
+
+  .site-shell .header .nav--open a {
+    transform: translateY(0);
+  }
+
+  .site-shell .header .brand--header,
+  .site-shell .header .menu-toggle {
+    position: relative;
+    z-index: 1;
+  }
+
+  .site-shell .header .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  html:has(.header .nav--open) {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+  .site-shell .header .nav,
+  .site-shell .header .nav a {
+    transition: none;
+  }
+}
