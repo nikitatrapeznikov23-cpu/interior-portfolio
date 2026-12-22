@@ -1,0 +1,64 @@
+/* Reading sizes and consistent display typography */
+.header,.header.header--scrolled,.site-shell .statement{background:#1b1b1b!important}
+.site-shell .hero{background-color:#1b1b1b!important}
+.site-shell :is(h1,h2,h3,h4,.statement p,.motion-heading em){
+ font-family:Manrope,sans-serif!important;font-style:normal!important;
+ letter-spacing:-.02em!important;word-spacing:normal;line-height:1.13!important;
+ white-space:normal!important;text-wrap:balance;overflow-wrap:break-word
+}
+.site-shell .motion-heading em{font-size:inherit!important;font-weight:500}
+.site-shell .hero h1{font-size:min(10.3vw,146px)!important}
+.site-shell .section-pad h2{font-size:clamp(28px,5vw,84px)!important}
+.site-shell .statement p{font-size:clamp(26px,5.5vw,94px)!important;max-width:23ch;margin-inline:auto}
+.site-shell :is(.nav a,.header-contact,.section-kicker,.eyebrow,.hero-topline,.hero-bottom,.hero-lowerline>span,.portfolio-filter-number,.portfolio-filter-copy small,.projects-footnote,.statement-author,.process-step-title span,.service-row>span,.detail-label,.about-portrait figcaption span,.about-facts span,.form-field>span,.form-field i,.contact-alternatives>span,.footer>span,.footer>a:last-child){
+ font-size:14px!important;letter-spacing:.045em!important;line-height:1.45!important;font-weight:500
+}
+.site-shell :is(.section-pad p,.hero-lowerline p,.process-output,.process-bottom,.process-number,.form-consent,.contact-button,.contact-links a,.footer button,.contact-intro span,.form-field input,.form-field textarea,.form-field select,.work-info p,.work-card button){
+ font-size:clamp(16px,1.15vw,19px)!important;line-height:1.55!important;letter-spacing:normal!important
+}
+.site-shell :is(.portfolio-filter-copy strong,.process-step-title h3,.service-row h3){font-size:clamp(19px,1.65vw,28px)!important}
+.site-shell :is(.contact-intro span,.process-step-title span,.process-number,.process-output,.detail-label,.form-consent,.about-facts span,.section-heading p,.process-step p,.contact-intro p){color:#484848!important}
+.site-shell .contact-intro span{font-weight:600;line-height:1.8!important}
+.site-shell .footer,.site-shell .about-portrait figcaption,.site-shell .hero-bottom,.site-shell .hero-topline{flex-wrap:wrap;gap:12px}
+.site-shell .nav{gap:clamp(12px,1.7vw,32px)}
+.site-shell .portfolio-filter-copy small{white-space:normal}
+.site-shell .section-pad :is(div,p,span,button){min-width:0}
+.site-shell .section-pad{overflow-wrap:anywhere}
+.site-shell .site-ornaments{clip-path:polygon(0 0,100% 0,100% 100%,96% 100%,96% 0,4% 0,4% 100%,0 100%)}
+.site-shell .site-ornaments .ornament{width:2.4vw;height:2.4vw;left:.8vw;right:auto;border-width:2px;animation:ornament-rotate 40s linear infinite}
+.site-shell .site-ornaments .ornament:nth-child(even){right:.8vw;left:auto}
+.site-shell .site-ornaments :is(.ornament-line,.ornament-cross,.ornament-triangle){display:none}
+.site-shell .site-ornaments .ornament-dot{width:7px;height:7px;left:2vw;animation:none;box-shadow:0 16px var(--accent),0 32px var(--accent)}
+@media(max-width:1050px){
+ .site-shell .site-ornaments{display:none}
+ .site-shell .section-pad h2{font-size:6vw!important}
+ .site-shell .portfolio-switcher{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ .site-shell .section-pad h2{font-size:8vw!important}
+ .site-shell .process-intro,.site-shell .contact-intro{grid-template-columns:1fr}
+ .site-shell .hero-lowerline,.site-shell .hero-bottom,.site-shell .hero-topline{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+ .site-shell .hero{height:auto;min-height:100svh}
+ .site-shell .nav a{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.site-shell .site-ornaments .ornament{animation:none}}
+.site-shell :is(.service-result span,.service-result strong,.contact-links a span,.work-title span,.work-status,.work-actions button,.work-info h3){font-size:16px!important;letter-spacing:normal;line-height:1.5}
+.site-shell .work-actions{flex-wrap:wrap}
+.site-shell .portfolio-filter-icon{min-width:24px}
+.site-shell .brand-wordmark{font-size:13px!important;letter-spacing:.07em!important}
+.site-shell .hero-lowerline p,.site-shell .intro-copy p,.site-shell .about-copy p:not(.about-author-role){font-size:clamp(17px,1.3vw,21px)!important}
+.site-shell .case-list-heading,.site-shell .case-list-heading span{font-size:14px!important;letter-spacing:.04em;white-space:normal}
+.site-shell .brand{width:auto;flex-shrink:0}
+.site-shell .portfolio-filter-icon{font-size:22px;letter-spacing:0}
+.site-shell .header-contact{white-space:nowrap}
+@media(min-width:801px){
+ .site-shell .intro-content h2{font-size:min(3.9vw,70px)!important}
+ .site-shell .process-intro h2{font-size:min(4.3vw,76px)!important}
+}
+@media(min-width:801px) and (max-width:970px){
+ .site-shell .header-contact{display:none}
+}
+.site-shell .intro-content{align-items:start}
+.site-shell .intro-content h2{height:auto;min-height:0;align-self:start}
+.site-shell .portfolio-filter .portfolio-filter-icon{width:28px;min-width:28px;flex-shrink:0;font-size:20px!important}
+@media(max-width:600px){.site-shell .header .brand{max-width:none!important}}

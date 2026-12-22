@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Menu, X, Instagram, Send, MessageCircle, Mail, ChevronDown } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Menu, X, Send, Mail, ChevronDown } from 'lucide-react'
 
 const portfolioGroups = [
   { id: 0, title: 'Жилые пространства', subtitle: 'АПАРТАМЕНТЫ · ЗАГОРОДНЫЕ ДОМА', categories: [0, 1] },
@@ -266,7 +266,7 @@ function App() {
           <div className="hero-composition">
             <div className="hero-title-wrap">
               <p className="eyebrow"><span className="eyebrow-mark" /> НИКИТА ТРАПЕЗНИКОВ · INTERIOR ARCHITECTURE</p>
-              <h1 className="motion-reveal motion-heading">Пространство<br />начинается <em>не</em><br />со стиля<span className="hero-period">.</span></h1>
+              <h1 className="motion-reveal motion-heading">Пространство<br />начинается <em>не</em><br />со стиля</h1>
               <div className="hero-lowerline">
                 <span>01 — 2026</span>
                 <p>Проектирую интерьеры, в которых форма следует за человеком, а не за очередной тенденцией.</p>
@@ -284,7 +284,7 @@ function App() {
         <section className="intro section-pad" id="approach">
           <div className="section-kicker"><span>01</span><span>ПРИНЦИП РАБОТЫ</span></div>
           <div className="intro-content">
-            <h2 className="motion-reveal motion-heading">Не подгоняю человека<br />под интерьер. <em>Наоборот.</em></h2>
+            <h2 className="motion-reveal motion-heading">Не подгоняю человека<br />под интерьер. <em>Наоборот</em></h2>
             <div className="intro-copy">
               <p>Мне интересны пространства, в которых отражается характер человека, а не актуальная подборка трендов. Поэтому каждый проект начинается с вопросов: как вы живёте, что для вас важно, какие привычки должны найти своё место?</p>
               <p>Планировка, хранение, свет, материалы и детали складываются в единую систему — индивидуальную и функциональную.</p>
@@ -341,7 +341,7 @@ function App() {
 
         <section className="statement">
           
-          <p className="motion-reveal motion-heading">«Хороший интерьер<br />не должен доказывать,<br /><em>что он дизайнерский.</em>»</p>
+          <p className="motion-reveal motion-heading">Хороший интерьер не должен доказывать, <em>что он дизайнерский</em></p>
           <span className="statement-author">НИКИТА ТРАПЕЗНИКОВ</span>
         </section>
 
@@ -351,7 +351,7 @@ function App() {
             <p>Понятная последовательность решений —<br />от первой встречи до реализации.</p>
           </div>
           <div className="process-intro">
-            <h2 className="motion-reveal motion-heading">Сначала понять.<br /><em>Затем спроектировать.</em></h2>
+            <h2 className="motion-reveal motion-heading">Сначала понять.<br /><em>Затем спроектировать</em></h2>
             <p>У каждого объекта свои ограничения и возможности. Поэтому процесс не сводится к готовому стилевому шаблону: сначала разбираемся в задаче, затем последовательно принимаем и фиксируем решения.</p>
           </div>
           <div className="process-list">
@@ -483,7 +483,7 @@ function App() {
               <figcaption><span>НИКИТА ТРАПЕЗНИКОВ</span><span>INDEPENDENT INTERIOR DESIGNER</span></figcaption>
             </figure>
             <div className="about-editorial">
-              <h2 className="motion-reveal motion-heading">Не работаю<br />по одному<br /><em>сценарию.</em></h2>
+              <h2 className="motion-reveal motion-heading">Не работаю<br />по одному<br /><em>сценарию</em></h2>
               <div className="about-copy">
                 <p className="about-author-role">НИКИТА ТРАПЕЗНИКОВ / ДИЗАЙНЕР ИНТЕРЬЕРА</p>
                 <p>Я — Никита Трапезников, независимый дизайнер интерьера. Работаю с частными и общественными пространствами: от квартир и загородных домов до офисов и общественных интерьеров.</p>
@@ -498,7 +498,7 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="section-kicker"><span>06</span><span>СЛЕДУЮЩИЙ ШАГ</span></div>
           <div className="contact-content">
-            <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся.</em></h2>
+            <h2 className="motion-reveal motion-heading">Есть пространство?<br />Давайте <em>разберёмся</em></h2>
             <div className="contact-intro">
               <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
               <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
@@ -595,7 +595,7 @@ function App() {
                 </label>
                 <label className="form-field">
                   <span>КОНТАКТ ДЛЯ СВЯЗИ <i>*</i></span>
-                  <input className="ym-disable-keys" type="text" name="contact" placeholder="Телефон, @Telegram или e-mail" autoComplete="off" required />
+                  <input className="ym-disable-keys" type="text" name="contact" placeholder="Телефон или e-mail" autoComplete="off" required />
                 </label>
                 <label className="form-field form-field--wide">
                   <span>НЕСКОЛЬКО СЛОВ О ЗАДАЧЕ</span>
@@ -625,13 +625,13 @@ function App() {
               </div>
               )}
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
-                {formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+                {formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
               {formStatus !== 'success' && <div style={{ marginTop: 16, lineHeight: 1.5 }}>
                 {directDelivery && <button type="submit" value="email" disabled={formStatus === 'sending'} style={{ background: 'transparent', border: 0, padding: '8px 0', color: 'inherit', font: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}>
                   Открыть заявку в почте
                 </button>}
-                <div style={{ fontSize: 14 }}>{!directDelivery && 'Для отправки откроется почта. '}Проверьте письмо и нажмите «Отправить» в почтовом приложении.</div>
+                <div style={{ fontSize: 16 }}>{!directDelivery && 'Для отправки откроется почта. '}Проверьте письмо и нажмите «Отправить» в почтовом приложении.</div>
                 {mailDraft && <label style={{ display: 'block', marginTop: 12 }}>
                   Если почта не открылась, скопируйте текст и отправьте на trapeznikovdesign@mail.ru
                   <textarea className="ym-disable-keys" readOnly rows={8} style={{ width: '100%', fontSize: 16 }} value={mailDraft} onFocus={e => e.currentTarget.select()} />
@@ -641,10 +641,7 @@ function App() {
             <div className="contact-alternatives">
               <span>ИЛИ СВЯЖИТЕСЬ НАПРЯМУЮ</span>
               <div className="contact-links" aria-label="Другие способы связи">
-                <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={19} /><span>Telegram</span></a>
-                <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19} /><span>WhatsApp</span></a>
                 <a href="https://max.ru/u/f9LHodD0cOLoHy2h4dtkDXTEaEqSA0JxjSRopkjLYAkUiNpwBBl2QYrLQEI" target="_blank" rel="noreferrer" aria-label="MAX"><svg width="19" height="19" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinejoin="round" aria-hidden="true"><path d="M24 5C13 5 5 13 5 24c0 6 3 12 3 17 4 1 7-1 10-4 2 1 4 2 7 2 11 0 18-8 18-17S35 5 24 5Z"/></svg><span>MAX</span></a>
-                <a href="https://www.instagram.com/n_trapeznikof/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19} /><span>Instagram</span></a>
                 <a href="mailto:trapeznikovdesign@mail.ru" aria-label="Электронная почта"><Mail size={19} /><span>E-mail</span></a>
               </div>
             </div>
