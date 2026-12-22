@@ -348,11 +348,13 @@ function App() {
         <section className="process section-pad" id="process">
           <div className="section-heading process-heading">
             <div className="section-kicker"><span>03</span><span>ЭТАПЫ РАБОТЫ</span></div>
-            <p>Понятная последовательность решений —<br />от первой встречи до реализации.</p>
           </div>
           <div className="process-intro">
             <h2 className="motion-reveal motion-heading">Сначала понять.<br /><em>Затем спроектировать</em></h2>
-            <p>У каждого объекта свои ограничения и возможности. Поэтому процесс не сводится к готовому стилевому шаблону: сначала разбираемся в задаче, затем последовательно принимаем и фиксируем решения.</p>
+            <div className="process-copy">
+              <p>Понятная последовательность решений — от первой встречи до реализации.</p>
+              <p>У каждого объекта свои ограничения и возможности. Поэтому процесс не сводится к готовому стилевому шаблону: сначала разбираемся в задаче, затем последовательно принимаем и фиксируем решения.</p>
+            </div>
           </div>
           <div className="process-list">
             <article className="process-step motion-reveal">
