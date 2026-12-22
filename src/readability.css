@@ -27,13 +27,7 @@
 .site-shell .portfolio-filter-copy small{white-space:normal}
 .site-shell .section-pad :is(div,p,span,button){min-width:0}
 .site-shell .section-pad{overflow-wrap:anywhere}
-.site-shell .site-ornaments{clip-path:polygon(0 0,100% 0,100% 100%,96% 100%,96% 0,4% 0,4% 100%,0 100%)}
-.site-shell .site-ornaments .ornament{width:2.4vw;height:2.4vw;left:.8vw;right:auto;border-width:2px;animation:ornament-rotate 40s linear infinite}
-.site-shell .site-ornaments .ornament:nth-child(even){right:.8vw;left:auto}
-.site-shell .site-ornaments :is(.ornament-line,.ornament-cross,.ornament-triangle){display:none}
-.site-shell .site-ornaments .ornament-dot{width:7px;height:7px;left:2vw;animation:none;box-shadow:0 16px var(--accent),0 32px var(--accent)}
 @media(max-width:1050px){
- .site-shell .site-ornaments{display:none}
  .site-shell .section-pad h2{font-size:6vw!important}
  .site-shell .portfolio-switcher{grid-template-columns:1fr}
 }
@@ -44,7 +38,6 @@
  .site-shell .hero{height:auto;min-height:100svh}
  .site-shell .nav a{font-size:18px!important}
 }
-@media(prefers-reduced-motion:reduce){.site-shell .site-ornaments .ornament{animation:none}}
 .site-shell :is(.service-result span,.service-result strong,.contact-links a span,.work-title span,.work-status,.work-actions button,.work-info h3){font-size:16px!important;letter-spacing:normal;line-height:1.5}
 .site-shell .work-actions{flex-wrap:wrap}
 .site-shell .portfolio-filter-icon{min-width:24px}
@@ -88,4 +81,59 @@
 .site-shell .process-copy p{
  margin:0;max-width:none;font-family:Manrope,sans-serif;
  font-weight:400;color:#484848;
+}
+
+/* Static compositions confined to the side margins of each section. */
+.site-shell main > section {
+ position:relative;
+ --graphic-ink:rgba(25,25,25,.23);
+ --graphic-orange:rgba(224,120,31,.56);
+ --graphic-size:clamp(20px,4.7vw,80px);
+}
+.site-shell main > :is(.hero,.statement) {
+ --graphic-ink:rgba(255,255,255,.36);
+ --graphic-orange:rgba(255,155,64,.78);
+}
+.site-shell main > section > .section-graphics {
+ position:absolute;
+ inset:0;
+ z-index:1;
+ pointer-events:none;
+}
+.section-graphics::before,.section-graphics::after {
+ content:"";
+ position:absolute;
+ width:var(--graphic-size);
+ aspect-ratio:1;
+ background-repeat:no-repeat;
+}
+.section-graphics::before {
+ inset:18% auto auto 0;
+ background:
+  radial-gradient(circle at 30% 46%,transparent 24%,var(--graphic-orange) 25% 27%,transparent 28%),
+  linear-gradient(135deg,transparent 48%,var(--graphic-ink) 49% 51%,transparent 52%) right top/57% 57%;
+ background-repeat:no-repeat;
+}
+.section-graphics::after {
+ inset:auto 0 16% auto;
+ background:
+  radial-gradient(circle,var(--graphic-orange) 22%,transparent 27%) right bottom/20% 20%,
+  linear-gradient(0deg,var(--graphic-ink) 2px,transparent 2px) top left/68% 42%,
+  linear-gradient(90deg,var(--graphic-ink) 2px,transparent 2px) top left/68% 42%;
+}
+.site-shell main > section:nth-of-type(even) .section-graphics::before {
+ top:46%;
+ transform:scaleY(-1);
+}
+.site-shell main > section:nth-of-type(even) .section-graphics::after {
+ bottom:64%;
+ transform:rotate(180deg);
+}
+.site-shell .hero .section-graphics::after {
+ bottom:35%;
+ width:clamp(24px,4vw,86px);
+}
+@media(max-width:800px){
+ .site-shell main > section{--graphic-size:min(5vw,36px)}
+ .site-shell .hero .section-graphics::after{width:var(--graphic-size)}
 }
