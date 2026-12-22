@@ -1708,3 +1708,6 @@ h1 em,h2 em,.statement em{font-family:'Jura','Manrope',sans-serif;font-weight:50
 .process-step:is(:hover,:focus-within,:active) :is(.process-icon,.process-step-title h3){color:var(--accent)}
 @media(max-width:800px){.process-icon{width:34px}}
 @media(prefers-reduced-motion:reduce){.process-icon,.process-step-title h3{transition:none}}
+
+/* Seamless black navigation bar */
+.header,.header--scrolled{background:#050505!important;border-bottom:0!important;box-shadow:none!important;}
