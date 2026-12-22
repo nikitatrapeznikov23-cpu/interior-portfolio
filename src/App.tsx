@@ -643,6 +643,7 @@ function App() {
               <div className="contact-links" aria-label="Другие способы связи">
                 <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={19} /><span>Telegram</span></a>
                 <a href="https://wa.me/79246032650" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19} /><span>WhatsApp</span></a>
+                <a href="https://max.ru/u/f9LHodD0cOLoHy2h4dtkDXTEaEqSA0JxjSRopkjLYAkUiNpwBBl2QYrLQEI" target="_blank" rel="noreferrer" aria-label="MAX"><svg width="19" height="19" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinejoin="round" aria-hidden="true"><path d="M24 5C13 5 5 13 5 24c0 6 3 12 3 17 4 1 7-1 10-4 2 1 4 2 7 2 11 0 18-8 18-17S35 5 24 5Z"/></svg><span>MAX</span></a>
                 <a href="https://www.instagram.com/n_trapeznikof/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19} /><span>Instagram</span></a>
                 <a href="mailto:trapeznikovdesign@mail.ru" aria-label="Электронная почта"><Mail size={19} /><span>E-mail</span></a>
               </div>
