@@ -505,7 +505,7 @@ function App() {
             </div>
             <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект интерьера" onInput={() => { setMailDraft(''); if (formStatus === 'success') setFormStatus('idle') }} onSubmit={async (event) => {
               event.preventDefault()
-              if (formStatus === 'sending') return
+              if (formStatus === 'sending' || formStatus === 'success') return
               const form = event.currentTarget
               const submitter = (event.nativeEvent as SubmitEvent).submitter
               if (!directDelivery || submitter?.getAttribute('value') === 'email') {
@@ -602,6 +602,18 @@ function App() {
                   <textarea className="ym-disable-keys" name="message" maxLength={5000} rows={4} placeholder="Что планируете создать или изменить? Можно описать своими словами." />
                 </label>
               </div>
+              <style>{`
+                @keyframes td-request-confirm { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+                .td-request-confirm { width: 100%; box-sizing: border-box; border: 1px solid #e97805; border-radius: 12px; padding: 22px 16px; text-align: center; display: grid; justify-items: center; gap: 8px; animation: td-request-confirm .55s ease-out both; }
+                @media (prefers-reduced-motion: reduce) { .td-request-confirm { animation: none; } }
+              `}</style>
+              {formStatus === 'success' ? <div className="form-submit-row">
+                <div className="td-request-confirm" role="status" aria-live="polite">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#e97805" strokeWidth="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14" /><path d="m9 16 5 5 9-10" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <strong>Спасибо! Заявка отправлена.</strong>
+                  <span>Я свяжусь с вами.</span>
+                </div>
+              </div> : (
               <div className="form-submit-row">
                 <label className="form-consent">
                   <input className="ym-disable-keys" type="checkbox" name="consent" value="Согласен на обработку данных для ответа на обращение" required />
@@ -611,8 +623,9 @@ function App() {
                   {formStatus === 'sending' ? 'Отправляем…' : directDelivery ? 'Отправить заявку' : 'Открыть заявку в почте'} <Send size={16} />
                 </button>
               </div>
+              )}
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
-                {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+                {formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
               {formStatus !== 'success' && <div style={{ marginTop: 16, lineHeight: 1.5 }}>
                 {directDelivery && <button type="submit" value="email" disabled={formStatus === 'sending'} style={{ background: 'transparent', border: 0, padding: '8px 0', color: 'inherit', font: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}>
