@@ -5,8 +5,8 @@
  white-space:normal!important;text-wrap:balance;overflow-wrap:break-word
 }
 .site-shell .motion-heading em{
- font-family:Jura,Manrope,sans-serif!important;font-size:inherit!important;
- font-weight:600!important;font-style:normal;letter-spacing:-.015em;
+ font-family:"Cormorant Garamond",Georgia,serif!important;font-size:inherit!important;
+ font-weight:600!important;font-style:italic!important;letter-spacing:0;
  color:var(--accent);display:inline;white-space:normal
 }
 .site-shell .hero h1{font-size:min(10.3vw,146px)!important}
