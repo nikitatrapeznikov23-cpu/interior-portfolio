@@ -492,32 +492,51 @@ function App() {
               <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
               <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
             </div>
-            <form className="project-form ym-hide-content" onSubmit={async (event) => {
+            <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект" onSubmit={async (event) => {
               event.preventDefault()
               if (formStatus === 'sending') return
               setFormStatus('sending')
               const form = event.currentTarget
               const controller = new AbortController()
-              const timeout = window.setTimeout(() => controller.abort(), 15000)
+              const timeout = window.setTimeout(() => controller.abort(), 35000)
               try {
+                const data = new FormData(form)
+                const fields: Record<string, string> = {}
+                data.forEach((value, key) => {
+                  if (typeof value === 'string') fields[key] = value.trim()
+                })
+                if (fields._honey || !fields.consent || !fields.name || !fields.contact || !fields.city || !fields.object_type) {
+                  throw new Error('Incomplete form')
+                }
+                // Keep all project details in the message even in plain-text email templates.
+                fields.message = [
+                  'Имя: ' + fields.name,
+                  'Контакт: ' + fields.contact,
+                  'Объект: ' + fields.object_type,
+                  'Город: ' + fields.city,
+                  'Площадь: ' + (fields.area ? fields.area + ' м²' : 'не указана'),
+                  'Формат: ' + fields.service,
+                  'Задача: ' + (fields.message || 'не указана'),
+                ].join('\n')
                 const response = await fetch('https://formsubmit.co/ajax/trapeznikovdesign@mail.ru', {
                   method: 'POST',
-                  headers: { Accept: 'application/json' },
-                  body: new FormData(form),
+                  headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+                  body: JSON.stringify(fields),
                   signal: controller.signal,
                 })
                 const result = await response.json()
                 if (!response.ok || !(result.success === true || result.success === 'true')) {
                   throw new Error(result.message || 'Не удалось отправить заявку')
                 }
-                setFormStatus('success')
-                form.reset()
-                window.dispatchEvent(new Event('td-lead'))
               } catch {
                 setFormStatus('error')
+                return
               } finally {
                 window.clearTimeout(timeout)
               }
+              setFormStatus('success')
+              form.reset()
+              window.dispatchEvent(new Event('td-lead'))
             }}>
               <input className="ym-disable-keys" type="hidden" name="_subject" value="Новая заявка с сайта TRAPEZNIKOV DESIGN" />
               <input className="ym-disable-keys" type="hidden" name="_template" value="table" />
@@ -579,7 +598,7 @@ function App() {
                 </button>
               </div>
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
-                {formStatus === 'success' ? 'Заявка отправлена. Спасибо — я свяжусь с вами.' : formStatus === 'error' ? <>Не удалось подтвердить отправку. Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
+                {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>Не удалось подтвердить отправку. Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
             </form>
             <div className="contact-alternatives">
