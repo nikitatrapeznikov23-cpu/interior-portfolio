@@ -151,6 +151,7 @@ function App() {
   const [activeService, setActiveService] = useState<number | null>(null)
   const [activeProject, setActiveProject] = useState<number | null>(null)
   const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null)
+  const [mailDraft, setMailDraft] = useState('')
   const [formError, setFormError] = useState('')
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [cmsPortfolioCases, setCmsPortfolioCases] = useState<typeof portfolioDefaults | null>(null)
@@ -493,11 +494,25 @@ function App() {
               <p>Расскажите немного о задаче. Этого достаточно, чтобы понять контекст и предложить подходящий формат работы.</p>
               <span>01 — ЗАПОЛНИТЕ ФОРМУ<br />02 — Я СВЯЖУСЬ С ВАМИ</span>
             </div>
-            <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект интерьера" onSubmit={async (event) => {
+            <form className="project-form ym-hide-content" aria-label="Заявка на дизайн-проект интерьера" onInput={() => { setMailDraft(''); if (formStatus === 'success') setFormStatus('idle') }} onSubmit={async (event) => {
               event.preventDefault()
               if (formStatus === 'sending') return
-              setFormStatus('sending')
               const form = event.currentTarget
+              const submitter = (event.nativeEvent as SubmitEvent).submitter
+              if (submitter?.getAttribute('value') === 'email') {
+                const data = new FormData(form)
+                const body = [
+                  ['Имя', 'name'], ['Контакт', 'contact'], ['Тип объекта', 'object_type'],
+                  ['Город', 'city'], ['Площадь, м²', 'area'], ['Формат', 'service'],
+                  ['Задача', 'message'], ['Согласие', 'consent']
+                ].map(([label, key]) => label + ': ' + (data.get(key) || '—')).join('\r\n')
+                setMailDraft(body)
+                window.location.href = 'mailto:trapeznikovdesign@mail.ru?subject=' +
+                  encodeURIComponent('Заявка на дизайн-проект') + '&body=' + encodeURIComponent(body)
+                return
+              }
+              setMailDraft('')
+              setFormStatus('sending')
               const controller = new AbortController()
               const timeout = window.setTimeout(() => controller.abort(), 35000)
               try {
@@ -593,6 +608,16 @@ function App() {
               <p className={formStatus === 'success' ? 'form-feedback is-success' : formStatus === 'error' ? 'form-feedback is-error' : 'form-feedback'} role="status" aria-live="polite">
                 {formStatus === 'success' ? 'Спасибо! Заявка отправлена. Я свяжусь с вами.' : formStatus === 'error' ? <>{formError} Данные остались в форме. Напишите на <a href="mailto:trapeznikovdesign@mail.ru"><u>trapeznikovdesign@mail.ru</u></a> или в <a href="https://t.me/Nickwqe" target="_blank" rel="noreferrer"><u>Telegram</u></a>.</> : formStatus === 'sending' ? 'Заявка отправляется…' : ''}
               </p>
+              {formStatus !== 'success' && <div style={{ marginTop: 16, lineHeight: 1.5 }}>
+                <button type="submit" value="email" disabled={formStatus === 'sending'} style={{ background: 'transparent', border: 0, padding: '8px 0', color: 'inherit', font: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}>
+                  Открыть заявку в почте
+                </button>
+                <div style={{ fontSize: 14 }}>Проверьте письмо и нажмите «Отправить» в почтовом приложении.</div>
+                {mailDraft && <label style={{ display: 'block', marginTop: 12 }}>
+                  Если почта не открылась, скопируйте текст и отправьте на trapeznikovdesign@mail.ru
+                  <textarea className="ym-disable-keys" readOnly rows={8} style={{ width: '100%', fontSize: 16 }} value={mailDraft} onFocus={e => e.currentTarget.select()} />
+                </label>}
+              </div>}
             </form>
             <div className="contact-alternatives">
               <span>ИЛИ СВЯЖИТЕСЬ НАПРЯМУЮ</span>
